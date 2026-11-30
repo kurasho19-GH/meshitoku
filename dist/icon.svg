@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="meshitokuBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#16a34a"/>
+      <stop offset="100%" stop-color="#15803d"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#meshitokuBg)"/>
+  <circle cx="64" cy="68" r="39" fill="#f0fdf4"/>
+  <circle cx="51" cy="57" r="8.5" fill="#ef4444"/>
+  <circle cx="65" cy="52" r="9.5" fill="#f59e0b"/>
+  <circle cx="78" cy="58" r="8" fill="#22c55e"/>
+  <path d="M37 64c0 14.912 12.088 27 27 27s27-12.088 27-27H37z" fill="#15803d"/>
+  <path d="M47 74h34" stroke="#86efac" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="98" cy="30" r="14" fill="#fbbf24"/>
+  <path d="M98 21l2.4 6.6 6.6 2.4-6.6 2.4-2.4 6.6-2.4-6.6-6.6-2.4 6.6-2.4z" fill="#ffffff"/>
+</svg>
