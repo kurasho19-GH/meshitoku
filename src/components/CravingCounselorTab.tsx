@@ -4,11 +4,12 @@
 // 血糖値スパイクやドカ食いを防ぐ代替食材＆在庫連動レシピを提案
 // ==========================================
 
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import {
   HeartPulse,
   Sparkles,
   ArrowRight,
+  ArrowDown,
   ShoppingCart,
   ShieldAlert,
   CheckCircle2,
@@ -32,9 +33,31 @@ export const CravingCounselorTab: React.FC<CravingCounselorTabProps> = ({
   onAddShoppingItem,
 }) => {
   const [selectedCravingId, setSelectedCravingId] = useState<string>(CRAVING_DIAGNOSES[0].id);
+  const [hasPickedCraving, setHasPickedCraving] = useState<boolean>(false);
+  const [showFloatingJump, setShowFloatingJump] = useState<boolean>(false);
+  const diagnosisReportRef = useRef<HTMLElement | null>(null);
 
   const activeDiagnosis =
     CRAVING_DIAGNOSES.find((c) => c.id === selectedCravingId) || CRAVING_DIAGNOSES[0];
+
+  const handleSelectCraving = (id: string) => {
+    setSelectedCravingId(id);
+    setHasPickedCraving(true);
+    setShowFloatingJump(true);
+  };
+
+  const handleScrollToResult = () => {
+    setShowFloatingJump(false);
+    const el = diagnosisReportRef.current;
+    if (!el) return;
+    const headerHeight =
+      document.querySelector('.app-header')?.getBoundingClientRect().height ?? 76;
+    const targetTop = el.getBoundingClientRect().top + window.scrollY - headerHeight - 12;
+    window.scrollTo({
+      top: Math.max(0, targetTop),
+      behavior: 'smooth',
+    });
+  };
 
   const hasStock = (id: string): boolean => {
     const rec = stockMap[id];
@@ -78,7 +101,7 @@ export const CravingCounselorTab: React.FC<CravingCounselorTabProps> = ({
                       }
                     : undefined
                 }
-                onClick={() => setSelectedCravingId(craving.id)}
+                onClick={() => handleSelectCraving(craving.id)}
               >
                 <span className="craving-choice-emoji">{craving.emoji}</span>
                 <div className="craving-choice-text">
@@ -89,10 +112,25 @@ export const CravingCounselorTab: React.FC<CravingCounselorTabProps> = ({
             );
           })}
         </div>
+
+        {/* 欲求を選択したら表示される「診断結果を見る」ボタン（セクション内） */}
+        {hasPickedCraving && (
+          <div style={{ marginTop: '12px' }}>
+            <button
+              type="button"
+              className="craving-jump-inline-btn"
+              onClick={handleScrollToResult}
+            >
+              <span>{activeDiagnosis.emoji} 診断結果を見る</span>
+              <ArrowDown size={18} />
+            </button>
+          </div>
+        )}
       </section>
 
       {/* 2. 診断結果レポート */}
       <section
+        ref={diagnosisReportRef}
         className="section-card diagnosis-report-card"
         style={{ borderTop: `4px solid ${activeDiagnosis.accentColor}` }}
       >
@@ -214,6 +252,20 @@ export const CravingCounselorTab: React.FC<CravingCounselorTabProps> = ({
 
       {/* 3. 画面文脈連動型おすすめ枠 */}
       <AffiliateBanner contextTab="craving" />
+
+      {/* 欲求選択直後に指元へ現れるフローティング「診断結果を見る」ボタン */}
+      {showFloatingJump && (
+        <div className="craving-jump-floating-wrap">
+          <button
+            type="button"
+            className="craving-jump-floating-btn"
+            onClick={handleScrollToResult}
+          >
+            <span>{activeDiagnosis.emoji} 診断結果を見る</span>
+            <ArrowDown size={18} />
+          </button>
+        </div>
+      )}
     </div>
   );
 };
