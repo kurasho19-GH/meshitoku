@@ -384,11 +384,11 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
             style={{
               background: '#0f172a',
               color: '#fff',
-              padding: '8px 12px',
+              padding: '10px 14px',
               borderRadius: '10px',
-              fontSize: '0.78rem',
+              fontSize: '0.94rem',
               fontWeight: 800,
-              marginBottom: '8px',
+              marginBottom: '10px',
               textAlign: 'center',
             }}
           >
@@ -405,16 +405,18 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
           )}
           {winner === 'TIE' && (
             <div className="judge-result">
-              <strong>⚖️ どちらも同じ単価（100gあたり {unitA?.toFixed(1)}円）です！</strong>
-              <span>使いやすい容量の方を選んでOK！</span>
+              <strong className="judge-headline">
+                ⚖️ どちらも同じ単価（100gあたり {unitA?.toFixed(1)}円）です！
+              </strong>
+              <span className="judge-subline">使いやすい容量の方を選んでOK！</span>
             </div>
           )}
           {(winner === 'A' || winner === 'B') && (
             <div className="judge-result">
               <div className="judge-headline">
-                <Award size={20} />
+                <Award size={24} />
                 <span>
-                  <strong>商品{winner}</strong> の方が 100gあたり{' '}
+                  <strong>商品{winner}</strong> が 100gあたり{' '}
                   <strong className="judge-highlight">
                     {diffPer100g.toFixed(1)}円（{percentCheaper}%）お得！
                   </strong>
@@ -429,43 +431,15 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
         </div>
 
         {/* 機能案③：選択中の食材の底値比較バー＆ワンタップ底値記録（カテゴリ別optgroup整理） */}
-        <div
-          style={{
-            background: '#fffbeb',
-            border: '1.5px solid #fcd34d',
-            borderRadius: '12px',
-            padding: '9px 11px',
-            marginBottom: '10px',
-            fontSize: '0.77rem',
-          }}
-        >
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '6px',
-              flexWrap: 'wrap',
-              marginBottom: '6px',
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-              <TrendingDown size={15} color="#d97706" />
+        <div className="bp-compare-box">
+          <div className="bp-compare-top">
+            <div className="bp-select-wrap">
+              <TrendingDown size={18} color="#d97706" />
               <strong style={{ color: '#78350f' }}>底値相場チェック:</strong>
               <select
                 value={selectedBpId}
                 onChange={(e) => setSelectedBpId(e.target.value)}
-                style={{
-                  minHeight: '44px',
-                  padding: '6px 10px',
-                  borderRadius: '8px',
-                  border: '1px solid #f59e0b',
-                  fontWeight: 800,
-                  fontSize: '1rem',
-                  background: '#ffffff',
-                  width: '100%',
-                  maxWidth: '100%',
-                }}
+                className="bp-select-control"
               >
                 {groupedBottomPrices.customs.length > 0 && (
                   <optgroup label="⭐ マイ追加商品">
@@ -495,19 +469,9 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
               <button
                 type="button"
                 onClick={handleSaveCalculatedAsBottomPrice}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '4px',
-                  background: '#d97706',
-                  color: '#fff',
-                  fontWeight: 800,
-                  fontSize: '0.72rem',
-                  padding: '4px 10px',
-                  borderRadius: '999px',
-                }}
+                className="bp-save-btn"
               >
-                <BookmarkCheck size={13} />
+                <BookmarkCheck size={16} />
                 <span>
                   今の最安({currentBestCalculated.toFixed(1)}円)をマイ底値に保存
                 </span>
@@ -515,16 +479,7 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
             )}
           </div>
 
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              flexWrap: 'wrap',
-              gap: '6px',
-              color: '#92400e',
-            }}
-          >
+          <div className="bp-compare-meta">
             <span>
               📋 {activeBpItem.marketRangeLabel} ／ あなたの基準:{' '}
               <strong>
@@ -557,11 +512,11 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
             {includeTax ? '✅ 税込(+8%)で計算中' : '税抜価格のまま計算（タップで+8%税込）'}
           </button>
           <button type="button" className="calc-reset-btn" onClick={handleResetAll}>
-            <RotateCcw size={14} /> クリア
+            <RotateCcw size={16} /> クリア
           </button>
         </div>
 
-        {/* 商品A vs 商品B 比較カード */}
+        {/* 商品A vs 商品B 比較カード（数字キーボード即起動 inputMode="decimal" ＋ 下部テンキー連動） */}
         <div className="calc-cards-grid">
           {/* 商品A */}
           <div className={`calc-product-card card-a ${winner === 'A' ? 'is-winner' : ''}`}>
@@ -571,15 +526,21 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
             </div>
 
             <div className="calc-input-group">
-              <label>価格（円）</label>
-              <button
-                type="button"
-                className={`calc-field-box ${activeField === 'priceA' ? 'focused' : ''}`}
-                onClick={() => setActiveField('priceA')}
-              >
-                <span className="field-val">{priceA || '0'}</span>
+              <label htmlFor="calc-price-a">価格（円）</label>
+              <div className={`calc-field-box ${activeField === 'priceA' ? 'focused' : ''}`}>
+                <input
+                  id="calc-price-a"
+                  type="text"
+                  inputMode="decimal"
+                  pattern="[0-9.]*"
+                  placeholder="0"
+                  value={priceA}
+                  onFocus={() => setActiveField('priceA')}
+                  onChange={(e) => setPriceA(e.target.value.replace(/[^0-9.]/g, '').slice(0, 7))}
+                  className="calc-field-input"
+                />
                 <span className="field-unit">円</span>
-              </button>
+              </div>
               {discountA > 0 && (
                 <div className="discounted-note">
                   割引後: <strong>{Math.round(numPriceA)}円</strong>
@@ -588,15 +549,21 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
             </div>
 
             <div className="calc-input-group">
-              <label>内容量（g / ml / 個）</label>
-              <button
-                type="button"
-                className={`calc-field-box ${activeField === 'weightA' ? 'focused' : ''}`}
-                onClick={() => setActiveField('weightA')}
-              >
-                <span className="field-val">{weightA || '0'}</span>
+              <label htmlFor="calc-weight-a">内容量（g / ml / 個）</label>
+              <div className={`calc-field-box ${activeField === 'weightA' ? 'focused' : ''}`}>
+                <input
+                  id="calc-weight-a"
+                  type="text"
+                  inputMode="decimal"
+                  pattern="[0-9.]*"
+                  placeholder="0"
+                  value={weightA}
+                  onFocus={() => setActiveField('weightA')}
+                  onChange={(e) => setWeightA(e.target.value.replace(/[^0-9.]/g, '').slice(0, 7))}
+                  className="calc-field-input"
+                />
                 <span className="field-unit">g</span>
-              </button>
+              </div>
             </div>
 
             <div className="discount-chips">
@@ -626,15 +593,21 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
             </div>
 
             <div className="calc-input-group">
-              <label>価格（円）</label>
-              <button
-                type="button"
-                className={`calc-field-box ${activeField === 'priceB' ? 'focused' : ''}`}
-                onClick={() => setActiveField('priceB')}
-              >
-                <span className="field-val">{priceB || '0'}</span>
+              <label htmlFor="calc-price-b">価格（円）</label>
+              <div className={`calc-field-box ${activeField === 'priceB' ? 'focused' : ''}`}>
+                <input
+                  id="calc-price-b"
+                  type="text"
+                  inputMode="decimal"
+                  pattern="[0-9.]*"
+                  placeholder="0"
+                  value={priceB}
+                  onFocus={() => setActiveField('priceB')}
+                  onChange={(e) => setPriceB(e.target.value.replace(/[^0-9.]/g, '').slice(0, 7))}
+                  className="calc-field-input"
+                />
                 <span className="field-unit">円</span>
-              </button>
+              </div>
               {discountB > 0 && (
                 <div className="discounted-note">
                   割引後: <strong>{Math.round(numPriceB)}円</strong>
@@ -643,15 +616,21 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
             </div>
 
             <div className="calc-input-group">
-              <label>内容量（g / ml / 個）</label>
-              <button
-                type="button"
-                className={`calc-field-box ${activeField === 'weightB' ? 'focused' : ''}`}
-                onClick={() => setActiveField('weightB')}
-              >
-                <span className="field-val">{weightB || '0'}</span>
+              <label htmlFor="calc-weight-b">内容量（g / ml / 個）</label>
+              <div className={`calc-field-box ${activeField === 'weightB' ? 'focused' : ''}`}>
+                <input
+                  id="calc-weight-b"
+                  type="text"
+                  inputMode="decimal"
+                  pattern="[0-9.]*"
+                  placeholder="0"
+                  value={weightB}
+                  onFocus={() => setActiveField('weightB')}
+                  onChange={(e) => setWeightB(e.target.value.replace(/[^0-9.]/g, '').slice(0, 7))}
+                  className="calc-field-input"
+                />
                 <span className="field-unit">g</span>
-              </button>
+              </div>
             </div>
 
             <div className="discount-chips">
@@ -788,11 +767,11 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
                   justifyContent: 'space-between',
                   alignItems: 'center',
                   flexWrap: 'wrap',
-                  gap: '6px',
-                  marginBottom: '8px',
+                  gap: '8px',
+                  marginBottom: '10px',
                 }}
               >
-                <p style={{ fontSize: '0.7rem', color: '#64748b', margin: 0 }}>
+                <p style={{ fontSize: '0.88rem', color: '#475569', margin: 0 }}>
                   タップで上の比較対象にセット。鉛筆アイコンで行きつけスーパーの底値に書き換え可能！
                 </p>
                 <button
@@ -801,22 +780,23 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
                   style={{
                     display: 'inline-flex',
                     alignItems: 'center',
-                    gap: '4px',
-                    padding: '5px 10px',
+                    gap: '5px',
+                    minHeight: '44px',
+                    padding: '8px 14px',
                     borderRadius: '999px',
                     background: isAddCustomOpen ? '#e2e8f0' : '#16a34a',
                     color: isAddCustomOpen ? '#0f172a' : '#ffffff',
                     fontWeight: 800,
-                    fontSize: '0.72rem',
+                    fontSize: '0.88rem',
                   }}
                 >
                   {isAddCustomOpen ? (
                     <>
-                      <X size={13} /> 閉じる
+                      <X size={16} /> 閉じる
                     </>
                   ) : (
                     <>
-                      <Plus size={13} /> 自分の好きな商品をマイ底値帳に追加
+                      <Plus size={16} /> 自分の好きな商品をマイ底値帳に追加
                     </>
                   )}
                 </button>
@@ -829,14 +809,14 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
                   style={{
                     background: '#f0fdf4',
                     border: '1.5px solid #86efac',
-                    borderRadius: '10px',
-                    padding: '9px 10px',
-                    marginBottom: '10px',
+                    borderRadius: '12px',
+                    padding: '12px',
+                    marginBottom: '12px',
                     display: 'flex',
                     flexWrap: 'wrap',
-                    gap: '6px',
+                    gap: '8px',
                     alignItems: 'center',
-                    fontSize: '0.74rem',
+                    fontSize: '0.94rem',
                   }}
                 >
                   <input
@@ -846,21 +826,23 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
                     value={customName}
                     onChange={(e) => setCustomName(e.target.value)}
                     style={{
-                      flex: '1 1 160px',
-                      padding: '5px 8px',
-                      borderRadius: '6px',
+                      flex: '1 1 180px',
+                      minHeight: '48px',
+                      padding: '8px 10px',
+                      borderRadius: '8px',
                       border: '1px solid #cbd5e1',
-                      fontSize: '0.75rem',
+                      fontSize: '1rem',
                     }}
                   />
                   <select
                     value={customCategory}
                     onChange={(e) => setCustomCategory(e.target.value as BottomPriceCategory)}
                     style={{
-                      padding: '5px 6px',
-                      borderRadius: '6px',
+                      minHeight: '48px',
+                      padding: '8px 10px',
+                      borderRadius: '8px',
                       border: '1px solid #cbd5e1',
-                      fontSize: '0.74rem',
+                      fontSize: '1rem',
                       background: '#fff',
                     }}
                   >
@@ -874,10 +856,11 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
                     value={customUnitType}
                     onChange={(e) => setCustomUnitType(e.target.value as '100g' | '1パック/袋')}
                     style={{
-                      padding: '5px 6px',
-                      borderRadius: '6px',
+                      minHeight: '48px',
+                      padding: '8px 10px',
+                      borderRadius: '8px',
                       border: '1px solid #cbd5e1',
-                      fontSize: '0.74rem',
+                      fontSize: '1rem',
                       background: '#fff',
                     }}
                   >
@@ -885,18 +868,20 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
                     <option value="1パック/袋">1パック/本/袋の価格で比較</option>
                   </select>
                   <input
-                    type="number"
-                    step="0.1"
+                    type="text"
+                    inputMode="decimal"
+                    pattern="[0-9.]*"
                     required
                     placeholder="目標底値(円)"
                     value={customPrice}
-                    onChange={(e) => setCustomPrice(e.target.value)}
+                    onChange={(e) => setCustomPrice(e.target.value.replace(/[^0-9.]/g, ''))}
                     style={{
-                      width: '105px',
-                      padding: '5px 8px',
-                      borderRadius: '6px',
+                      flex: '1 1 130px',
+                      minHeight: '48px',
+                      padding: '8px 10px',
+                      borderRadius: '8px',
                       border: '1px solid #cbd5e1',
-                      fontSize: '0.75rem',
+                      fontSize: '1rem',
                     }}
                   />
                   <input
@@ -905,22 +890,24 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
                     value={customMemo}
                     onChange={(e) => setCustomMemo(e.target.value)}
                     style={{
-                      flex: '1 1 150px',
-                      padding: '5px 8px',
-                      borderRadius: '6px',
+                      flex: '1 1 180px',
+                      minHeight: '48px',
+                      padding: '8px 10px',
+                      borderRadius: '8px',
                       border: '1px solid #cbd5e1',
-                      fontSize: '0.75rem',
+                      fontSize: '1rem',
                     }}
                   />
                   <button
                     type="submit"
                     style={{
+                      minHeight: '48px',
                       background: '#16a34a',
                       color: '#fff',
                       fontWeight: 800,
-                      padding: '6px 12px',
-                      borderRadius: '6px',
-                      fontSize: '0.74rem',
+                      padding: '10px 16px',
+                      borderRadius: '8px',
+                      fontSize: '0.95rem',
                     }}
                   >
                     ＋ 登録する
@@ -932,19 +919,20 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
               <div
                 style={{
                   display: 'flex',
-                  gap: '5px',
+                  gap: '6px',
                   overflowX: 'auto',
-                  paddingBottom: '6px',
-                  marginBottom: '6px',
+                  paddingBottom: '8px',
+                  marginBottom: '8px',
                 }}
               >
                 <button
                   type="button"
                   onClick={() => setActiveBpCategory('ALL')}
                   style={{
-                    padding: '4px 9px',
+                    minHeight: '44px',
+                    padding: '8px 14px',
                     borderRadius: '999px',
-                    fontSize: '0.71rem',
+                    fontSize: '0.88rem',
                     fontWeight: 800,
                     whiteSpace: 'nowrap',
                     background: activeBpCategory === 'ALL' ? '#f59e0b' : '#f1f5f9',
@@ -958,9 +946,10 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
                     type="button"
                     onClick={() => setActiveBpCategory('CUSTOM')}
                     style={{
-                      padding: '4px 9px',
+                      minHeight: '44px',
+                      padding: '8px 14px',
                       borderRadius: '999px',
-                      fontSize: '0.71rem',
+                      fontSize: '0.88rem',
                       fontWeight: 800,
                       whiteSpace: 'nowrap',
                       background: activeBpCategory === 'CUSTOM' ? '#16a34a' : '#dcfce7',
@@ -976,9 +965,10 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
                     type="button"
                     onClick={() => setActiveBpCategory(cat)}
                     style={{
-                      padding: '4px 9px',
+                      minHeight: '44px',
+                      padding: '8px 14px',
                       borderRadius: '999px',
-                      fontSize: '0.71rem',
+                      fontSize: '0.88rem',
                       fontWeight: 800,
                       whiteSpace: 'nowrap',
                       background: activeBpCategory === cat ? '#f59e0b' : '#f1f5f9',
@@ -1005,9 +995,9 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
                         border: isSelected ? '2px solid #f59e0b' : '1px solid #e2e8f0',
                         background: isSelected ? '#fffbeb' : '#f8fafc',
                         borderRadius: '10px',
-                        padding: '7px 9px',
+                        padding: '10px 12px',
                         cursor: 'pointer',
-                        fontSize: '0.74rem',
+                        fontSize: '0.94rem',
                       }}
                     >
                       <div
@@ -1015,53 +1005,61 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
                           display: 'flex',
                           justifyContent: 'space-between',
                           alignItems: 'center',
-                          gap: '4px',
+                          gap: '6px',
+                          flexWrap: 'wrap',
                         }}
                       >
-                        <strong style={{ color: '#0f172a' }}>
+                        <strong style={{ color: '#0f172a', fontSize: '0.96rem' }}>
                           {bp.emoji} {bp.name}
                         </strong>
                         {isEditing ? (
                           <div
-                            style={{ display: 'flex', alignItems: 'center', gap: '3px' }}
+                            style={{ display: 'flex', alignItems: 'center', gap: '6px' }}
                             onClick={(e) => e.stopPropagation()}
                           >
                             <input
-                              type="number"
-                              step="0.1"
+                              type="text"
+                              inputMode="decimal"
+                              pattern="[0-9.]*"
                               value={editPriceInput}
-                              onChange={(e) => setEditPriceInput(e.target.value)}
+                              onChange={(e) => setEditPriceInput(e.target.value.replace(/[^0-9.]/g, ''))}
                               style={{
-                                width: '56px',
-                                padding: '2px 4px',
-                                fontSize: '0.74rem',
-                                border: '1px solid #f59e0b',
-                                borderRadius: '4px',
+                                width: '88px',
+                                minHeight: '48px',
+                                padding: '6px 8px',
+                                fontSize: '1rem',
+                                border: '1.5px solid #f59e0b',
+                                borderRadius: '8px',
                               }}
                             />
                             <button
                               type="button"
                               onClick={() => handleCommitManualEdit(bp.id)}
+                              aria-label="保存"
                               style={{
+                                minWidth: '44px',
+                                minHeight: '44px',
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
                                 background: '#16a34a',
                                 color: '#fff',
-                                borderRadius: '4px',
-                                padding: '2px 5px',
+                                borderRadius: '8px',
                               }}
                             >
-                              <Check size={12} />
+                              <Check size={18} />
                             </button>
                           </div>
                         ) : (
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                             <span
                               style={{
                                 fontWeight: 800,
                                 color: bp.myBestPrice ? '#15803d' : '#b45309',
                                 background: bp.myBestPrice ? '#dcfce7' : '#fef3c7',
-                                padding: '1px 6px',
+                                padding: '4px 10px',
                                 borderRadius: '999px',
-                                fontSize: '0.7rem',
+                                fontSize: '0.88rem',
                                 whiteSpace: 'nowrap',
                               }}
                             >
@@ -1071,36 +1069,52 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
                             <button
                               type="button"
                               title="マイ底値を手動編集"
+                              aria-label="マイ底値を手動編集"
                               onClick={(e) => {
                                 e.stopPropagation();
                                 setEditingBpId(bp.id);
                                 setEditPriceInput(String(effectivePrice));
                               }}
-                              style={{ color: '#64748b', padding: '2px' }}
+                              style={{
+                                minWidth: '44px',
+                                minHeight: '44px',
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                color: '#475569',
+                              }}
                             >
-                              <Edit3 size={12} />
+                              <Edit3 size={17} />
                             </button>
                             {bp.isCustom && (
                               <button
                                 type="button"
                                 title="マイ商品を削除"
+                                aria-label="マイ商品を削除"
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   handleDeleteCustomItem(bp.id, bp.name);
                                 }}
-                                style={{ color: '#ef4444', padding: '2px' }}
+                                style={{
+                                  minWidth: '44px',
+                                  minHeight: '44px',
+                                  display: 'inline-flex',
+                                  alignItems: 'center',
+                                  justifyContent: 'center',
+                                  color: '#ef4444',
+                                }}
                               >
-                                <Trash2 size={12} />
+                                <Trash2 size={17} />
                               </button>
                             )}
                           </div>
                         )}
                       </div>
-                      <div style={{ fontSize: '0.67rem', color: '#64748b', marginTop: '2px' }}>
+                      <div style={{ fontSize: '0.82rem', color: '#64748b', marginTop: '4px' }}>
                         {bp.marketRangeLabel}
                       </div>
                       {bp.memo && (
-                        <div style={{ fontSize: '0.66rem', color: '#475569', marginTop: '1px' }}>
+                        <div style={{ fontSize: '0.82rem', color: '#475569', marginTop: '2px' }}>
                           💡 {bp.memo}
                         </div>
                       )}

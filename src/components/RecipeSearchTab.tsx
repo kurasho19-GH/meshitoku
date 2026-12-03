@@ -1222,12 +1222,13 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                       type="button"
                       onClick={() => setPinnedGachaIds([])}
                       style={{
+                        minHeight: '44px',
                         background: '#fffbeb',
                         border: '1px solid #fcd34d',
                         color: '#92400e',
-                        fontWeight: 700,
-                        fontSize: '0.69rem',
-                        padding: '4px 8px',
+                        fontWeight: 800,
+                        fontSize: '0.88rem',
+                        padding: '8px 14px',
                         borderRadius: '999px',
                       }}
                     >
@@ -1378,7 +1379,7 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                     );
                   })}
                 </div>
-                <div style={{ fontSize: '0.67rem', color: '#64748b', marginTop: '5px' }}>
+                <div style={{ fontSize: '0.84rem', color: '#475569', marginTop: '8px', lineHeight: 1.5 }}>
                   📌 ヒント：使いたい食材チップをタップすると<strong>ピン留め固定</strong>でき、同じ味ルート内で相棒の野菜や味付けだけを次々ガチャ変更できます
                 </div>
               </div>
@@ -1399,18 +1400,18 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                     alignItems: 'center',
                     gap: '6px',
                     flexWrap: 'wrap',
-                    fontSize: '0.72rem',
+                    fontSize: '0.9rem',
                     fontWeight: 800,
                     color: '#334155',
                   }}
                 >
-                  <span style={{ background: '#fff7ed', color: '#c2410c', padding: '2px 7px', borderRadius: '6px' }}>
+                  <span style={{ background: '#fff7ed', color: '#c2410c', padding: '4px 9px', borderRadius: '8px' }}>
                     🔥 約{singleSelectionQuickSummary.calories}kcal
                   </span>
-                  <span style={{ background: '#eff6ff', color: '#1d4ed8', padding: '2px 7px', borderRadius: '6px' }}>
+                  <span style={{ background: '#eff6ff', color: '#1d4ed8', padding: '4px 9px', borderRadius: '8px' }}>
                     💪 タンパク {singleSelectionQuickSummary.protein}g
                   </span>
-                  <span style={{ background: '#f1f5f9', color: '#475569', padding: '2px 7px', borderRadius: '6px' }}>
+                  <span style={{ background: '#f1f5f9', color: '#475569', padding: '4px 9px', borderRadius: '8px' }}>
                     🧂 塩分 {singleSelectionQuickSummary.salt}g
                   </span>
                 </div>
@@ -2449,7 +2450,8 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                   justifyContent: 'space-between',
                   alignItems: 'center',
                   marginBottom: '8px',
-                  fontSize: '0.76rem',
+                  fontSize: '0.94rem',
+                  gap: '8px',
                 }}
               >
                 <strong style={{ color: '#0f172a' }}>
@@ -2458,9 +2460,17 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsFloatingSearchOpen(false)}
-                  style={{ color: '#64748b', padding: '2px' }}
+                  aria-label="閉じる"
+                  style={{
+                    minWidth: '44px',
+                    minHeight: '44px',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    color: '#475569',
+                  }}
                 >
-                  <X size={16} />
+                  <X size={20} />
                 </button>
               </div>
               <div className="floating-search-grid">
@@ -2530,7 +2540,8 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                   justifyContent: 'space-between',
                   alignItems: 'center',
                   marginBottom: '6px',
-                  fontSize: '0.76rem',
+                  fontSize: '0.94rem',
+                  gap: '8px',
                 }}
               >
                 <strong style={{ color: '#0f172a' }}>
@@ -2539,12 +2550,20 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsFloatingConsumeOpen(false)}
-                  style={{ color: '#64748b', padding: '2px' }}
+                  aria-label="閉じる"
+                  style={{
+                    minWidth: '44px',
+                    minHeight: '44px',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    color: '#475569',
+                  }}
                 >
-                  <X size={16} />
+                  <X size={20} />
                 </button>
               </div>
-              <p style={{ fontSize: '0.68rem', color: '#64748b', margin: '0 0 8px 0' }}>
+              <p style={{ fontSize: '0.84rem', color: '#475569', margin: '0 0 8px 0' }}>
                 ※生鮮・消費食材のみ在庫を -1 し、醤油・塩・油などの常備調味料は自動で維持します
               </p>
 
