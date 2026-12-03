@@ -123,14 +123,7 @@ export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({
         </div>
 
         {/* 図鑑モード ⇔ 調理ハック事典モード 切替タブ */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: '1fr 1fr',
-            gap: '8px',
-            marginBottom: '12px',
-          }}
-        >
+        <div className="enc-submode-tabs">
           <button
             type="button"
             onClick={() => setSubMode('ingredients')}
@@ -139,10 +132,11 @@ export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({
               alignItems: 'center',
               justifyContent: 'center',
               gap: '6px',
+              minHeight: '46px',
               padding: '10px 12px',
               borderRadius: '12px',
               fontWeight: 800,
-              fontSize: '0.84rem',
+              fontSize: '0.9rem',
               background: subMode === 'ingredients' ? '#16a34a' : '#f1f5f9',
               color: subMode === 'ingredients' ? '#ffffff' : '#475569',
             }}
@@ -159,10 +153,11 @@ export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({
               alignItems: 'center',
               justifyContent: 'center',
               gap: '6px',
+              minHeight: '46px',
               padding: '10px 12px',
               borderRadius: '12px',
               fontWeight: 800,
-              fontSize: '0.84rem',
+              fontSize: '0.9rem',
               background: subMode === 'hacks' ? '#d97706' : '#f1f5f9',
               color: subMode === 'hacks' ? '#ffffff' : '#475569',
             }}

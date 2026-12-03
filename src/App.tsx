@@ -14,6 +14,7 @@ import {
   Calculator,
   Info,
   ExternalLink,
+  WifiOff,
 } from 'lucide-react';
 import { INGREDIENTS_MASTER } from './data/masterData';
 import type { MainTab, StockRecord, ShoppingItem } from './types';
@@ -99,6 +100,21 @@ export const App: React.FC = () => {
   const [isInfoOpen, setIsInfoOpen] = useState<boolean>(false);
   const [focusedEncyclopediaId, setFocusedEncyclopediaId] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [isOffline, setIsOffline] = useState<boolean>(() =>
+    typeof navigator !== 'undefined' ? !navigator.onLine : false
+  );
+
+  // オフライン／オンライン状態のリアルタイム検知（地下スーパー等の圏外対応）
+  useEffect(() => {
+    const handleOnline = () => setIsOffline(false);
+    const handleOffline = () => setIsOffline(true);
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+    };
+  }, []);
 
   // 選択中のハッシュタグ（破損データ混入時も安全にフォールバック）
   const [selectedIds, setSelectedIds] = useState<string[]>(() =>
@@ -295,8 +311,14 @@ export const App: React.FC = () => {
 
   return (
     <div className="app-shell">
-      {/* 上部固定ヘッダー：正式タイトル「メシトク」＆ワンタッチ切替式「100gお得計算機」常駐ボタン */}
+      {/* 上部固定ヘッダー：オフライン通知バー（圏外時のみ表示）＋正式タイトル「メシトク」＆「100gお得計算機」常駐ボタン */}
       <header className="app-header">
+        {isOffline && (
+          <div className="offline-status-bar" role="status" aria-live="polite">
+            <WifiOff size={15} />
+            <span>オフライン中（計算・在庫機能は利用可能）</span>
+          </div>
+        )}
         <div className="header-inner">
           <div className="brand-box" onClick={() => setActiveTab('recipe')}>
             <span className="brand-logo">🥗</span>
@@ -312,7 +334,7 @@ export const App: React.FC = () => {
             onClick={() => setIsCalcOpen(true)}
           >
             <Calculator size={17} />
-            <span>🧮 100gお得計算機</span>
+            <span>100gお得電卓</span>
           </button>
         </div>
       </header>

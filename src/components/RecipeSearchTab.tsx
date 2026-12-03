@@ -1099,13 +1099,7 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
           </div>
         </div>
 
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(165px, 1fr))',
-            gap: '8px',
-          }}
-        >
+        <div className="scene-gacha-grid">
           {SCENE_PRESETS.map((scene) => {
             const isActiveScene = activeGachaSlot?.sourceId === scene.id;
             return (
@@ -1114,18 +1108,19 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                 type="button"
                 onClick={() => handleRunSceneGacha(scene.id)}
                 style={{
+                  minHeight: '52px',
                   background: isActiveScene ? '#fefce8' : '#ffffff',
                   border: isActiveScene ? '2px solid #16a34a' : '1.5px solid #4ade80',
                   borderRadius: '12px',
-                  padding: '9px 11px',
+                  padding: '10px 12px',
                   textAlign: 'left',
                   boxShadow: '0 2px 6px rgba(22, 163, 74, 0.08)',
                 }}
               >
-                <div style={{ fontWeight: 800, fontSize: '0.84rem', color: '#14532d' }}>
+                <div style={{ fontWeight: 800, fontSize: '0.92rem', color: '#14532d' }}>
                   {scene.label}
                 </div>
-                <div style={{ fontSize: '0.68rem', color: '#15803d', marginTop: '2px' }}>
+                <div style={{ fontSize: '0.78rem', color: '#15803d', marginTop: '2px' }}>
                   {scene.subLabel}
                 </div>
               </button>
@@ -1135,18 +1130,19 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
             type="button"
             onClick={handleRandomInStockGacha}
             style={{
+              minHeight: '52px',
               background: '#16a34a',
               color: '#ffffff',
               borderRadius: '12px',
-              padding: '9px 11px',
+              padding: '10px 12px',
               textAlign: 'left',
               boxShadow: '0 3px 10px rgba(22, 163, 74, 0.25)',
             }}
           >
-            <div style={{ fontWeight: 800, fontSize: '0.84rem' }}>
+            <div style={{ fontWeight: 800, fontSize: '0.92rem' }}>
               🎲 家の在庫100%ガチャ
             </div>
-            <div style={{ fontSize: '0.68rem', opacity: 0.92, marginTop: '2px' }}>
+            <div style={{ fontSize: '0.78rem', opacity: 0.94, marginTop: '2px' }}>
               今あるストックだけからランダム3〜4品を選出！
             </div>
           </button>
@@ -1246,7 +1242,8 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                     style={{
                       display: 'inline-flex',
                       alignItems: 'center',
-                      gap: '4px',
+                      gap: '5px',
+                      minHeight: '44px',
                       background: isAllPinned
                         ? '#f1f5f9'
                         : activePinCount > 0
@@ -1254,19 +1251,19 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                         : '#16a34a',
                       color: isAllPinned ? '#94a3b8' : '#ffffff',
                       fontWeight: 800,
-                      fontSize: '0.73rem',
-                      padding: '5px 11px',
+                      fontSize: '0.84rem',
+                      padding: '8px 14px',
                       borderRadius: '999px',
                       cursor: isAllPinned ? 'not-allowed' : 'pointer',
                     }}
                   >
-                    <Dices size={13} />
+                    <Dices size={15} />
                     <span>
                       {isAllPinned
                         ? '全タグ固定中'
                         : activePinCount > 0
-                        ? '🔄 固定以外のタグを再抽選'
-                        : '🔄 もう1回ランダム抽選'}
+                        ? '固定以外を再抽選'
+                        : 'もう1回ランダム抽選'}
                     </span>
                   </button>
                 </div>
@@ -1316,7 +1313,8 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                             display: 'inline-flex',
                             alignItems: 'center',
                             gap: '4px',
-                            padding: '5px 10px',
+                            minHeight: '44px',
+                            padding: '8px 12px',
                             borderRadius: '999px',
                             background: isPinned
                               ? '#fef3c7'
@@ -1329,7 +1327,7 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                               ? '1.5px solid #4ade80'
                               : '1px solid #cbd5e1',
                             fontWeight: 800,
-                            fontSize: '0.78rem',
+                            fontSize: '0.84rem',
                             color: '#0f172a',
                             boxShadow: isPinned
                               ? '0 2px 6px rgba(245, 158, 11, 0.25)'
@@ -1417,36 +1415,36 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                   </span>
                 </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                <div className="gacha-ext-links">
                   <a
                     href={getExternalRecipeUrl('kurashiru')}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="ext-site-btn site-kurashiru"
-                    style={{ padding: '6px 10px', fontSize: '0.74rem', borderRadius: '8px' }}
+                    style={{ minHeight: '44px', padding: '8px 12px', fontSize: '0.86rem', borderRadius: '10px' }}
                   >
                     <span>🎬 クラシル動画で見る</span>
-                    <ExternalLink size={12} />
+                    <ExternalLink size={14} />
                   </a>
                   <a
                     href={getExternalRecipeUrl('cookpad')}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="ext-site-btn site-cookpad"
-                    style={{ padding: '6px 10px', fontSize: '0.74rem', borderRadius: '8px' }}
+                    style={{ minHeight: '44px', padding: '8px 12px', fontSize: '0.86rem', borderRadius: '10px' }}
                   >
                     <span>🍳 クックパッド写真で見る</span>
-                    <ExternalLink size={12} />
+                    <ExternalLink size={14} />
                   </a>
                   <a
                     href={getExternalRecipeUrl('youtube')}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="ext-site-btn site-youtube"
-                    style={{ padding: '6px 10px', fontSize: '0.74rem', borderRadius: '8px' }}
+                    style={{ minHeight: '44px', padding: '8px 12px', fontSize: '0.86rem', borderRadius: '10px' }}
                   >
                     <span>▶️ YouTube</span>
-                    <ExternalLink size={12} />
+                    <ExternalLink size={14} />
                   </a>
                 </div>
               </div>
@@ -1523,20 +1521,19 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
               placeholder="🔍 タグ検索 (例: 豆苗, 塩サバ, 豆乳...)"
               value={tagSearchQuery}
               onChange={(e) => setTagSearchQuery(e.target.value)}
-              className="shopping-memo-input"
-              style={{ padding: '5px 10px', fontSize: '0.76rem', minWidth: '185px' }}
+              className="shopping-memo-input tag-search-input"
             />
             <button
               type="button"
               className={`stock-filter-btn ${onlyInStock ? 'active' : ''}`}
               onClick={() => setOnlyInStock(!onlyInStock)}
             >
-              <PackageCheck size={14} />
+              <PackageCheck size={15} />
               <span>{onlyInStock ? '在庫ありのみ表示中' : '📦 在庫ありに絞る'}</span>
             </button>
             {selectedIds.length > 0 && (
               <button type="button" className="clear-tags-btn" onClick={onClearSelection}>
-                <RotateCcw size={13} /> リセット
+                <RotateCcw size={14} /> リセット
               </button>
             )}
           </div>
@@ -1603,12 +1600,13 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '6px',
-                  padding: '8px 18px',
+                  minHeight: '44px',
+                  padding: '10px 18px',
                   borderRadius: '999px',
                   background: '#f1f5f9',
                   border: '1px solid #cbd5e1',
                   fontWeight: 800,
-                  fontSize: '0.8rem',
+                  fontSize: '0.88rem',
                   color: '#0f172a',
                 }}
               >
@@ -1623,12 +1621,13 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '6px',
-                  padding: '7px 16px',
+                  minHeight: '44px',
+                  padding: '10px 18px',
                   borderRadius: '999px',
                   background: '#f8fafc',
                   border: '1px solid #cbd5e1',
                   fontWeight: 700,
-                  fontSize: '0.77rem',
+                  fontSize: '0.86rem',
                   color: '#475569',
                 }}
               >
@@ -1725,15 +1724,9 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
           </div>
 
           {/* 3-③：目標基準値の2段階切替 [女性標準 / 男性標準] ＋ カロリー表示 */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+          <div className="nutrition-header-controls">
             <div
-              style={{
-                display: 'inline-flex',
-                background: '#f1f5f9',
-                padding: '3px',
-                borderRadius: '999px',
-                border: '1px solid #cbd5e1',
-              }}
+              className="gender-toggle-group"
               role="group"
               aria-label="目標基準の性別切替"
             >
@@ -1741,9 +1734,10 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                 type="button"
                 onClick={() => setTargetGender('female')}
                 style={{
-                  fontSize: '0.74rem',
+                  minHeight: '44px',
+                  fontSize: '0.84rem',
                   fontWeight: 800,
-                  padding: '4px 10px',
+                  padding: '6px 12px',
                   borderRadius: '999px',
                   background: targetGender === 'female' ? '#ec4899' : 'transparent',
                   color: targetGender === 'female' ? '#ffffff' : '#475569',
@@ -1755,9 +1749,10 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                 type="button"
                 onClick={() => setTargetGender('male')}
                 style={{
-                  fontSize: '0.74rem',
+                  minHeight: '44px',
+                  fontSize: '0.84rem',
                   fontWeight: 800,
-                  padding: '4px 10px',
+                  padding: '6px 12px',
                   borderRadius: '999px',
                   background: targetGender === 'male' ? '#2563eb' : 'transparent',
                   color: targetGender === 'male' ? '#ffffff' : '#475569',
@@ -1804,14 +1799,15 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
               </strong>
             </div>
 
-            <div style={{ display: 'flex', gap: '4px' }}>
+            <div className="tracker-mode-group">
               <button
                 type="button"
                 onClick={() => setNutritionViewMode('single')}
                 style={{
-                  fontSize: '0.74rem',
+                  minHeight: '44px',
+                  fontSize: '0.83rem',
                   fontWeight: 800,
-                  padding: '5px 10px',
+                  padding: '6px 12px',
                   borderRadius: '999px',
                   background: nutritionViewMode === 'single' ? '#16a34a' : '#e2e8f0',
                   color: nutritionViewMode === 'single' ? '#ffffff' : '#475569',
@@ -1823,27 +1819,22 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                 type="button"
                 onClick={() => setNutritionViewMode('daily')}
                 style={{
-                  fontSize: '0.74rem',
+                  minHeight: '44px',
+                  fontSize: '0.83rem',
                   fontWeight: 800,
-                  padding: '5px 10px',
+                  padding: '6px 12px',
                   borderRadius: '999px',
                   background: nutritionViewMode === 'daily' ? '#0284c7' : '#e2e8f0',
                   color: nutritionViewMode === 'daily' ? '#ffffff' : '#475569',
                 }}
               >
-                📅 今日1日(朝・昼・晩)トータル診断
+                📅 今日1日トータル診断
               </button>
             </div>
           </div>
 
           {/* 朝・昼・晩の3スロット表示 ＋ 外食ワンタップ記録ボタン */}
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-              gap: '8px',
-            }}
-          >
+          <div className="meal-tracker-slots-grid">
             {(
               [
                 { slot: 'breakfast' as MealSlot, label: '🌅 朝食', data: dailyLog.breakfast },
@@ -1872,16 +1863,17 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                   }}
                 >
                   <strong>{label}</strong>
-                  <div style={{ display: 'flex', gap: '4px' }}>
+                  <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
                     <button
                       type="button"
                       onClick={() => handleRecordToMealSlot(slot)}
                       style={{
+                        minHeight: '44px',
                         background: '#e0f2fe',
                         color: '#0369a1',
                         fontWeight: 800,
-                        fontSize: '0.68rem',
-                        padding: '2px 7px',
+                        fontSize: '0.82rem',
+                        padding: '8px 12px',
                         borderRadius: '999px',
                       }}
                     >
@@ -1892,16 +1884,23 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                         type="button"
                         onClick={() => handleClearMealSlot(slot)}
                         title="クリア"
-                        style={{ color: '#94a3b8', padding: '2px' }}
+                        style={{
+                          minWidth: '44px',
+                          minHeight: '44px',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          color: '#64748b',
+                        }}
                       >
-                        <Trash2 size={12} />
+                        <Trash2 size={16} />
                       </button>
                     )}
                   </div>
                 </div>
 
                 {/* 自炊しなかった日の外食・コンビニ1タップ記録ボタン */}
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                   {EXTERNAL_MEAL_PRESETS.map((ext) => {
                     const isActiveExt = data.includes(ext.id);
                     return (
@@ -1910,10 +1909,11 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                         type="button"
                         onClick={() => handleRecordToMealSlot(slot, [ext.id])}
                         style={{
-                          fontSize: '0.66rem',
+                          minHeight: '44px',
+                          fontSize: '0.8rem',
                           fontWeight: 700,
-                          padding: '2px 6px',
-                          borderRadius: '6px',
+                          padding: '8px 10px',
+                          borderRadius: '8px',
                           background: isActiveExt ? '#f59e0b' : '#f8fafc',
                           color: isActiveExt ? '#ffffff' : '#475569',
                           border: isActiveExt ? '1px solid #d97706' : '1px solid #cbd5e1',
@@ -1977,9 +1977,10 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                         display: 'inline-flex',
                         alignItems: 'center',
                         gap: '4px',
-                        padding: '2px 8px',
+                        minHeight: '44px',
+                        padding: '8px 12px',
                         borderRadius: '999px',
-                        fontSize: '0.71rem',
+                        fontSize: '0.82rem',
                         fontWeight: 700,
                         background: isEditing
                           ? '#0284c7'
@@ -2051,10 +2052,11 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                             type="button"
                             onClick={() => setPortion(targetItem.id, opt.mult)}
                             style={{
-                              padding: '3px 9px',
+                              minHeight: '44px',
+                              padding: '8px 12px',
                               borderRadius: '999px',
                               fontWeight: 800,
-                              fontSize: '0.72rem',
+                              fontSize: '0.82rem',
                               background: currentMult === opt.mult ? '#0284c7' : '#ffffff',
                               color: currentMult === opt.mult ? '#ffffff' : '#0369a1',
                               border: '1px solid #38bdf8',
@@ -2461,56 +2463,50 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                   <X size={16} />
                 </button>
               </div>
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(2, 1fr)',
-                  gap: '6px',
-                }}
-              >
+              <div className="floating-search-grid">
                 <a
                   href={getExternalRecipeUrl('cookpad')}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="ext-site-btn site-cookpad"
-                  style={{ padding: '9px 10px', fontSize: '0.78rem' }}
+                  style={{ minHeight: '44px', padding: '10px 12px', fontSize: '0.88rem' }}
                   onClick={() => setIsFloatingSearchOpen(false)}
                 >
                   <span>🍳 クックパッド</span>
-                  <ExternalLink size={13} />
+                  <ExternalLink size={14} />
                 </a>
                 <a
                   href={getExternalRecipeUrl('kurashiru')}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="ext-site-btn site-kurashiru"
-                  style={{ padding: '9px 10px', fontSize: '0.78rem' }}
+                  style={{ minHeight: '44px', padding: '10px 12px', fontSize: '0.88rem' }}
                   onClick={() => setIsFloatingSearchOpen(false)}
                 >
                   <span>🎬 クラシル動画</span>
-                  <ExternalLink size={13} />
+                  <ExternalLink size={14} />
                 </a>
                 <a
                   href={getExternalRecipeUrl('rakuten')}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="ext-site-btn site-rakuten"
-                  style={{ padding: '9px 10px', fontSize: '0.78rem' }}
+                  style={{ minHeight: '44px', padding: '10px 12px', fontSize: '0.88rem' }}
                   onClick={() => setIsFloatingSearchOpen(false)}
                 >
                   <span>📕 楽天レシピ</span>
-                  <ExternalLink size={13} />
+                  <ExternalLink size={14} />
                 </a>
                 <a
                   href={getExternalRecipeUrl('youtube')}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="ext-site-btn site-youtube"
-                  style={{ padding: '9px 10px', fontSize: '0.78rem' }}
+                  style={{ minHeight: '44px', padding: '10px 12px', fontSize: '0.88rem' }}
                   onClick={() => setIsFloatingSearchOpen(false)}
                 >
                   <span>▶️ YouTube</span>
-                  <ExternalLink size={13} />
+                  <ExternalLink size={14} />
                 </a>
               </div>
             </div>
@@ -2552,64 +2548,54 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                 ※生鮮・消費食材のみ在庫を -1 し、醤油・塩・油などの常備調味料は自動で維持します
               </p>
 
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(3, 1fr)',
-                  gap: '6px',
-                  marginBottom: '7px',
-                }}
-              >
+              <div className="floating-consume-grid">
                 <button
                   type="button"
                   onClick={() => handleRecordAndConsumeUnified('breakfast', '🌅 朝食')}
                   style={{
+                    minHeight: '48px',
                     background: '#fffbeb',
                     border: '1.5px solid #f59e0b',
                     color: '#92400e',
                     fontWeight: 800,
-                    fontSize: '0.74rem',
-                    padding: '9px 6px',
+                    fontSize: '0.84rem',
+                    padding: '9px 8px',
                     borderRadius: '10px',
                   }}
                 >
-                  🌅 朝食に記録
-                  <br />
-                  <span style={{ fontSize: '0.66rem' }}>＆ 在庫 -1</span>
+                  🌅 朝食に記録 ＆ 在庫 -1
                 </button>
                 <button
                   type="button"
                   onClick={() => handleRecordAndConsumeUnified('lunch', '☀️ 昼食')}
                   style={{
+                    minHeight: '48px',
                     background: '#fff7ed',
                     border: '1.5px solid #fb923c',
                     color: '#9a3412',
                     fontWeight: 800,
-                    fontSize: '0.74rem',
-                    padding: '9px 6px',
+                    fontSize: '0.84rem',
+                    padding: '9px 8px',
                     borderRadius: '10px',
                   }}
                 >
-                  ☀️ 昼食に記録
-                  <br />
-                  <span style={{ fontSize: '0.66rem' }}>＆ 在庫 -1</span>
+                  ☀️ 昼食に記録 ＆ 在庫 -1
                 </button>
                 <button
                   type="button"
                   onClick={() => handleRecordAndConsumeUnified('dinner', '🌙 夕食')}
                   style={{
+                    minHeight: '48px',
                     background: '#fef3c7',
                     border: '2px solid #d97706',
                     color: '#78350f',
                     fontWeight: 800,
-                    fontSize: '0.74rem',
-                    padding: '9px 6px',
+                    fontSize: '0.84rem',
+                    padding: '9px 8px',
                     borderRadius: '10px',
                   }}
                 >
-                  🌙 夕食に記録
-                  <br />
-                  <span style={{ fontSize: '0.66rem' }}>＆ 在庫 -1</span>
+                  🌙 夕食に記録 ＆ 在庫 -1
                 </button>
               </div>
 
@@ -2621,12 +2607,13 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                 }}
                 style={{
                   width: '100%',
+                  minHeight: '44px',
                   background: '#f8fafc',
                   border: '1px solid #cbd5e1',
                   color: '#334155',
                   fontWeight: 700,
-                  fontSize: '0.73rem',
-                  padding: '7px 10px',
+                  fontSize: '0.84rem',
+                  padding: '9px 10px',
                   borderRadius: '8px',
                 }}
               >
@@ -2636,41 +2623,17 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
           )}
 
           {/* メインフローティングバー */}
-          <div
-            style={{
-              background: 'rgba(15, 23, 42, 0.94)',
-              backdropFilter: 'blur(10px)',
-              borderRadius: '14px',
-              padding: '8px 10px',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-              boxShadow: '0 8px 24px rgba(15, 23, 42, 0.28)',
-            }}
-          >
+          <div className="floating-action-bar">
             <button
               type="button"
               onClick={() => {
                 setIsFloatingSearchOpen(!isFloatingSearchOpen);
                 setIsFloatingConsumeOpen(false);
               }}
-              style={{
-                flex: 1.1,
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '6px',
-                background: 'linear-gradient(135deg, #16a34a, #15803d)',
-                color: '#ffffff',
-                fontWeight: 800,
-                fontSize: '0.8rem',
-                padding: '10px 10px',
-                borderRadius: '10px',
-                whiteSpace: 'nowrap',
-              }}
+              className="floating-bar-btn search"
             >
-              <Search size={15} />
-              <span>🔍 この{selectedIds.length}品でレシピ検索</span>
+              <Search size={16} />
+              <span>レシピ検索 ({selectedIds.length}品)</span>
             </button>
 
             <button
@@ -2679,24 +2642,11 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                 setIsFloatingConsumeOpen(!isFloatingConsumeOpen);
                 setIsFloatingSearchOpen(false);
               }}
-              style={{
-                flex: 1.05,
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '5px',
-                background: '#f59e0b',
-                color: '#ffffff',
-                fontWeight: 800,
-                fontSize: '0.77rem',
-                padding: '10px 8px',
-                borderRadius: '10px',
-                whiteSpace: 'nowrap',
-              }}
+              className="floating-bar-btn consume"
               title="朝・昼・晩への食事記録と、使った生鮮食材の在庫 -1（調味料は維持）をワンタップで実行"
             >
-              <UtensilsCrossed size={14} />
-              <span>🍽️ 食事記録 ＆ 在庫 -1</span>
+              <UtensilsCrossed size={15} />
+              <span>食事記録 ＆ 在庫 -1</span>
             </button>
           </div>
         </div>

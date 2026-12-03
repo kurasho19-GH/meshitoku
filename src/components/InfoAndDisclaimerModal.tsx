@@ -444,12 +444,12 @@ export const InfoAndDisclaimerModal: React.FC<InfoAndDisclaimerModalProps> = ({
                   onChange={(e) => setRestoreJsonText(e.target.value)}
                   style={{
                     width: '100%',
-                    padding: '8px',
+                    padding: '10px',
                     borderRadius: '8px',
                     border: '1px solid #94a3b8',
-                    fontSize: '0.73rem',
+                    fontSize: '1rem',
                     fontFamily: 'monospace',
-                    marginBottom: '6px',
+                    marginBottom: '8px',
                   }}
                 />
                 <button

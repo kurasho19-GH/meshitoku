@@ -27,12 +27,35 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Meiryo', sans-serif;
+  font-size: 0.9375rem; /* 15px 基準 */
   background-color: var(--bg-page);
   color: var(--text-main);
-  line-height: 1.5;
+  line-height: 1.55;
   overflow-x: hidden;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
+/* スマホ実機での自動ズーム防止（16px以上を強制）＆タップしやすい高さ確保 */
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: 16px !important;
+  min-height: 44px;
 }
 
 button {
@@ -40,6 +63,20 @@ button {
   cursor: pointer;
   border: none;
   background: none;
+}
+
+/* オフライン通知バー（圏外時のみヘッダー上部に控えめに表示） */
+.offline-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #334155;
+  color: #f8fafc;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 7px 12px;
+  text-align: center;
 }
 
 /* ==========================================
@@ -119,21 +156,24 @@ button {
   transform: scale(0.97);
 }
 
-/* トースト通知 */
+/* トースト通知（375px幅でも画面外へはみ出さないよう折り返し対応） */
 .app-toast {
   position: fixed;
-  top: 66px;
+  top: 72px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 90;
   background: #0f172a;
   color: #ffffff;
-  font-size: 0.84rem;
+  font-size: 0.88rem;
   font-weight: 700;
-  padding: 10px 18px;
-  border-radius: 999px;
+  padding: 10px 16px;
+  border-radius: 14px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
-  white-space: nowrap;
+  max-width: calc(100vw - 24px);
+  width: max-content;
+  white-space: normal;
+  text-align: center;
   animation: fadeSlideDown 0.2s ease-out;
 }
 
@@ -2319,7 +2359,504 @@ button {
   background: #f8fafc;
   border: 1px dashed #cbd5e1;
   border-radius: 12px;
-  font-size: 0.8rem;
+  font-size: 0.88rem;
   color: var(--text-sub);
   text-align: center;
+}
+
+/* ==========================================
+   共通グリッド・フローティングバー・レスポンシブ補助クラス
+   ========================================== */
+.scene-gacha-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 8px;
+}
+
+.gacha-ext-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tag-search-input {
+  min-width: 200px;
+  padding: 9px 12px;
+}
+
+.nutrition-header-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.gender-toggle-group {
+  display: inline-flex;
+  background: #f1f5f9;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+}
+
+.tracker-mode-group {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.meal-tracker-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.enc-submode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.bp-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 8px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.floating-search-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.floating-consume-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.floating-action-bar {
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 14px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.28);
+}
+
+.floating-bar-btn {
+  flex: 1;
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.88rem;
+  padding: 10px 8px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+.floating-bar-btn.search {
+  background: linear-gradient(135deg, #16a34a, #15803d);
+}
+
+.floating-bar-btn.consume {
+  background: #f59e0b;
+}
+
+.query-preview-code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* ==========================================
+   スマートフォン実機最適化（横幅 768px 未満）
+   ・基本フォント 14px〜16px 基準へ引き上げ
+   ・複数列グリッド・電卓比較・栄養グラフ・在庫台帳を1カラム縦積み化
+   ・全ボタン・タブ・ステッパーのタップ高さ 44px 以上を確保
+   ========================================== */
+@media (max-width: 767px) {
+  body {
+    font-size: 0.9375rem; /* 15px */
+  }
+
+  .app-shell {
+    padding-bottom: 96px;
+  }
+
+  .header-inner {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .brand-box {
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+  }
+
+  .brand-box > div {
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+  }
+
+  .brand-logo {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+
+  .brand-title {
+    font-size: 1.12rem;
+    line-height: 1.2;
+  }
+
+  .brand-tagline {
+    font-size: 0.72rem;
+    line-height: 1.25;
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  .header-calc-btn {
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+
+  .calc-back-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .shopping-check-btn {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+
+  .pill-info-btn {
+    min-height: 36px;
+    padding: 4px 10px;
+    font-size: 0.78rem;
+  }
+
+  .app-main {
+    padding: 12px 10px 28px;
+  }
+
+  .section-card {
+    padding: 14px 12px;
+  }
+
+  .section-title {
+    font-size: 1.05rem;
+  }
+
+  .section-subtitle {
+    font-size: 0.875rem; /* 14px */
+    line-height: 1.45;
+  }
+
+  /* 下部固定4タブナビ：44px以上の片手タップ領域＆375px幅で文字潰れ防止 */
+  .bottom-tab-nav {
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .bottom-tab-btn {
+    min-height: 50px;
+    padding: 6px 2px;
+  }
+
+  .tab-label {
+    font-size: 0.76rem;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+
+  /* PCで横並びのカード・電卓比較・栄養グラフ・在庫リストをすべて1カラム縦積みへ統一 */
+  .scene-gacha-grid,
+  .external-sites-grid,
+  .choitashi-cards,
+  .nutrition-visual-grid,
+  .meal-tracker-slots-grid,
+  .stock-ledger-grid,
+  .judge-columns-grid,
+  .encyclopedia-cards-grid,
+  .hacks-grid,
+  .shelf-life-bar,
+  .enc-submode-tabs,
+  .craving-selector-grid,
+  .alternatives-grid,
+  .calc-cards-grid,
+  .bp-cards-grid,
+  .floating-search-grid,
+  .floating-consume-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .gacha-ext-links {
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .gacha-ext-links .ext-site-btn {
+    width: 100%;
+  }
+
+  /* 検索欄・クイックアクションをスマホ幅いっぱいに整列 */
+  .header-quick-actions {
+    width: 100%;
+  }
+
+  .tag-search-input {
+    width: 100%;
+    min-width: 0;
+    flex: 1 1 100%;
+  }
+
+  .shopping-add-form {
+    flex-direction: column;
+  }
+
+  .shopping-text-input,
+  .shopping-memo-input,
+  .shopping-submit-btn {
+    width: 100%;
+    min-height: 46px;
+  }
+
+  .enc-search-bar {
+    flex-direction: column;
+  }
+
+  .enc-input-wrap,
+  .scissors-filter-btn {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    justify-content: center;
+  }
+
+  /* 男女目標切替・1食/1日切替をフル幅2分割44pxボタンに整列 */
+  .nutrition-header-controls {
+    width: 100%;
+  }
+
+  .gender-toggle-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+
+  .gender-toggle-group button {
+    width: 100%;
+    text-align: center;
+    padding: 8px 6px !important;
+    font-size: 0.84rem !important;
+  }
+
+  .tracker-mode-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+
+  .tracker-mode-group button {
+    width: 100%;
+    text-align: center;
+    padding: 8px 6px !important;
+    font-size: 0.82rem !important;
+  }
+
+  /* ちょい足し提案カード：縦積みにしてボタンを押しやすく */
+  .choitashi-item-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .choitashi-add-btn {
+    width: 100%;
+    min-height: 44px;
+    justify-content: center;
+    font-size: 0.88rem;
+  }
+
+  /* 主要ボタン・チップ・ステッパー類のタップ領域 44px 以上保証 ＆ 14px〜16px文字サイズ */
+  .zubora-kw-chip,
+  .cat-tab-btn,
+  .stock-filter-btn,
+  .clear-tags-btn,
+  .hashtag-chip,
+  .ext-site-btn,
+  .restock-bulk-btn,
+  .shopping-check-btn,
+  .lvl-btn,
+  .to-cart-mini-btn,
+  .enc-action-btn,
+  .craving-choice-btn,
+  .csl-jump-btn,
+  .csl-add-cart-btn,
+  .calc-back-btn,
+  .tax-toggle-btn,
+  .calc-reset-btn,
+  .calc-field-box,
+  .discount-chip,
+  .preset-g-btn,
+  .keypad-btn {
+    min-height: 44px;
+  }
+
+  .hashtag-chip {
+    padding: 9px 13px;
+    font-size: 0.9rem; /* 14.4px */
+  }
+
+  .cat-tab-btn,
+  .zubora-kw-chip,
+  .stock-filter-btn,
+  .clear-tags-btn {
+    padding: 9px 14px;
+    font-size: 0.875rem; /* 14px */
+  }
+
+  .ext-site-btn {
+    min-height: 48px;
+    font-size: 0.92rem;
+  }
+
+  /* 在庫台帳の＋／－ボタンを親指で押しやすいサイズへ拡大 */
+  .stock-controls-row {
+    flex-wrap: wrap;
+  }
+
+  .qty-stepper {
+    min-height: 46px;
+    padding: 3px 6px;
+  }
+
+  .qty-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .qty-display {
+    font-size: 0.95rem;
+    font-weight: 800;
+  }
+
+  .seasoning-level-btns {
+    flex: 1;
+  }
+
+  .lvl-btn {
+    flex: 1;
+    font-size: 0.84rem;
+    padding: 8px 8px;
+  }
+
+  .to-cart-mini-btn {
+    font-size: 0.84rem;
+    padding: 8px 12px;
+  }
+
+  .shopping-del-btn {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* 図鑑カード内の3アクションボタンはスマホで縦またはフル幅折り返し */
+  .enc-card-actions {
+    flex-direction: column;
+  }
+
+  .enc-action-btn {
+    width: 100%;
+    font-size: 0.88rem;
+  }
+
+  .enc-methods-box,
+  .choitashi-reason,
+  .hack-desc,
+  .mechanism-explanation-box p,
+  .quick-action-callout,
+  .alt-food-reason {
+    font-size: 0.875rem; /* 14px */
+    line-height: 1.55;
+  }
+
+  .micro-bar-labels {
+    font-size: 0.875rem;
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+
+  /* 100gお得計算機モーダルのスマホ片手操作最適化 */
+  .calc-overlay {
+    padding: 6px;
+  }
+
+  .calc-container {
+    padding: 12px 11px;
+    border-radius: 16px;
+  }
+
+  .calc-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .tax-toggle-btn {
+    flex: 1;
+    font-size: 0.84rem;
+    padding: 8px 12px;
+  }
+
+  .discount-chips {
+    gap: 6px;
+  }
+
+  .discount-chip {
+    flex: 1 1 calc(33.33% - 6px);
+    text-align: center;
+    font-size: 0.84rem;
+    padding: 8px 6px;
+  }
+
+  .preset-g-btn {
+    font-size: 0.85rem;
+    padding: 8px 11px;
+  }
+
+  .keypad-btn {
+    min-height: 50px;
+    font-size: 1.2rem;
+  }
+
+  /* 下部フローティングバー（375pxでも文字切れゼロ） */
+  .floating-action-bar {
+    padding: 8px;
+    gap: 6px;
+  }
+
+  .floating-bar-btn {
+    font-size: 0.85rem;
+    padding: 10px 6px;
+  }
 }

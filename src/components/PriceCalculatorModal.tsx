@@ -375,7 +375,7 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
             aria-label="元の画面に戻る"
           >
             <ArrowLeft size={16} />
-            <span>↩ 元の画面に戻る</span>
+            <span>戻る</span>
           </button>
         </div>
 
@@ -456,12 +456,14 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
                 value={selectedBpId}
                 onChange={(e) => setSelectedBpId(e.target.value)}
                 style={{
-                  padding: '4px 8px',
+                  minHeight: '44px',
+                  padding: '6px 10px',
                   borderRadius: '8px',
                   border: '1px solid #f59e0b',
                   fontWeight: 800,
-                  fontSize: '0.78rem',
+                  fontSize: '1rem',
                   background: '#ffffff',
+                  width: '100%',
                   maxWidth: '100%',
                 }}
               >
@@ -756,16 +758,18 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
             onClick={() => setIsBottomListOpen(!isBottomListOpen)}
             style={{
               width: '100%',
+              minHeight: '46px',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              padding: '8px 12px',
+              padding: '10px 12px',
               borderRadius: '10px',
               background: isBottomListOpen ? '#fef3c7' : '#f8fafc',
               border: '1px solid #cbd5e1',
               fontWeight: 800,
-              fontSize: '0.82rem',
+              fontSize: '0.88rem',
               color: '#0f172a',
+              textAlign: 'left',
             }}
           >
             <span>
@@ -987,16 +991,7 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
               </div>
 
               {/* 底値カードグリッド */}
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fill, minmax(225px, 1fr))',
-                  gap: '6px',
-                  maxHeight: '250px',
-                  overflowY: 'auto',
-                  paddingRight: '4px',
-                }}
-              >
+              <div className="bp-cards-grid">
                 {filteredBottomList.map((bp) => {
                   const isSelected = bp.id === selectedBpId;
                   const isEditing = bp.id === editingBpId;
