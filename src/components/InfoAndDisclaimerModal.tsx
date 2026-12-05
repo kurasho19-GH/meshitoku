@@ -2,7 +2,7 @@
 // メシトク - 利用規約・免責事項・お問い合わせ・プライバシー・データ引き継ぎモーダル
 // ==========================================
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   X,
   ShieldAlert,
@@ -43,6 +43,30 @@ export const InfoAndDisclaimerModal: React.FC<InfoAndDisclaimerModalProps> = ({
   const [restoreJsonText, setRestoreJsonText] = useState<string>('');
   const [isRestoreOpen, setIsRestoreOpen] = useState<boolean>(false);
   const [confirmReset, setConfirmReset] = useState<boolean>(false);
+
+  const modalContainerRef = useRef<HTMLDivElement | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+
+  // モーダル開閉時の背面スクロールロック・フォーカス移動＆復帰・Escapeキー閉じ
+  useEffect(() => {
+    if (!isOpen) return;
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(() => {
+      modalContainerRef.current?.focus();
+    });
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = prevOverflow;
+      previousFocusRef.current?.focus();
+    };
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -107,18 +131,24 @@ export const InfoAndDisclaimerModal: React.FC<InfoAndDisclaimerModalProps> = ({
   };
 
   return (
-    <div className="calc-overlay" onClick={onClose}>
+    <div
+      className="calc-overlay"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="info-modal-title"
+    >
       <div
-        className="calc-container"
-        style={{ maxWidth: '680px' }}
+        ref={modalContainerRef}
+        tabIndex={-1}
+        className="calc-container info-modal-container"
         onClick={(e) => e.stopPropagation()}
       >
         {/* ヘッダー */}
         <div className="calc-header">
           <div className="calc-title-box">
-            <span className="calc-icon-badge">ℹ️</span>
             <div>
-              <h2 className="calc-title">利用規約・免責事項・ヘルプ</h2>
+              <h2 id="info-modal-title" className="calc-title">利用規約・免責事項・データ管理</h2>
               <p className="calc-subtitle">メシトク｜買い物・在庫・栄養・レシピを一本化</p>
             </div>
           </div>
@@ -134,18 +164,7 @@ export const InfoAndDisclaimerModal: React.FC<InfoAndDisclaimerModalProps> = ({
         </div>
 
         {statusMsg && (
-          <div
-            style={{
-              background: '#0f172a',
-              color: '#ffffff',
-              padding: '9px 12px',
-              borderRadius: '10px',
-              fontSize: '0.77rem',
-              fontWeight: 800,
-              marginBottom: '10px',
-              textAlign: 'center',
-            }}
-          >
+          <div className="modal-status-notice" role="status" aria-live="polite">
             {statusMsg}
           </div>
         )}
@@ -155,7 +174,7 @@ export const InfoAndDisclaimerModal: React.FC<InfoAndDisclaimerModalProps> = ({
             display: 'flex',
             flexDirection: 'column',
             gap: '12px',
-            fontSize: '0.78rem',
+            fontSize: '0.875rem',
             lineHeight: 1.65,
             color: '#334155',
           }}
@@ -352,8 +371,9 @@ export const InfoAndDisclaimerModal: React.FC<InfoAndDisclaimerModalProps> = ({
                   background: '#16a34a',
                   color: '#ffffff',
                   fontWeight: 800,
-                  fontSize: '0.74rem',
-                  padding: '7px 12px',
+                  fontSize: '0.84rem',
+                  minHeight: '44px',
+                  padding: '10px 14px',
                   borderRadius: '8px',
                 }}
               >
@@ -372,8 +392,9 @@ export const InfoAndDisclaimerModal: React.FC<InfoAndDisclaimerModalProps> = ({
                   border: '1px solid #94a3b8',
                   color: '#0f172a',
                   fontWeight: 700,
-                  fontSize: '0.74rem',
-                  padding: '7px 12px',
+                  fontSize: '0.84rem',
+                  minHeight: '44px',
+                  padding: '10px 14px',
                   borderRadius: '8px',
                 }}
               >
@@ -393,8 +414,9 @@ export const InfoAndDisclaimerModal: React.FC<InfoAndDisclaimerModalProps> = ({
                     border: '1px solid #fda4af',
                     color: '#be123c',
                     fontWeight: 700,
-                    fontSize: '0.74rem',
-                    padding: '7px 12px',
+                    fontSize: '0.84rem',
+                    minHeight: '44px',
+                    padding: '10px 14px',
                     borderRadius: '8px',
                   }}
                 >
@@ -402,7 +424,7 @@ export const InfoAndDisclaimerModal: React.FC<InfoAndDisclaimerModalProps> = ({
                   <span>初期状態にリセット</span>
                 </button>
               ) : (
-                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px', width: '100%', marginTop: '4px' }}>
                   <button
                     type="button"
                     onClick={handleFullReset}
@@ -410,8 +432,9 @@ export const InfoAndDisclaimerModal: React.FC<InfoAndDisclaimerModalProps> = ({
                       background: '#dc2626',
                       color: '#fff',
                       fontWeight: 800,
-                      fontSize: '0.73rem',
-                      padding: '7px 11px',
+                      fontSize: '0.84rem',
+                      minHeight: '44px',
+                      padding: '10px 14px',
                       borderRadius: '8px',
                     }}
                   >
@@ -424,8 +447,9 @@ export const InfoAndDisclaimerModal: React.FC<InfoAndDisclaimerModalProps> = ({
                       background: '#e2e8f0',
                       color: '#334155',
                       fontWeight: 700,
-                      fontSize: '0.73rem',
-                      padding: '7px 10px',
+                      fontSize: '0.84rem',
+                      minHeight: '44px',
+                      padding: '10px 14px',
                       borderRadius: '8px',
                     }}
                   >
@@ -462,8 +486,9 @@ export const InfoAndDisclaimerModal: React.FC<InfoAndDisclaimerModalProps> = ({
                     background: '#16a34a',
                     color: '#ffffff',
                     fontWeight: 800,
-                    fontSize: '0.75rem',
-                    padding: '6px 14px',
+                    fontSize: '0.85rem',
+                    minHeight: '44px',
+                    padding: '10px 16px',
                     borderRadius: '8px',
                   }}
                 >

@@ -77,7 +77,7 @@ export const CravingCounselorTab: React.FC<CravingCounselorTabProps> = ({
         <div className="section-header-row">
           <div>
             <h3 className="section-title">
-              <HeartPulse size={18} className="inline-icon" /> 腹ペコカウンセリング（欲求翻訳AI）
+              <HeartPulse size={18} className="inline-icon" aria-hidden="true" /><span>腹ペコ相談（食べたい欲求の栄養診断）</span>
             </h3>
             <p className="section-subtitle">
               「今、無性に食べたいもの」をタップしてください。身体が出している本当の栄養SOSを翻訳します
@@ -93,6 +93,7 @@ export const CravingCounselorTab: React.FC<CravingCounselorTabProps> = ({
                 key={craving.id}
                 type="button"
                 className={`craving-choice-btn ${isSelected ? 'active' : ''}`}
+                aria-pressed={isSelected}
                 style={
                   isSelected
                     ? {
@@ -144,7 +145,7 @@ export const CravingCounselorTab: React.FC<CravingCounselorTabProps> = ({
 
         {/* 不足している栄養素サイン */}
         <div className="lacking-nutrients-box">
-          <span className="lacking-box-title">⚠️ 隠れている不足栄養素・体調サイン：</span>
+          <span className="lacking-box-title">隠れている不足栄養素・体調サイン</span>
           <div className="lacking-badges-row">
             {activeDiagnosis.lackingNutrients.map((nut) => (
               <span key={nut} className="lacking-nutrient-badge">
@@ -156,7 +157,7 @@ export const CravingCounselorTab: React.FC<CravingCounselorTabProps> = ({
 
         {/* なぜ欲しくなるのか（メカニズム解説） */}
         <div className="mechanism-explanation-box">
-          <h4>🧠 なぜ無性に欲しくなるの？（栄養参謀の解説）</h4>
+          <h4>なぜ無性に欲しくなるのか（身体のメカニズム）</h4>
           <p>{activeDiagnosis.bodyMechanism}</p>
         </div>
 
@@ -164,14 +165,14 @@ export const CravingCounselorTab: React.FC<CravingCounselorTabProps> = ({
         <div className="quick-action-callout">
           <Sparkles size={18} />
           <div>
-            <strong>⚡ 今すぐできる1分リセット術：</strong>
+            <strong>今すぐできる1分リセット術</strong>
             <p>{activeDiagnosis.quickActionAdvice}</p>
           </div>
         </div>
 
         {/* 罪悪感ゼロのスマート置き換えリスト */}
         <div className="smart-alternatives-section">
-          <h4 className="sub-heading">✨ 暴食を防ぐ！罪悪感ゼロのスマート代替フード3選</h4>
+          <h4 className="sub-heading">スマート代替フード3選</h4>
           <div className="alternatives-grid">
             {activeDiagnosis.smartAlternatives.map((alt) => (
               <div key={alt.name} className="alt-food-card">
@@ -189,7 +190,7 @@ export const CravingCounselorTab: React.FC<CravingCounselorTabProps> = ({
         <div className="counselor-stock-link-box">
           <div className="csl-header">
             <h4 className="sub-heading">
-              🍳 この栄養不足を解消するおすすめ食材（家の在庫と自動照合）
+              この栄養不足を解消するおすすめ食材（在庫照合）
             </h4>
             <button
               type="button"

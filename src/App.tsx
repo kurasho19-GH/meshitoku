@@ -5,7 +5,7 @@
 // ・localStorageによる在庫台帳・買い物リスト安全永続化（破損時自動フォールバック対応）
 // ==========================================
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   Utensils,
   Package,
@@ -15,6 +15,7 @@ import {
   Info,
   ExternalLink,
   WifiOff,
+  Undo2,
 } from 'lucide-react';
 import { INGREDIENTS_MASTER } from './data/masterData';
 import type { MainTab, StockRecord, ShoppingItem } from './types';
@@ -99,7 +100,12 @@ export const App: React.FC = () => {
   const [isCalcOpen, setIsCalcOpen] = useState<boolean>(false);
   const [isInfoOpen, setIsInfoOpen] = useState<boolean>(false);
   const [focusedEncyclopediaId, setFocusedEncyclopediaId] = useState<string | null>(null);
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [toastState, setToastState] = useState<{
+    message: string;
+    undoLabel?: string;
+    onUndo?: () => void;
+  } | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
   const [isOffline, setIsOffline] = useState<boolean>(() =>
     typeof navigator !== 'undefined' ? !navigator.onLine : false
   );
@@ -144,12 +150,24 @@ export const App: React.FC = () => {
     writeSafeJson(STORAGE_KEYS.SHOPPING, shoppingList);
   }, [shoppingList]);
 
-  // ミニトースト通知表示
-  const showToast = (msg: string) => {
-    setToastMessage(msg);
-    setTimeout(() => {
-      setToastMessage((prev) => (prev === msg ? null : prev));
-    }, 2400);
+  // ミニトースト通知表示（任意のUndoボタン付き）
+  const showToast = (
+    msg: string,
+    options?: { undoLabel?: string; onUndo?: () => void; durationMs?: number }
+  ) => {
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    setToastState({
+      message: msg,
+      undoLabel: options?.undoLabel,
+      onUndo: options?.onUndo,
+    });
+    const duration = options?.durationMs ?? (options?.onUndo ? 5000 : 2400);
+    toastTimerRef.current = window.setTimeout(() => {
+      setToastState((prev) => (prev?.message === msg ? null : prev));
+      toastTimerRef.current = null;
+    }, duration);
   };
 
   // タグ選択トグル
@@ -213,9 +231,26 @@ export const App: React.FC = () => {
     );
   };
 
-  // 買い物リストから削除
+  // 買い物リストから削除（誤削除を即復元できるUndoトースト付き）
   const handleDeleteShoppingItem = (id: string) => {
+    const targetIndex = shoppingList.findIndex((item) => item.id === id);
+    if (targetIndex === -1) return;
+    const deletedItem = shoppingList[targetIndex];
+
     setShoppingList((prev) => prev.filter((item) => item.id !== id));
+    showToast(`「${deletedItem.name}」を買い物リストから削除しました`, {
+      undoLabel: '元に戻す',
+      onUndo: () => {
+        setShoppingList((prev) => {
+          if (prev.some((i) => i.id === deletedItem.id)) return prev;
+          const next = [...prev];
+          const insertIdx = Math.min(targetIndex, next.length);
+          next.splice(insertIdx, 0, deletedItem);
+          return next;
+        });
+        setToastState(null);
+      },
+    });
   };
 
   // 購入チェック済みアイテムを家の在庫台帳へ一括入庫
@@ -320,27 +355,52 @@ export const App: React.FC = () => {
           </div>
         )}
         <div className="header-inner">
-          <div className="brand-box" onClick={() => setActiveTab('recipe')}>
-            <span className="brand-logo">🥗</span>
-            <div>
-              <h1 className="brand-title">メシトク</h1>
-              <p className="brand-tagline">買い物・在庫・栄養・レシピを一本化</p>
-            </div>
-          </div>
+          <button
+            type="button"
+            className="brand-box"
+            onClick={() => setActiveTab('recipe')}
+            aria-label="メシトク ホーム（レシピタブ）へ戻る"
+          >
+            <span className="brand-mark" aria-hidden="true">
+              <Utensils size={18} />
+            </span>
+            <span className="brand-text">
+              <span className="brand-title" role="heading" aria-level={1}>メシトク</span>
+              <span className="brand-tagline">買い物・在庫・栄養・レシピ</span>
+            </span>
+          </button>
 
           <button
             type="button"
             className="header-calc-btn"
             onClick={() => setIsCalcOpen(true)}
           >
-            <Calculator size={17} />
+            <Calculator size={16} aria-hidden="true" />
             <span>100gお得電卓</span>
           </button>
         </div>
       </header>
 
-      {/* トースト通知 */}
-      {toastMessage && <div className="app-toast">{toastMessage}</div>}
+      {/* トースト通知（Undoボタン対応） */}
+      {toastState && (
+        <div
+          className={`app-toast ${toastState.onUndo ? 'has-undo' : ''}`}
+          role="status"
+          aria-live="polite"
+        >
+          <span className="app-toast-msg">{toastState.message}</span>
+          {toastState.onUndo && (
+            <button
+              type="button"
+              className="app-toast-undo-btn"
+              onClick={toastState.onUndo}
+            >
+              <Undo2 size={14} aria-hidden="true" />
+              <span>{toastState.undoLabel || '元に戻す'}</span>
+            </button>
+          )}
+        </div>
+      )}
 
       {/* メインコンテンツ領域 */}
       <main className="app-main">
@@ -405,126 +465,101 @@ export const App: React.FC = () => {
 
         {/* 共通フッター（免責事項明記・利用規約ヘルプ・お問い合わせフォーム導線） */}
         <footer
-          style={{
-            marginTop: '18px',
-            marginBottom: activeTab === 'recipe' && selectedIds.length > 0 ? '68px' : '12px',
-            padding: '14px 12px',
-            textAlign: 'center',
-            borderTop: '1px dashed #cbd5e1',
-            color: '#64748b',
-            fontSize: '0.73rem',
-            lineHeight: 1.6,
-          }}
+          className={`app-footer ${activeTab === 'recipe' && selectedIds.length > 0 ? 'has-floating-bar' : ''}`}
         >
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'center',
-              alignItems: 'center',
-              flexWrap: 'wrap',
-              gap: '8px',
-              marginBottom: '8px',
-            }}
-          >
+          <div className="app-footer-actions">
             <button
               type="button"
               onClick={() => setIsInfoOpen(true)}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '5px',
-                padding: '6px 14px',
-                borderRadius: '999px',
-                background: '#f1f5f9',
-                border: '1px solid #cbd5e1',
-                color: '#334155',
-                fontWeight: 700,
-                fontSize: '0.73rem',
-              }}
+              className="app-footer-btn"
             >
-              <Info size={13} />
-              <span>利用規約・免責事項・データ引き継ぎ</span>
+              <Info size={15} aria-hidden="true" />
+              <span>利用規約・免責事項・データ管理</span>
             </button>
 
             <a
               href={CONTACT_FORM_URL}
               target="_blank"
               rel="noopener noreferrer"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '4px',
-                padding: '6px 14px',
-                borderRadius: '999px',
-                background: '#f0fdf4',
-                border: '1px solid #86efac',
-                color: '#15803d',
-                fontWeight: 700,
-                fontSize: '0.73rem',
-                textDecoration: 'none',
-              }}
+              className="app-footer-link"
             >
-              <span>📮 お問い合わせ・ご要望フォーム</span>
-              <ExternalLink size={12} />
+              <span>お問い合わせ・ご要望</span>
+              <ExternalLink size={14} aria-hidden="true" />
             </a>
           </div>
 
-          <p style={{ margin: 0 }}>
+          <p className="app-footer-note">
             ※ 表示される栄養価・価格比較・調理情報は一般的な目安であり、医療・栄養指導や特定の効果を保証するものではありません。
           </p>
         </footer>
       </main>
 
-      {/* 画面下部固定：スマホ最適化4タブナビゲーション */}
+      {/* 画面下部固定：片手親指操作に最適化したボトムナビ（中央に100gお得電卓の即起動ボタンを配置） */}
       <nav className="bottom-tab-nav" aria-label="メインナビゲーション">
         <button
           type="button"
           className={`bottom-tab-btn ${activeTab === 'recipe' ? 'active' : ''}`}
           onClick={() => setActiveTab('recipe')}
+          aria-current={activeTab === 'recipe' ? 'page' : undefined}
         >
           <div className="tab-icon-wrap">
-            <Utensils size={20} />
+            <Utensils size={20} aria-hidden="true" />
             {selectedIds.length > 0 && (
-              <span className="tab-badge green">{selectedIds.length}</span>
+              <span className="tab-badge green tabular-nums">{selectedIds.length}</span>
             )}
           </div>
-          <span className="tab-label">① レシピ＆栄養</span>
+          <span className="tab-label">レシピ</span>
         </button>
 
         <button
           type="button"
           className={`bottom-tab-btn ${activeTab === 'stock' ? 'active' : ''}`}
           onClick={() => setActiveTab('stock')}
+          aria-current={activeTab === 'stock' ? 'page' : undefined}
         >
           <div className="tab-icon-wrap">
-            <Package size={20} />
+            <Package size={20} aria-hidden="true" />
             {uncheckedShoppingCount > 0 && (
-              <span className="tab-badge amber">{uncheckedShoppingCount}</span>
+              <span className="tab-badge amber tabular-nums">{uncheckedShoppingCount}</span>
             )}
           </div>
-          <span className="tab-label">② 在庫・買い物</span>
+          <span className="tab-label">在庫・買物</span>
+        </button>
+
+        <button
+          type="button"
+          className="bottom-tab-btn bottom-tab-calc"
+          onClick={() => setIsCalcOpen(true)}
+          aria-label="100gお得電卓を開く"
+        >
+          <div className="tab-calc-pill">
+            <Calculator size={19} aria-hidden="true" />
+          </div>
+          <span className="tab-label">お得電卓</span>
         </button>
 
         <button
           type="button"
           className={`bottom-tab-btn ${activeTab === 'encyclopedia' ? 'active' : ''}`}
           onClick={() => setActiveTab('encyclopedia')}
+          aria-current={activeTab === 'encyclopedia' ? 'page' : undefined}
         >
           <div className="tab-icon-wrap">
-            <BookOpen size={20} />
+            <BookOpen size={20} aria-hidden="true" />
           </div>
-          <span className="tab-label">③ 食材図鑑</span>
+          <span className="tab-label">食材図鑑</span>
         </button>
 
         <button
           type="button"
           className={`bottom-tab-btn ${activeTab === 'craving' ? 'active' : ''}`}
           onClick={() => setActiveTab('craving')}
+          aria-current={activeTab === 'craving' ? 'page' : undefined}
         >
           <div className="tab-icon-wrap">
-            <HeartPulse size={20} />
+            <HeartPulse size={20} aria-hidden="true" />
           </div>
-          <span className="tab-label">④ 腹ペコ診断</span>
+          <span className="tab-label">腹ペコ相談</span>
         </button>
       </nav>
 

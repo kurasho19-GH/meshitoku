@@ -3,12 +3,11 @@
 // ＆「主要39品目の底値目安リスト・マイ商品自由追加対応マイ底値帳（localStorage保存）」
 // ==========================================
 
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
   RotateCcw,
   Award,
   Delete,
-  Sparkles,
   ArrowLeft,
   BookmarkCheck,
   TrendingDown,
@@ -17,6 +16,11 @@ import {
   Plus,
   Trash2,
   X,
+  Keyboard,
+  ChevronDown,
+  ChevronUp,
+  Undo2,
+  Calculator,
 } from 'lucide-react';
 import { DEFAULT_BOTTOM_PRICES } from '../data/masterData';
 import type { BottomPriceItem, BottomPriceCategory } from '../types';
@@ -29,13 +33,22 @@ interface PriceCalculatorModalProps {
 
 type ActiveField = 'priceA' | 'weightA' | 'priceB' | 'weightB';
 
+interface CalcSnapshot {
+  priceA: string;
+  weightA: string;
+  discountA: number;
+  priceB: string;
+  weightB: string;
+  discountB: number;
+}
+
 const WEIGHT_PRESETS = [100, 150, 200, 250, 300, 400, 500, 800, 1000];
 const DISCOUNT_OPTIONS = [
   { label: '割引なし', rate: 0 },
-  { label: '10%引', rate: 0.1 },
-  { label: '20%引', rate: 0.2 },
-  { label: '30%引', rate: 0.3 },
-  { label: '半額(50%)', rate: 0.5 },
+  { label: '10%引き', rate: 0.1 },
+  { label: '20%引き', rate: 0.2 },
+  { label: '30%引き', rate: 0.3 },
+  { label: '半額 (50%)', rate: 0.5 },
 ];
 
 const BOTTOM_PRICE_STORAGE_KEY = 'zubora_bottom_prices_v1';
@@ -66,6 +79,21 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
 
   const [activeField, setActiveField] = useState<ActiveField>('priceA');
   const [includeTax, setIncludeTax] = useState<boolean>(false);
+
+  // OSキーボードとの二重出現を防ぐため、デフォルトは内蔵テンキー優先（inputMode="none"）
+  const [useOsKeyboard, setUseOsKeyboard] = useState<boolean>(false);
+
+  // クリア操作のUndo用スナップショット
+  const [undoSnapshot, setUndoSnapshot] = useState<CalcSnapshot | null>(null);
+
+  useEffect(() => {
+    if (!undoSnapshot) return;
+    const t = window.setTimeout(() => setUndoSnapshot(null), 6000);
+    return () => window.clearTimeout(t);
+  }, [undoSnapshot]);
+
+  // マイ商品の誤削除防止（2段階確認用ID）
+  const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
 
   // マイ底値リスト（localStorage永続化：破損データ防御＋標準39品目の自動マージ＋ユーザー自由追加アイテム保持）
   const [bottomPrices, setBottomPrices] = useState<BottomPriceItem[]>(() => {
@@ -125,7 +153,32 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
     writeSafeJson(BOTTOM_PRICE_STORAGE_KEY, bottomPrices);
   }, [bottomPrices]);
 
-  // カテゴリ別にグループ化したリスト（上部セレクトボックス用）
+  const modalContainerRef = useRef<HTMLDivElement | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+
+  // モーダル開閉時の背面スクロールロック・フォーカス移動＆復帰・Escapeキー閉じ
+  useEffect(() => {
+    if (!isOpen) return;
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    // モーダル本体へ初期フォーカスを移動（操作位置を明確化）
+    requestAnimationFrame(() => {
+      modalContainerRef.current?.focus();
+    });
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = prevOverflow;
+      previousFocusRef.current?.focus();
+    };
+  }, [isOpen, onClose]);
+
+  // カテゴリ別にグループ化したリスト（セレクトボックス用）
   const groupedBottomPrices = useMemo(() => {
     const customs = bottomPrices.filter((b) => b.isCustom);
     const byCat = (Object.keys(BP_CATEGORY_META) as BottomPriceCategory[]).map((cat) => ({
@@ -159,6 +212,7 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
   };
 
   const setFieldValue = (field: ActiveField, val: string) => {
+    setUndoSnapshot(null);
     switch (field) {
       case 'priceA':
         setPriceA(val);
@@ -198,6 +252,7 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
   };
 
   const handleWeightPreset = (grams: number) => {
+    setUndoSnapshot(null);
     if (activeField === 'priceA' || activeField === 'weightA') {
       setWeightA(String(grams));
       setActiveField('priceB');
@@ -207,6 +262,16 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
   };
 
   const handleResetAll = () => {
+    const hasAnyValue =
+      priceA !== '' ||
+      weightA !== '' ||
+      priceB !== '' ||
+      weightB !== '' ||
+      discountA > 0 ||
+      discountB > 0;
+    if (hasAnyValue) {
+      setUndoSnapshot({ priceA, weightA, discountA, priceB, weightB, discountB });
+    }
     setPriceA('');
     setWeightA('');
     setDiscountA(0);
@@ -216,7 +281,18 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
     setActiveField('priceA');
   };
 
-  // 単価計算ロジック
+  const handleUndoReset = () => {
+    if (!undoSnapshot) return;
+    setPriceA(undoSnapshot.priceA);
+    setWeightA(undoSnapshot.weightA);
+    setDiscountA(undoSnapshot.discountA);
+    setPriceB(undoSnapshot.priceB);
+    setWeightB(undoSnapshot.weightB);
+    setDiscountB(undoSnapshot.discountB);
+    setUndoSnapshot(null);
+  };
+
+  // 単価計算ロジック（既存仕様を完全維持）
   const taxMultiplier = includeTax ? 1.08 : 1.0;
   const numPriceA = (parseFloat(priceA) || 0) * (1 - discountA) * taxMultiplier;
   const numWeightA = parseFloat(weightA) || 0;
@@ -226,7 +302,7 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
   const numWeightB = parseFloat(weightB) || 0;
   const unitB = numPriceB > 0 && numWeightB > 0 ? (numPriceB / numWeightB) * 100 : null;
 
-  // 勝敗判定
+  // 勝敗判定（既存仕様を完全維持）
   let winner: 'A' | 'B' | 'TIE' | null = null;
   let diffPer100g = 0;
   let totalSavingsForMaxWeight = 0;
@@ -249,12 +325,11 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
     }
   }
 
-  // 現在選択されている底値アイテムとの比較
+  // 現在選択されている底値アイテムとの比較（既存仕様を完全維持）
   const activeBpItem =
     bottomPrices.find((b) => b.id === selectedBpId) || bottomPrices[0];
   const targetBenchmark = activeBpItem.myBestPrice ?? activeBpItem.defaultTargetPrice;
 
-  // 今日の計算値（100g単価アイテムなら最安の100g単価、1パックアイテムなら最安の価格）
   const currentBestCalculated =
     activeBpItem.unitType === '100g'
       ? unitA !== null && unitB !== null
@@ -288,7 +363,7 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
           : item
       )
     );
-    showTempNotice(`📌 「${activeBpItem.name}」のマイ底値を ${rounded}円 に更新しました！`);
+    showTempNotice(`「${activeBpItem.name}」のマイ底値を ${rounded}円 に更新しました`);
   };
 
   // リストからの直接編集保存
@@ -339,10 +414,10 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
     setCustomPrice('');
     setCustomMemo('');
     setIsAddCustomOpen(false);
-    showTempNotice(`✨ 「${trimmedName}」をマイ底値帳に追加しました！`);
+    showTempNotice(`「${trimmedName}」をマイ底値帳に追加しました`);
   };
 
-  // マイ商品の削除
+  // マイ商品の削除（2段階確認後に実行）
   const handleDeleteCustomItem = (id: string, name: string) => {
     setBottomPrices((prev) => {
       const next = prev.filter((item) => item.id !== id);
@@ -351,21 +426,35 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
       }
       return next;
     });
-    showTempNotice(`🗑️ 「${name}」をマイ底値帳から削除しました`);
+    setPendingDeleteId(null);
+    showTempNotice(`「${name}」をマイ底値帳から削除しました`);
   };
 
   const customCount = bottomPrices.filter((b) => b.isCustom).length;
 
   return (
-    <div className="calc-overlay">
-      <div className="calc-container">
-        {/* ヘッダー：元の画面に戻るボタン常駐 */}
+    <div
+      className="calc-overlay"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="calc-modal-title"
+    >
+      <div
+        ref={modalContainerRef}
+        tabIndex={-1}
+        className="calc-container"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* ヘッダー：簡潔なタイトル＋元の画面に戻るボタン */}
         <div className="calc-header">
           <div className="calc-title-box">
-            <span className="calc-icon-badge">🧮</span>
+            <span className="calc-icon-mark" aria-hidden="true">
+              <Calculator size={18} />
+            </span>
             <div>
-              <h2 className="calc-title">100gお得計算機 ＆ マイ底値帳</h2>
-              <p className="calc-subtitle">割引シール・大容量の損得判定 ＆ スーパー底値カンペ</p>
+              <h2 id="calc-modal-title" className="calc-title">100gお得計算機</h2>
+              <p className="calc-subtitle">単価比較 ＆ マイ底値帳</p>
             </div>
           </div>
           <button
@@ -374,90 +463,365 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
             className="calc-back-btn"
             aria-label="元の画面に戻る"
           >
-            <ArrowLeft size={16} />
+            <ArrowLeft size={16} aria-hidden="true" />
             <span>戻る</span>
           </button>
         </div>
 
+        {/* 保存・削除通知またはクリアUndoバー */}
         {savedNotice && (
-          <div
-            style={{
-              background: '#0f172a',
-              color: '#fff',
-              padding: '10px 14px',
-              borderRadius: '10px',
-              fontSize: '0.94rem',
-              fontWeight: 800,
-              marginBottom: '10px',
-              textAlign: 'center',
-            }}
-          >
+          <div className="modal-status-notice" role="status" aria-live="polite">
             {savedNotice}
           </div>
         )}
+        {undoSnapshot && (
+          <div className="calc-undo-bar" role="status" aria-live="polite">
+            <span>入力をクリアしました</span>
+            <button type="button" className="calc-undo-btn" onClick={handleUndoReset}>
+              <Undo2 size={14} aria-hidden="true" />
+              <span>元に戻す</span>
+            </button>
+          </div>
+        )}
 
-        {/* 判定結果バナー */}
-        <div className={`calc-judge-banner ${winner ? `winner-${winner.toLowerCase()}` : ''}`}>
+        {/* 判定結果サマリーバナー（最上部に固定して視線移動を最小化） */}
+        <div
+          className={`calc-judge-banner ${winner ? `winner-${winner.toLowerCase()}` : ''}`}
+          aria-live="polite"
+        >
           {winner === null && (
             <div className="judge-placeholder">
-              💡 商品Aと商品Bの「価格」と「内容量(g/ml/個)」を入力してください
+              商品A・Bの価格と内容量(g/ml/個)を入力すると即比較します
             </div>
           )}
           {winner === 'TIE' && (
             <div className="judge-result">
-              <strong className="judge-headline">
-                ⚖️ どちらも同じ単価（100gあたり {unitA?.toFixed(1)}円）です！
+              <strong className="judge-headline tabular-nums">
+                どちらも同じ単価（100gあたり {unitA?.toFixed(1)}円）
               </strong>
-              <span className="judge-subline">使いやすい容量の方を選んでOK！</span>
+              <span className="judge-subline">使いやすい容量を選んでOK</span>
             </div>
           )}
           {(winner === 'A' || winner === 'B') && (
             <div className="judge-result">
-              <div className="judge-headline">
-                <Award size={24} />
+              <div className="judge-headline tabular-nums">
+                <Award size={20} aria-hidden="true" className="judge-award-icon" />
                 <span>
                   <strong>商品{winner}</strong> が 100gあたり{' '}
                   <strong className="judge-highlight">
-                    {diffPer100g.toFixed(1)}円（{percentCheaper}%）お得！
+                    {diffPer100g.toFixed(1)}円（{percentCheaper}%）お得
                   </strong>
                 </span>
               </div>
-              <div className="judge-subline">
-                {compareWeight}g分買った場合、合計で{' '}
-                <strong>約{Math.round(totalSavingsForMaxWeight)}円</strong> 節約できます✨
+              <div className="judge-subline tabular-nums">
+                {compareWeight}g換算で <strong>約{Math.round(totalSavingsForMaxWeight)}円</strong> 節約
+                {currentBestCalculated !== null && (
+                  <span className="judge-bp-inline">
+                    {' '}／ {activeBpItem.name}基準比{' '}
+                    <strong className={currentBestCalculated <= targetBenchmark ? 'is-deal' : 'is-normal'}>
+                      {currentBestCalculated <= targetBenchmark
+                        ? `-${(targetBenchmark - currentBestCalculated).toFixed(1)}円（買い時）`
+                        : `+${(currentBestCalculated - targetBenchmark).toFixed(1)}円`}
+                    </strong>
+                  </span>
+                )}
               </div>
             </div>
           )}
         </div>
 
-        {/* 機能案③：選択中の食材の底値比較バー＆ワンタップ底値記録（カテゴリ別optgroup整理） */}
-        <div className="bp-compare-box">
+        {/* 商品A vs 商品B 並列比較グリッド（375px幅でも横並び2カラム維持） */}
+        <div className="calc-cards-grid">
+          {/* 商品A */}
+          <div className={`calc-product-card card-a ${winner === 'A' ? 'is-winner' : ''}`}>
+            <div className="product-card-header">
+              <span className="product-badge badge-a">商品 A</span>
+              {winner === 'A' && <span className="winner-pill">お得</span>}
+            </div>
+
+            <div className="calc-input-group">
+              <label htmlFor="calc-price-a">価格 (円)</label>
+              <div
+                className={`calc-field-box ${activeField === 'priceA' ? 'focused' : ''}`}
+                onClick={() => setActiveField('priceA')}
+              >
+                <input
+                  id="calc-price-a"
+                  type="text"
+                  inputMode={useOsKeyboard ? 'decimal' : 'none'}
+                  pattern="[0-9.]*"
+                  placeholder="0"
+                  value={priceA}
+                  onFocus={() => setActiveField('priceA')}
+                  onChange={(e) => setFieldValue('priceA', e.target.value.replace(/[^0-9.]/g, '').slice(0, 7))}
+                  className="calc-field-input tabular-nums"
+                />
+                <span className="field-unit">円</span>
+              </div>
+              {discountA > 0 && (
+                <div className="discounted-note tabular-nums">
+                  割引後 {Math.round(numPriceA)}円
+                </div>
+              )}
+            </div>
+
+            <div className="calc-input-group">
+              <label htmlFor="calc-weight-a">内容量 (g / ml / 個)</label>
+              <div
+                className={`calc-field-box ${activeField === 'weightA' ? 'focused' : ''}`}
+                onClick={() => setActiveField('weightA')}
+              >
+                <input
+                  id="calc-weight-a"
+                  type="text"
+                  inputMode={useOsKeyboard ? 'decimal' : 'none'}
+                  pattern="[0-9.]*"
+                  placeholder="0"
+                  value={weightA}
+                  onFocus={() => setActiveField('weightA')}
+                  onChange={(e) => setFieldValue('weightA', e.target.value.replace(/[^0-9.]/g, '').slice(0, 7))}
+                  className="calc-field-input tabular-nums"
+                />
+                <span className="field-unit">g</span>
+              </div>
+            </div>
+
+            <div className="calc-input-group">
+              <label htmlFor="calc-discount-a">割引シール</label>
+              <select
+                id="calc-discount-a"
+                value={discountA}
+                onChange={(e) => setDiscountA(parseFloat(e.target.value))}
+                className={`calc-discount-select ${discountA > 0 ? 'has-discount' : ''}`}
+              >
+                {DISCOUNT_OPTIONS.map((opt) => (
+                  <option key={opt.label} value={opt.rate}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="unit-price-result">
+              <span className="unit-price-label">100g単価</span>
+              <strong className="unit-price-value tabular-nums">
+                {unitA !== null ? `${unitA.toFixed(1)}` : '---'}
+                {unitA !== null && <small>円</small>}
+              </strong>
+            </div>
+          </div>
+
+          {/* 商品B */}
+          <div className={`calc-product-card card-b ${winner === 'B' ? 'is-winner' : ''}`}>
+            <div className="product-card-header">
+              <span className="product-badge badge-b">商品 B</span>
+              {winner === 'B' && <span className="winner-pill">お得</span>}
+            </div>
+
+            <div className="calc-input-group">
+              <label htmlFor="calc-price-b">価格 (円)</label>
+              <div
+                className={`calc-field-box ${activeField === 'priceB' ? 'focused' : ''}`}
+                onClick={() => setActiveField('priceB')}
+              >
+                <input
+                  id="calc-price-b"
+                  type="text"
+                  inputMode={useOsKeyboard ? 'decimal' : 'none'}
+                  pattern="[0-9.]*"
+                  placeholder="0"
+                  value={priceB}
+                  onFocus={() => setActiveField('priceB')}
+                  onChange={(e) => setFieldValue('priceB', e.target.value.replace(/[^0-9.]/g, '').slice(0, 7))}
+                  className="calc-field-input tabular-nums"
+                />
+                <span className="field-unit">円</span>
+              </div>
+              {discountB > 0 && (
+                <div className="discounted-note tabular-nums">
+                  割引後 {Math.round(numPriceB)}円
+                </div>
+              )}
+            </div>
+
+            <div className="calc-input-group">
+              <label htmlFor="calc-weight-b">内容量 (g / ml / 個)</label>
+              <div
+                className={`calc-field-box ${activeField === 'weightB' ? 'focused' : ''}`}
+                onClick={() => setActiveField('weightB')}
+              >
+                <input
+                  id="calc-weight-b"
+                  type="text"
+                  inputMode={useOsKeyboard ? 'decimal' : 'none'}
+                  pattern="[0-9.]*"
+                  placeholder="0"
+                  value={weightB}
+                  onFocus={() => setActiveField('weightB')}
+                  onChange={(e) => setFieldValue('weightB', e.target.value.replace(/[^0-9.]/g, '').slice(0, 7))}
+                  className="calc-field-input tabular-nums"
+                />
+                <span className="field-unit">g</span>
+              </div>
+            </div>
+
+            <div className="calc-input-group">
+              <label htmlFor="calc-discount-b">割引シール</label>
+              <select
+                id="calc-discount-b"
+                value={discountB}
+                onChange={(e) => setDiscountB(parseFloat(e.target.value))}
+                className={`calc-discount-select ${discountB > 0 ? 'has-discount' : ''}`}
+              >
+                {DISCOUNT_OPTIONS.map((opt) => (
+                  <option key={opt.label} value={opt.rate}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="unit-price-result">
+              <span className="unit-price-label">100g単価</span>
+              <strong className="unit-price-value tabular-nums">
+                {unitB !== null ? `${unitB.toFixed(1)}` : '---'}
+                {unitB !== null && <small>円</small>}
+              </strong>
+            </div>
+          </div>
+        </div>
+
+        {/* よく使う内容量ワンタップボタン（1行横スクロールで省スペース化） */}
+        <div className="weight-preset-bar">
+          <span className="preset-label">
+            容量ワンタップ（{activeField.includes('A') ? '商品A' : '商品B'}）
+          </span>
+          <div className="preset-buttons">
+            {WEIGHT_PRESETS.map((g) => (
+              <button
+                key={g}
+                type="button"
+                className="preset-g-btn tabular-nums"
+                onClick={() => handleWeightPreset(g)}
+              >
+                {g}g
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* 税表示切替・入力方式切替・クリアバー */}
+        <div className="calc-toolbar">
+          <button
+            type="button"
+            className={`tax-toggle-btn ${includeTax ? 'active' : ''}`}
+            onClick={() => setIncludeTax(!includeTax)}
+            aria-pressed={includeTax}
+          >
+            {includeTax ? '税込(+8%) 計算中' : '税抜（+8%税込に切替）'}
+          </button>
+          <button
+            type="button"
+            className={`tax-toggle-btn ${useOsKeyboard ? 'active' : ''}`}
+            onClick={() => setUseOsKeyboard(!useOsKeyboard)}
+            aria-pressed={useOsKeyboard}
+            title="スマホ標準の数字キーボードを使う場合はONにしてください"
+          >
+            <Keyboard size={14} aria-hidden="true" />
+            <span>{useOsKeyboard ? 'OS入力ON' : 'テンキー優先'}</span>
+          </button>
+          <button type="button" className="calc-reset-btn" onClick={handleResetAll}>
+            <RotateCcw size={15} aria-hidden="true" />
+            <span>クリア</span>
+          </button>
+        </div>
+
+        {/* 大型数字テンキー（OSキーボードOFF時は親指だけで完結） */}
+        {!useOsKeyboard && (
+          <div className="calc-keypad" aria-label="数字テンキー">
+            {['7', '8', '9', 'BS', '4', '5', '6', 'C', '1', '2', '3', 'NEXT', '0', '00'].map((key) => {
+              if (key === 'BS') {
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    className="keypad-btn key-action"
+                    onClick={() => handleKeypadPress('BS')}
+                    aria-label="1文字消す"
+                  >
+                    <Delete size={18} aria-hidden="true" />
+                    <span>消す</span>
+                  </button>
+                );
+              }
+              if (key === 'C') {
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    className="keypad-btn key-clear"
+                    onClick={() => handleKeypadPress('C')}
+                  >
+                    項目クリア
+                  </button>
+                );
+              }
+              if (key === 'NEXT') {
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    className="keypad-btn key-next"
+                    onClick={() => handleKeypadPress('NEXT')}
+                  >
+                    次へ
+                  </button>
+                );
+              }
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  className={`keypad-btn tabular-nums ${key === '00' ? 'key-double' : ''}`}
+                  onClick={() => handleKeypadPress(key)}
+                >
+                  {key}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {/* 底値相場チェック（フラットなセパレーター構成に整理） */}
+        <div className="bp-section-block">
           <div className="bp-compare-top">
             <div className="bp-select-wrap">
-              <TrendingDown size={18} color="#d97706" />
-              <strong style={{ color: '#78350f' }}>底値相場チェック:</strong>
+              <div className="bp-label-row">
+                <TrendingDown size={16} aria-hidden="true" className="inline-icon" />
+                <label htmlFor="bp-target-select" className="bp-section-label">
+                  底値相場チェック
+                </label>
+              </div>
               <select
+                id="bp-target-select"
                 value={selectedBpId}
                 onChange={(e) => setSelectedBpId(e.target.value)}
                 className="bp-select-control"
               >
                 {groupedBottomPrices.customs.length > 0 && (
-                  <optgroup label="⭐ マイ追加商品">
+                  <optgroup label="マイ追加商品">
                     {groupedBottomPrices.customs.map((bp) => (
                       <option key={bp.id} value={bp.id}>
-                        {bp.emoji} {bp.name}（マイ底値: {bp.myBestPrice ?? bp.defaultTargetPrice}円/{bp.unitType}）
+                        {bp.name}（マイ底値: {bp.myBestPrice ?? bp.defaultTargetPrice}円/{bp.unitType}）
                       </option>
                     ))}
                   </optgroup>
                 )}
                 {groupedBottomPrices.byCat.map((group) => (
-                  <optgroup
-                    key={group.cat}
-                    label={`${group.meta.emoji} ${group.meta.label}`}
-                  >
+                  <optgroup key={group.cat} label={group.meta.label}>
                     {group.items.map((bp) => (
                       <option key={bp.id} value={bp.id}>
-                        {bp.emoji} {bp.name}（目安: {bp.myBestPrice ?? bp.defaultTargetPrice}円/{bp.unitType}）
+                        {bp.name}（基準: {bp.myBestPrice ?? bp.defaultTargetPrice}円/{bp.unitType}）
                       </option>
                     ))}
                   </optgroup>
@@ -469,334 +833,75 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
               <button
                 type="button"
                 onClick={handleSaveCalculatedAsBottomPrice}
-                className="bp-save-btn"
+                className="bp-save-btn tabular-nums"
               >
-                <BookmarkCheck size={16} />
-                <span>
-                  今の最安({currentBestCalculated.toFixed(1)}円)をマイ底値に保存
-                </span>
+                <BookmarkCheck size={16} aria-hidden="true" />
+                <span>今の最安 ({currentBestCalculated.toFixed(1)}円) をマイ底値に保存</span>
               </button>
             )}
           </div>
 
-          <div className="bp-compare-meta">
+          <div className="bp-compare-meta tabular-nums">
             <span>
-              📋 {activeBpItem.marketRangeLabel} ／ あなたの基準:{' '}
+              {activeBpItem.marketRangeLabel} ／ 基準:{' '}
               <strong>
                 {targetBenchmark}円/{activeBpItem.unitType}
               </strong>
             </span>
             {currentBestCalculated !== null && (
               <span
-                style={{
-                  fontWeight: 800,
-                  color:
-                    currentBestCalculated <= targetBenchmark ? '#15803d' : '#b45309',
-                }}
+                className={
+                  currentBestCalculated <= targetBenchmark
+                    ? 'bp-diff-badge is-deal'
+                    : 'bp-diff-badge is-normal'
+                }
               >
                 {currentBestCalculated <= targetBenchmark
-                  ? `🏆 底値基準より ${(targetBenchmark - currentBestCalculated).toFixed(1)}円 安い！即買い推奨！`
-                  : `📊 底値基準より +${(currentBestCalculated - targetBenchmark).toFixed(1)}円（通常価格帯）`}
+                  ? `底値基準より -${(targetBenchmark - currentBestCalculated).toFixed(1)}円（買い時）`
+                  : `底値基準より +${(currentBestCalculated - targetBenchmark).toFixed(1)}円`}
               </span>
             )}
           </div>
         </div>
 
-        {/* 税表示切替 ＆ クリアバー */}
-        <div className="calc-toolbar">
-          <button
-            type="button"
-            className={`tax-toggle-btn ${includeTax ? 'active' : ''}`}
-            onClick={() => setIncludeTax(!includeTax)}
-          >
-            {includeTax ? '✅ 税込(+8%)で計算中' : '税抜価格のまま計算（タップで+8%税込）'}
-          </button>
-          <button type="button" className="calc-reset-btn" onClick={handleResetAll}>
-            <RotateCcw size={16} /> クリア
-          </button>
-        </div>
-
-        {/* 商品A vs 商品B 比較カード（数字キーボード即起動 inputMode="decimal" ＋ 下部テンキー連動） */}
-        <div className="calc-cards-grid">
-          {/* 商品A */}
-          <div className={`calc-product-card card-a ${winner === 'A' ? 'is-winner' : ''}`}>
-            <div className="product-card-header">
-              <span className="product-badge badge-a">商品 A</span>
-              {winner === 'A' && <span className="winner-crown">👑 お得！</span>}
-            </div>
-
-            <div className="calc-input-group">
-              <label htmlFor="calc-price-a">価格（円）</label>
-              <div className={`calc-field-box ${activeField === 'priceA' ? 'focused' : ''}`}>
-                <input
-                  id="calc-price-a"
-                  type="text"
-                  inputMode="decimal"
-                  pattern="[0-9.]*"
-                  placeholder="0"
-                  value={priceA}
-                  onFocus={() => setActiveField('priceA')}
-                  onChange={(e) => setPriceA(e.target.value.replace(/[^0-9.]/g, '').slice(0, 7))}
-                  className="calc-field-input"
-                />
-                <span className="field-unit">円</span>
-              </div>
-              {discountA > 0 && (
-                <div className="discounted-note">
-                  割引後: <strong>{Math.round(numPriceA)}円</strong>
-                </div>
-              )}
-            </div>
-
-            <div className="calc-input-group">
-              <label htmlFor="calc-weight-a">内容量（g / ml / 個）</label>
-              <div className={`calc-field-box ${activeField === 'weightA' ? 'focused' : ''}`}>
-                <input
-                  id="calc-weight-a"
-                  type="text"
-                  inputMode="decimal"
-                  pattern="[0-9.]*"
-                  placeholder="0"
-                  value={weightA}
-                  onFocus={() => setActiveField('weightA')}
-                  onChange={(e) => setWeightA(e.target.value.replace(/[^0-9.]/g, '').slice(0, 7))}
-                  className="calc-field-input"
-                />
-                <span className="field-unit">g</span>
-              </div>
-            </div>
-
-            <div className="discount-chips">
-              {DISCOUNT_OPTIONS.map((opt) => (
-                <button
-                  key={opt.label}
-                  type="button"
-                  className={`discount-chip ${discountA === opt.rate ? 'active' : ''}`}
-                  onClick={() => setDiscountA(opt.rate)}
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
-
-            <div className="unit-price-result">
-              <span>100g(ml)単価</span>
-              <strong>{unitA !== null ? `${unitA.toFixed(1)} 円` : '---'}</strong>
-            </div>
-          </div>
-
-          {/* 商品B */}
-          <div className={`calc-product-card card-b ${winner === 'B' ? 'is-winner' : ''}`}>
-            <div className="product-card-header">
-              <span className="product-badge badge-b">商品 B</span>
-              {winner === 'B' && <span className="winner-crown">👑 お得！</span>}
-            </div>
-
-            <div className="calc-input-group">
-              <label htmlFor="calc-price-b">価格（円）</label>
-              <div className={`calc-field-box ${activeField === 'priceB' ? 'focused' : ''}`}>
-                <input
-                  id="calc-price-b"
-                  type="text"
-                  inputMode="decimal"
-                  pattern="[0-9.]*"
-                  placeholder="0"
-                  value={priceB}
-                  onFocus={() => setActiveField('priceB')}
-                  onChange={(e) => setPriceB(e.target.value.replace(/[^0-9.]/g, '').slice(0, 7))}
-                  className="calc-field-input"
-                />
-                <span className="field-unit">円</span>
-              </div>
-              {discountB > 0 && (
-                <div className="discounted-note">
-                  割引後: <strong>{Math.round(numPriceB)}円</strong>
-                </div>
-              )}
-            </div>
-
-            <div className="calc-input-group">
-              <label htmlFor="calc-weight-b">内容量（g / ml / 個）</label>
-              <div className={`calc-field-box ${activeField === 'weightB' ? 'focused' : ''}`}>
-                <input
-                  id="calc-weight-b"
-                  type="text"
-                  inputMode="decimal"
-                  pattern="[0-9.]*"
-                  placeholder="0"
-                  value={weightB}
-                  onFocus={() => setActiveField('weightB')}
-                  onChange={(e) => setWeightB(e.target.value.replace(/[^0-9.]/g, '').slice(0, 7))}
-                  className="calc-field-input"
-                />
-                <span className="field-unit">g</span>
-              </div>
-            </div>
-
-            <div className="discount-chips">
-              {DISCOUNT_OPTIONS.map((opt) => (
-                <button
-                  key={opt.label}
-                  type="button"
-                  className={`discount-chip ${discountB === opt.rate ? 'active' : ''}`}
-                  onClick={() => setDiscountB(opt.rate)}
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
-
-            <div className="unit-price-result">
-              <span>100g(ml)単価</span>
-              <strong>{unitB !== null ? `${unitB.toFixed(1)} 円` : '---'}</strong>
-            </div>
-          </div>
-        </div>
-
-        {/* よく使う内容量ワンタップボタン */}
-        <div className="weight-preset-bar">
-          <span className="preset-label">
-            <Sparkles size={13} /> 容量ワンタップ ({activeField.includes('A') ? '商品A' : '商品B'}):
-          </span>
-          <div className="preset-buttons">
-            {WEIGHT_PRESETS.map((g) => (
-              <button
-                key={g}
-                type="button"
-                className="preset-g-btn"
-                onClick={() => handleWeightPreset(g)}
-              >
-                {g}g
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* 大型数字テンキー */}
-        <div className="calc-keypad">
-          {['7', '8', '9', 'BS', '4', '5', '6', 'C', '1', '2', '3', 'NEXT', '0', '00'].map((key) => {
-            if (key === 'BS') {
-              return (
-                <button
-                  key={key}
-                  type="button"
-                  className="keypad-btn key-action"
-                  onClick={() => handleKeypadPress('BS')}
-                >
-                  <Delete size={18} /> 1字消す
-                </button>
-              );
-            }
-            if (key === 'C') {
-              return (
-                <button
-                  key={key}
-                  type="button"
-                  className="keypad-btn key-clear"
-                  onClick={() => handleKeypadPress('C')}
-                >
-                  クリア
-                </button>
-              );
-            }
-            if (key === 'NEXT') {
-              return (
-                <button
-                  key={key}
-                  type="button"
-                  className="keypad-btn key-next"
-                  onClick={() => handleKeypadPress('NEXT')}
-                >
-                  次へ ➔
-                </button>
-              );
-            }
-            return (
-              <button
-                key={key}
-                type="button"
-                className={`keypad-btn ${key === '00' ? 'key-double' : ''}`}
-                onClick={() => handleKeypadPress(key)}
-              >
-                {key}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* 機能案③：主要39品目の底値目安リスト ＆ マイ商品自由追加（デフォルト折りたたみ） */}
-        <div
-          style={{
-            marginTop: '12px',
-            borderTop: '2px dashed #e2e8f0',
-            paddingTop: '10px',
-          }}
-        >
+        {/* 主要39品目の底値目安リスト ＆ マイ商品自由追加（デフォルト折りたたみ） */}
+        <div className="bp-accordion-wrap">
           <button
             type="button"
             onClick={() => setIsBottomListOpen(!isBottomListOpen)}
-            style={{
-              width: '100%',
-              minHeight: '46px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              padding: '10px 12px',
-              borderRadius: '10px',
-              background: isBottomListOpen ? '#fef3c7' : '#f8fafc',
-              border: '1px solid #cbd5e1',
-              fontWeight: 800,
-              fontSize: '0.88rem',
-              color: '#0f172a',
-              textAlign: 'left',
-            }}
+            className={`bp-accordion-trigger ${isBottomListOpen ? 'is-open' : ''}`}
+            aria-expanded={isBottomListOpen}
           >
             <span>
-              {isBottomListOpen
-                ? '📋 底値一覧・マイ商品追加を閉じる ▲'
-                : `📋 底値一覧を開く（全${bottomPrices.length}品目：肉魚・野菜・麺・飲料・油 ＋ マイ商品追加） ▾`}
+              底値一覧・マイ商品追加（全{bottomPrices.length}品目）
             </span>
+            {isBottomListOpen ? (
+              <ChevronUp size={18} aria-hidden="true" />
+            ) : (
+              <ChevronDown size={18} aria-hidden="true" />
+            )}
           </button>
 
           {isBottomListOpen && (
-            <div style={{ marginTop: '8px' }}>
-              {/* 上部コントロール：説明 ＆ マイ商品追加トグル */}
-              <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  flexWrap: 'wrap',
-                  gap: '8px',
-                  marginBottom: '10px',
-                }}
-              >
-                <p style={{ fontSize: '0.88rem', color: '#475569', margin: 0 }}>
-                  タップで上の比較対象にセット。鉛筆アイコンで行きつけスーパーの底値に書き換え可能！
+            <div className="bp-accordion-body">
+              <div className="bp-list-header">
+                <p className="bp-list-hint">
+                  タップで上の比較対象にセット。編集ボタンで行きつけスーパーの底値に更新できます。
                 </p>
                 <button
                   type="button"
                   onClick={() => setIsAddCustomOpen(!isAddCustomOpen)}
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '5px',
-                    minHeight: '44px',
-                    padding: '8px 14px',
-                    borderRadius: '999px',
-                    background: isAddCustomOpen ? '#e2e8f0' : '#16a34a',
-                    color: isAddCustomOpen ? '#0f172a' : '#ffffff',
-                    fontWeight: 800,
-                    fontSize: '0.88rem',
-                  }}
+                  className={`bp-add-toggle-btn ${isAddCustomOpen ? 'is-open' : ''}`}
                 >
                   {isAddCustomOpen ? (
                     <>
-                      <X size={16} /> 閉じる
+                      <X size={16} aria-hidden="true" />
+                      <span>フォームを閉じる</span>
                     </>
                   ) : (
                     <>
-                      <Plus size={16} /> 自分の好きな商品をマイ底値帳に追加
+                      <Plus size={16} aria-hidden="true" />
+                      <span>マイ商品を追加</span>
                     </>
                   )}
                 </button>
@@ -804,65 +909,30 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
 
               {/* マイ商品追加インラインフォーム */}
               {isAddCustomOpen && (
-                <form
-                  onSubmit={handleAddCustomBottomItem}
-                  style={{
-                    background: '#f0fdf4',
-                    border: '1.5px solid #86efac',
-                    borderRadius: '12px',
-                    padding: '12px',
-                    marginBottom: '12px',
-                    display: 'flex',
-                    flexWrap: 'wrap',
-                    gap: '8px',
-                    alignItems: 'center',
-                    fontSize: '0.94rem',
-                  }}
-                >
+                <form onSubmit={handleAddCustomBottomItem} className="bp-custom-form">
                   <input
                     type="text"
                     required
                     placeholder="商品名 (例: プロテインバー, 炭酸水箱)"
                     value={customName}
                     onChange={(e) => setCustomName(e.target.value)}
-                    style={{
-                      flex: '1 1 180px',
-                      minHeight: '48px',
-                      padding: '8px 10px',
-                      borderRadius: '8px',
-                      border: '1px solid #cbd5e1',
-                      fontSize: '1rem',
-                    }}
+                    className="bp-form-input bp-input-wide"
                   />
                   <select
                     value={customCategory}
                     onChange={(e) => setCustomCategory(e.target.value as BottomPriceCategory)}
-                    style={{
-                      minHeight: '48px',
-                      padding: '8px 10px',
-                      borderRadius: '8px',
-                      border: '1px solid #cbd5e1',
-                      fontSize: '1rem',
-                      background: '#fff',
-                    }}
+                    className="bp-form-select"
                   >
                     {(Object.keys(BP_CATEGORY_META) as BottomPriceCategory[]).map((cat) => (
                       <option key={cat} value={cat}>
-                        {BP_CATEGORY_META[cat].emoji} {BP_CATEGORY_META[cat].shortLabel}
+                        {BP_CATEGORY_META[cat].shortLabel}
                       </option>
                     ))}
                   </select>
                   <select
                     value={customUnitType}
                     onChange={(e) => setCustomUnitType(e.target.value as '100g' | '1パック/袋')}
-                    style={{
-                      minHeight: '48px',
-                      padding: '8px 10px',
-                      borderRadius: '8px',
-                      border: '1px solid #cbd5e1',
-                      fontSize: '1rem',
-                      background: '#fff',
-                    }}
+                    className="bp-form-select"
                   >
                     <option value="100g">100g(ml)単価で比較</option>
                     <option value="1パック/袋">1パック/本/袋の価格で比較</option>
@@ -875,69 +945,27 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
                     placeholder="目標底値(円)"
                     value={customPrice}
                     onChange={(e) => setCustomPrice(e.target.value.replace(/[^0-9.]/g, ''))}
-                    style={{
-                      flex: '1 1 130px',
-                      minHeight: '48px',
-                      padding: '8px 10px',
-                      borderRadius: '8px',
-                      border: '1px solid #cbd5e1',
-                      fontSize: '1rem',
-                    }}
+                    className="bp-form-input bp-input-price tabular-nums"
                   />
                   <input
                     type="text"
                     placeholder="メモ任意 (例: 業スーで158円)"
                     value={customMemo}
                     onChange={(e) => setCustomMemo(e.target.value)}
-                    style={{
-                      flex: '1 1 180px',
-                      minHeight: '48px',
-                      padding: '8px 10px',
-                      borderRadius: '8px',
-                      border: '1px solid #cbd5e1',
-                      fontSize: '1rem',
-                    }}
+                    className="bp-form-input bp-input-wide"
                   />
-                  <button
-                    type="submit"
-                    style={{
-                      minHeight: '48px',
-                      background: '#16a34a',
-                      color: '#fff',
-                      fontWeight: 800,
-                      padding: '10px 16px',
-                      borderRadius: '8px',
-                      fontSize: '0.95rem',
-                    }}
-                  >
-                    ＋ 登録する
+                  <button type="submit" className="bp-form-submit">
+                    登録する
                   </button>
                 </form>
               )}
 
               {/* カテゴリ絞り込みピル */}
-              <div
-                style={{
-                  display: 'flex',
-                  gap: '6px',
-                  overflowX: 'auto',
-                  paddingBottom: '8px',
-                  marginBottom: '8px',
-                }}
-              >
+              <div className="bp-cat-filter-row">
                 <button
                   type="button"
                   onClick={() => setActiveBpCategory('ALL')}
-                  style={{
-                    minHeight: '44px',
-                    padding: '8px 14px',
-                    borderRadius: '999px',
-                    fontSize: '0.88rem',
-                    fontWeight: 800,
-                    whiteSpace: 'nowrap',
-                    background: activeBpCategory === 'ALL' ? '#f59e0b' : '#f1f5f9',
-                    color: activeBpCategory === 'ALL' ? '#ffffff' : '#475569',
-                  }}
+                  className={`bp-cat-pill ${activeBpCategory === 'ALL' ? 'active' : ''}`}
                 >
                   すべて ({bottomPrices.length})
                 </button>
@@ -945,18 +973,9 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setActiveBpCategory('CUSTOM')}
-                    style={{
-                      minHeight: '44px',
-                      padding: '8px 14px',
-                      borderRadius: '999px',
-                      fontSize: '0.88rem',
-                      fontWeight: 800,
-                      whiteSpace: 'nowrap',
-                      background: activeBpCategory === 'CUSTOM' ? '#16a34a' : '#dcfce7',
-                      color: activeBpCategory === 'CUSTOM' ? '#ffffff' : '#166534',
-                    }}
+                    className={`bp-cat-pill ${activeBpCategory === 'CUSTOM' ? 'active' : ''}`}
                   >
-                    ⭐ マイ追加 ({customCount})
+                    マイ商品 ({customCount})
                   </button>
                 )}
                 {(Object.keys(BP_CATEGORY_META) as BottomPriceCategory[]).map((cat) => (
@@ -964,104 +983,86 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
                     key={cat}
                     type="button"
                     onClick={() => setActiveBpCategory(cat)}
-                    style={{
-                      minHeight: '44px',
-                      padding: '8px 14px',
-                      borderRadius: '999px',
-                      fontSize: '0.88rem',
-                      fontWeight: 800,
-                      whiteSpace: 'nowrap',
-                      background: activeBpCategory === cat ? '#f59e0b' : '#f1f5f9',
-                      color: activeBpCategory === cat ? '#ffffff' : '#475569',
-                    }}
+                    className={`bp-cat-pill ${activeBpCategory === cat ? 'active' : ''}`}
                   >
-                    {BP_CATEGORY_META[cat].emoji} {BP_CATEGORY_META[cat].shortLabel}
+                    {BP_CATEGORY_META[cat].shortLabel}
                   </button>
                 ))}
               </div>
 
-              {/* 底値カードグリッド */}
+              {/* 底値アイテム一覧 */}
               <div className="bp-cards-grid">
                 {filteredBottomList.map((bp) => {
-                  const isSelected = bp.id === selectedBpId;
-                  const isEditing = bp.id === editingBpId;
                   const effectivePrice = bp.myBestPrice ?? bp.defaultTargetPrice;
+                  const isEditing = editingBpId === bp.id;
+                  const isSelected = selectedBpId === bp.id;
+                  const isConfirmingDelete = pendingDeleteId === bp.id;
 
                   return (
                     <div
                       key={bp.id}
-                      onClick={() => setSelectedBpId(bp.id)}
-                      style={{
-                        border: isSelected ? '2px solid #f59e0b' : '1px solid #e2e8f0',
-                        background: isSelected ? '#fffbeb' : '#f8fafc',
-                        borderRadius: '10px',
-                        padding: '10px 12px',
-                        cursor: 'pointer',
-                        fontSize: '0.94rem',
+                      onClick={() => {
+                        if (!isEditing && !isConfirmingDelete) setSelectedBpId(bp.id);
                       }}
+                      className={`bp-list-item ${isSelected ? 'is-selected' : ''}`}
                     >
-                      <div
-                        style={{
-                          display: 'flex',
-                          justifyContent: 'space-between',
-                          alignItems: 'center',
-                          gap: '6px',
-                          flexWrap: 'wrap',
-                        }}
-                      >
-                        <strong style={{ color: '#0f172a', fontSize: '0.96rem' }}>
-                          {bp.emoji} {bp.name}
-                        </strong>
+                      <div className="bp-item-top">
+                        <div className="bp-item-title-wrap">
+                          <span className="bp-item-name">{bp.name}</span>
+                          {bp.isCustom && <span className="bp-custom-tag">マイ</span>}
+                        </div>
+
                         {isEditing ? (
-                          <div
-                            style={{ display: 'flex', alignItems: 'center', gap: '6px' }}
-                            onClick={(e) => e.stopPropagation()}
-                          >
+                          <div className="bp-edit-inline" onClick={(e) => e.stopPropagation()}>
                             <input
                               type="text"
                               inputMode="decimal"
                               pattern="[0-9.]*"
                               value={editPriceInput}
-                              onChange={(e) => setEditPriceInput(e.target.value.replace(/[^0-9.]/g, ''))}
-                              style={{
-                                width: '88px',
-                                minHeight: '48px',
-                                padding: '6px 8px',
-                                fontSize: '1rem',
-                                border: '1.5px solid #f59e0b',
-                                borderRadius: '8px',
-                              }}
+                              onChange={(e) =>
+                                setEditPriceInput(e.target.value.replace(/[^0-9.]/g, ''))
+                              }
+                              className="bp-edit-input tabular-nums"
+                              aria-label={`${bp.name}のマイ底値`}
                             />
                             <button
                               type="button"
                               onClick={() => handleCommitManualEdit(bp.id)}
                               aria-label="保存"
-                              style={{
-                                minWidth: '44px',
-                                minHeight: '44px',
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                background: '#16a34a',
-                                color: '#fff',
-                                borderRadius: '8px',
-                              }}
+                              className="bp-icon-btn is-save"
                             >
-                              <Check size={18} />
+                              <Check size={18} aria-hidden="true" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setEditingBpId(null)}
+                              aria-label="キャンセル"
+                              className="bp-icon-btn"
+                            >
+                              <X size={18} aria-hidden="true" />
+                            </button>
+                          </div>
+                        ) : isConfirmingDelete ? (
+                          <div className="bp-delete-confirm" onClick={(e) => e.stopPropagation()}>
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteCustomItem(bp.id, bp.name)}
+                              className="bp-confirm-del-btn"
+                            >
+                              削除する
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setPendingDeleteId(null)}
+                              className="bp-confirm-cancel-btn"
+                            >
+                              取消
                             </button>
                           </div>
                         ) : (
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                          <div className="bp-item-actions">
                             <span
-                              style={{
-                                fontWeight: 800,
-                                color: bp.myBestPrice ? '#15803d' : '#b45309',
-                                background: bp.myBestPrice ? '#dcfce7' : '#fef3c7',
-                                padding: '4px 10px',
-                                borderRadius: '999px',
-                                fontSize: '0.88rem',
-                                whiteSpace: 'nowrap',
-                              }}
+                              className={`bp-price-tag tabular-nums ${bp.myBestPrice ? 'is-my' : ''}`}
                             >
                               {bp.myBestPrice ? 'マイ底値 ' : '目安 '}
                               {effectivePrice}円/{bp.unitType}
@@ -1069,55 +1070,37 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
                             <button
                               type="button"
                               title="マイ底値を手動編集"
-                              aria-label="マイ底値を手動編集"
+                              aria-label={`${bp.name}のマイ底値を手動編集`}
                               onClick={(e) => {
                                 e.stopPropagation();
+                                setPendingDeleteId(null);
                                 setEditingBpId(bp.id);
                                 setEditPriceInput(String(effectivePrice));
                               }}
-                              style={{
-                                minWidth: '44px',
-                                minHeight: '44px',
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                color: '#475569',
-                              }}
+                              className="bp-icon-btn"
                             >
-                              <Edit3 size={17} />
+                              <Edit3 size={17} aria-hidden="true" />
                             </button>
                             {bp.isCustom && (
                               <button
                                 type="button"
                                 title="マイ商品を削除"
-                                aria-label="マイ商品を削除"
+                                aria-label={`${bp.name}を削除`}
                                 onClick={(e) => {
                                   e.stopPropagation();
-                                  handleDeleteCustomItem(bp.id, bp.name);
+                                  setEditingBpId(null);
+                                  setPendingDeleteId(bp.id);
                                 }}
-                                style={{
-                                  minWidth: '44px',
-                                  minHeight: '44px',
-                                  display: 'inline-flex',
-                                  alignItems: 'center',
-                                  justifyContent: 'center',
-                                  color: '#ef4444',
-                                }}
+                                className="bp-icon-btn is-danger"
                               >
-                                <Trash2 size={17} />
+                                <Trash2 size={17} aria-hidden="true" />
                               </button>
                             )}
                           </div>
                         )}
                       </div>
-                      <div style={{ fontSize: '0.82rem', color: '#64748b', marginTop: '4px' }}>
-                        {bp.marketRangeLabel}
-                      </div>
-                      {bp.memo && (
-                        <div style={{ fontSize: '0.82rem', color: '#475569', marginTop: '2px' }}>
-                          💡 {bp.memo}
-                        </div>
-                      )}
+                      <div className="bp-item-meta">{bp.marketRangeLabel}</div>
+                      {bp.memo && <div className="bp-item-memo">メモ: {bp.memo}</div>}
                     </div>
                   );
                 })}

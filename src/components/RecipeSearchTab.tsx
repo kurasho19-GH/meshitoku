@@ -25,6 +25,8 @@ import {
   X,
   Pin,
   Lock,
+  Undo2,
+  BarChart3,
 } from 'lucide-react';
 import {
   INGREDIENTS_MASTER,
@@ -116,7 +118,31 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
   onOpenEncyclopediaItem,
   onConsumeSelectedStock,
 }) => {
-  const [activeCategory, setActiveCategory] = useState<IngredientCategory | 'ALL'>('ALL');
+  // タブ①内サブビュー切替（ファーストビューを「献立・レシピを探す」に集約）
+  const [activeSubView, setActiveSubView] = useState<'cook' | 'nutrition'>('cook');
+
+  // 誤操作ガード：タグ一括リセット＆3食スロット削除のUndo用スナップショット
+  const [clearedTagsSnapshot, setClearedTagsSnapshot] = useState<string[] | null>(null);
+  const [clearedMealSnapshot, setClearedMealSnapshot] = useState<{
+    slot: MealSlot;
+    ids: string[];
+    label: string;
+  } | null>(null);
+
+  // フローティングUndoバーの自動消滅タイマー（放置時に上部を塞ぎ続けないため）
+  useEffect(() => {
+    if (!clearedTagsSnapshot) return;
+    const t = window.setTimeout(() => setClearedTagsSnapshot(null), 5500);
+    return () => window.clearTimeout(t);
+  }, [clearedTagsSnapshot]);
+
+  useEffect(() => {
+    if (!clearedMealSnapshot) return;
+    const t = window.setTimeout(() => setClearedMealSnapshot(null), 5500);
+    return () => window.clearTimeout(t);
+  }, [clearedMealSnapshot]);
+
+    const [activeCategory, setActiveCategory] = useState<IngredientCategory | 'ALL'>('ALL');
   const [onlyInStock, setOnlyInStock] = useState<boolean>(false);
   const [tagSearchQuery, setTagSearchQuery] = useState<string>('');
   // 2-① 初期表示スリム化：デフォルトは「在庫あり＋定番30品」のみ表示
@@ -642,10 +668,42 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
   };
 
   const handleClearMealSlot = (slot: MealSlot) => {
+    const prevIds = dailyLog[slot];
+    const slotLabels: Record<MealSlot, string> = {
+      breakfast: '朝食',
+      lunch: '昼食',
+      dinner: '夕食',
+    };
+    if (prevIds.length > 0) {
+      setClearedMealSnapshot({ slot, ids: [...prevIds], label: slotLabels[slot] });
+    }
     setDailyLog((prev) => ({
       ...prev,
       [slot]: [],
     }));
+  };
+
+  const handleUndoClearMealSlot = () => {
+    if (!clearedMealSnapshot) return;
+    const { slot, ids } = clearedMealSnapshot;
+    setDailyLog((prev) => ({
+      ...prev,
+      [slot]: ids,
+    }));
+    setClearedMealSnapshot(null);
+  };
+
+  const handleClearSelectionWithUndo = () => {
+    if (selectedIds.length > 0) {
+      setClearedTagsSnapshot([...selectedIds]);
+    }
+    onClearSelection();
+  };
+
+  const handleUndoClearSelection = () => {
+    if (!clearedTagsSnapshot) return;
+    onSetSelection(clearedTagsSnapshot);
+    setClearedTagsSnapshot(null);
   };
 
   // ずぼらキーワードのトグル
@@ -1078,23 +1136,64 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
       .join('・');
   };
 
+  const recordedMealsCount =
+    (dailyLog.breakfast.length > 0 ? 1 : 0) +
+    (dailyLog.lunch.length > 0 ? 1 : 0) +
+    (dailyLog.dinner.length > 0 ? 1 : 0);
+
   return (
-    <div className="tab-panel" style={{ paddingBottom: selectedIds.length > 0 ? '64px' : '0px' }}>
+    <div className={`tab-panel ${selectedIds.length > 0 ? 'has-floating-bar' : ''}`}>
+      {/* タブ①最上部：セグメント切替（自炊前の献立決定 vs 栄養・3食管理） */}
+      <div className="subview-segment-bar" role="tablist" aria-label="レシピ・栄養の表示切替">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeSubView === 'cook'}
+          className={`subview-segment-btn ${activeSubView === 'cook' ? 'active' : ''}`}
+          onClick={() => setActiveSubView('cook')}
+        >
+          <UtensilsCrossed size={16} aria-hidden="true" />
+          <span>献立・レシピを探す</span>
+          {selectedIds.length > 0 && (
+            <span className="subview-count-pill tabular-nums">{selectedIds.length}品</span>
+          )}
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeSubView === 'nutrition'}
+          className={`subview-segment-btn ${activeSubView === 'nutrition' ? 'active' : ''}`}
+          onClick={() => setActiveSubView('nutrition')}
+        >
+          <BarChart3 size={16} aria-hidden="true" />
+          <span>栄養・3食トラッカー</span>
+          <span className="subview-count-pill tabular-nums">{recordedMealsCount}/3食</span>
+        </button>
+      </div>
+
+      {/* タグリセット直後のUndoバー */}
+      {clearedTagsSnapshot && selectedIds.length === 0 && (
+        <div className="inline-undo-bar" role="status" aria-live="polite">
+          <span>選択中の食材タグ（{clearedTagsSnapshot.length}品）をリセットしました</span>
+          <button type="button" className="inline-undo-btn" onClick={handleUndoClearSelection}>
+            <Undo2 size={14} aria-hidden="true" />
+            <span>元に戻す</span>
+          </button>
+        </div>
+      )}
+
+      {activeSubView === 'cook' && (
+        <>
       {/* 0. 機能案①：3秒で決まる！食材タグ組み合わせガチャ（在庫優先スロット ＆ 外部写真/動画レシピ直行） */}
-      <section
-        className="section-card"
-        style={{
-          background: 'linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%)',
-          borderColor: '#86efac',
-        }}
-      >
-        <div className="section-header-row" style={{ marginBottom: '8px' }}>
+      <section className="section-card gacha-hero-card">
+        <div className="section-header-row">
           <div>
-            <h3 className="section-title" style={{ color: '#14532d' }}>
-              <Dices size={19} color="#16a34a" /> 3秒で決まる！食材タグ組み合わせガチャ（在庫優先）
+            <h3 className="section-title">
+              <Dices size={18} className="inline-icon" aria-hidden="true" />
+              <span>3秒献立ガチャ（在庫優先）</span>
             </h3>
-            <p className="section-subtitle" style={{ color: '#166534' }}>
-              家の在庫を3倍優先しつつ、役割スロットから毎回ランダム合成！気に入った食材は「📌タップ固定」して残りだけ再抽選できます
+            <p className="section-subtitle">
+              家の在庫を3倍優先して組み合わせを提案します。気に入った食材はタップで固定して再抽選できます
             </p>
           </div>
         </div>
@@ -1533,8 +1632,8 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
               <span>{onlyInStock ? '在庫ありのみ表示中' : '📦 在庫ありに絞る'}</span>
             </button>
             {selectedIds.length > 0 && (
-              <button type="button" className="clear-tags-btn" onClick={onClearSelection}>
-                <RotateCcw size={14} /> リセット
+              <button type="button" className="clear-tags-btn" onClick={handleClearSelectionWithUndo}>
+                <RotateCcw size={14} aria-hidden="true" /> リセット
               </button>
             )}
           </div>
@@ -1712,12 +1811,29 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
         </div>
       </section>
 
+        </>
+      )}
+
+      {activeSubView === 'nutrition' && (
+      <>
+      {/* 3食スロット削除直後のUndoバー */}
+      {clearedMealSnapshot && (
+        <div className="inline-undo-bar" role="status" aria-live="polite">
+          <span>{clearedMealSnapshot.label}の記録（{clearedMealSnapshot.ids.length}品）を削除しました</span>
+          <button type="button" className="inline-undo-btn" onClick={handleUndoClearMealSlot}>
+            <Undo2 size={14} aria-hidden="true" />
+            <span>元に戻す</span>
+          </button>
+        </div>
+      )}
+
       {/* 4. 機能⑤＋機能案②：7角ビジュアル栄養グラフ ＆ 独立塩分メーター ＆ 男女目標切替 */}
       <section className="section-card nutrition-section-card">
         <div className="section-header-row">
           <div>
             <h3 className="section-title">
-              📊 7角ビジュアル栄養グラフ ＆ 塩分メーター ＆ 3食参謀
+              <BarChart3 size={18} className="inline-icon" aria-hidden="true" />
+              <span>7角栄養グラフ ＆ 塩分メーター ＆ 3食トラッカー</span>
             </h3>
             <p className="section-subtitle">
               『日本人の食事摂取基準（2025年版）』に基づく男女2段階目標・食物繊維/カリウム独立表示
@@ -2417,21 +2533,14 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
       </section>
 
       {/* 5. 画面文脈連動型おすすめ枠 */}
+      </>
+      )}
+
       <AffiliateBanner contextTab="recipe" />
 
       {/* 2-②：タグ1つ以上選択時に常駐する片手操作用「フローティング検索 ＆ 在庫-1バー」 */}
       {selectedIds.length > 0 && (
-        <div
-          style={{
-            position: 'fixed',
-            bottom: '66px',
-            left: '10px',
-            right: '10px',
-            maxWidth: '900px',
-            margin: '0 auto',
-            zIndex: 44,
-          }}
-        >
+        <div className="recipe-floating-bar-wrap">
           {/* 外部レシピサイト即選択ミニドロワー */}
           {isFloatingSearchOpen && (
             <div
@@ -2570,73 +2679,36 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
               <div className="floating-consume-grid">
                 <button
                   type="button"
-                  onClick={() => handleRecordAndConsumeUnified('breakfast', '🌅 朝食')}
-                  style={{
-                    minHeight: '48px',
-                    background: '#fffbeb',
-                    border: '1.5px solid #f59e0b',
-                    color: '#92400e',
-                    fontWeight: 800,
-                    fontSize: '0.84rem',
-                    padding: '9px 8px',
-                    borderRadius: '10px',
-                  }}
+                  className="floating-consume-meal-btn"
+                  onClick={() => handleRecordAndConsumeUnified('breakfast', '朝食')}
                 >
-                  🌅 朝食に記録 ＆ 在庫 -1
+                  朝食に記録 ＆ 在庫 -1
                 </button>
                 <button
                   type="button"
-                  onClick={() => handleRecordAndConsumeUnified('lunch', '☀️ 昼食')}
-                  style={{
-                    minHeight: '48px',
-                    background: '#fff7ed',
-                    border: '1.5px solid #fb923c',
-                    color: '#9a3412',
-                    fontWeight: 800,
-                    fontSize: '0.84rem',
-                    padding: '9px 8px',
-                    borderRadius: '10px',
-                  }}
+                  className="floating-consume-meal-btn"
+                  onClick={() => handleRecordAndConsumeUnified('lunch', '昼食')}
                 >
-                  ☀️ 昼食に記録 ＆ 在庫 -1
+                  昼食に記録 ＆ 在庫 -1
                 </button>
                 <button
                   type="button"
-                  onClick={() => handleRecordAndConsumeUnified('dinner', '🌙 夕食')}
-                  style={{
-                    minHeight: '48px',
-                    background: '#fef3c7',
-                    border: '2px solid #d97706',
-                    color: '#78350f',
-                    fontWeight: 800,
-                    fontSize: '0.84rem',
-                    padding: '9px 8px',
-                    borderRadius: '10px',
-                  }}
+                  className="floating-consume-meal-btn is-primary"
+                  onClick={() => handleRecordAndConsumeUnified('dinner', '夕食')}
                 >
-                  🌙 夕食に記録 ＆ 在庫 -1
+                  夕食に記録 ＆ 在庫 -1
                 </button>
               </div>
 
               <button
                 type="button"
+                className="floating-consume-only-btn"
                 onClick={() => {
                   onConsumeSelectedStock(selectedIds);
                   setIsFloatingConsumeOpen(false);
                 }}
-                style={{
-                  width: '100%',
-                  minHeight: '44px',
-                  background: '#f8fafc',
-                  border: '1px solid #cbd5e1',
-                  color: '#334155',
-                  fontWeight: 700,
-                  fontSize: '0.84rem',
-                  padding: '9px 10px',
-                  borderRadius: '8px',
-                }}
               >
-                📦 3食トラッカーには記録せず「使った食材の在庫だけ -1 する」
+                3食トラッカーには記録せず「使った食材の在庫だけ -1 する」
               </button>
             </div>
           )}

@@ -105,7 +105,8 @@ export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({
         <div className="section-header-row">
           <div>
             <h3 className="section-title">
-              📖 食材図鑑 ＆ ずぼら調理ハック事典
+              <BookOpen size={18} className="inline-icon" aria-hidden="true" />
+              <span>食材図鑑 ＆ ずぼら調理ハック</span>
             </h3>
             <p className="section-subtitle">
               食材を腐らせない冷蔵・冷凍メソッド（全{INGREDIENTS_MASTER.length}品）と、洗い物を激減させる調理ハック（全{ZUBORA_HACKS.length}選）を統合

@@ -1,9 +1,8 @@
 // ==========================================
-// 機能③：家の食材ストック帳簿 ＆ 買い物リスト連動（スリム化版）
-// ・自前レシピ34選の表示を廃止し、軽快な「買い物リスト × 在庫帳簿」に特化
+// 機能③：家の食材ストック帳簿 ＆ 買い物リスト連動
 // ・在庫の＋/－簡単増減＆調味料の「残りわずか」ワンタップ管理
 // ・買い物リストで購入チェックした食材をワンタップで在庫帳簿へ一括入庫
-// ・在庫帳簿から使いたい食材をワンタップで「①レシピ＆栄養」の検索タグへ連動
+// ・在庫帳簿から使いたい食材をワンタップで「レシピ」の検索タグへ連動
 // ==========================================
 
 import React, { useState, useMemo } from 'react';
@@ -12,13 +11,14 @@ import {
   Minus,
   ShoppingCart,
   PackageCheck,
+  Package,
   Trash2,
   CheckSquare,
   Square,
-  Sparkles,
   AlertCircle,
   Hash,
   ArrowRight,
+  Clock,
 } from 'lucide-react';
 import {
   INGREDIENTS_MASTER,
@@ -112,20 +112,21 @@ export const StockAndShoppingTab: React.FC<StockAndShoppingTabProps> = ({
         <div className="section-header-row">
           <div>
             <h3 className="section-title">
-              <ShoppingCart size={18} className="inline-icon" /> 買い物リスト（スーパー売り場用）
+              <ShoppingCart size={18} className="inline-icon" aria-hidden="true" />
+              <span>買い物リスト</span>
             </h3>
             <p className="section-subtitle">
-              買ったものにチェックを入れて「在庫へ反映」を押すと家の在庫帳簿へ自動登録されます
+              購入チェック後に「在庫へ反映」を押すと家の在庫帳簿へ一括入庫されます
             </p>
           </div>
           {checkedCount > 0 && (
             <button
               type="button"
-              className="restock-bulk-btn"
+              className="restock-bulk-btn tabular-nums"
               onClick={onRestockCheckedItems}
             >
-              <PackageCheck size={15} />
-              <span>購入済み({checkedCount}品)を在庫へ反映</span>
+              <PackageCheck size={16} aria-hidden="true" />
+              <span>購入済み ({checkedCount}品) を在庫へ反映</span>
             </button>
           )}
         </div>
@@ -138,6 +139,7 @@ export const StockAndShoppingTab: React.FC<StockAndShoppingTabProps> = ({
             value={customItemName}
             onChange={(e) => setCustomItemName(e.target.value)}
             className="shopping-text-input"
+            aria-label="買うものを追加"
           />
           <input
             type="text"
@@ -145,17 +147,21 @@ export const StockAndShoppingTab: React.FC<StockAndShoppingTabProps> = ({
             value={customItemMemo}
             onChange={(e) => setCustomItemMemo(e.target.value)}
             className="shopping-memo-input"
+            aria-label="数量またはメモ"
           />
           <button type="submit" className="shopping-submit-btn">
-            <Plus size={16} /> 追加
+            <Plus size={16} aria-hidden="true" />
+            <span>追加</span>
           </button>
         </form>
 
         {/* 残りわずかの調味料ワンタップ追加アラート */}
         {lowSeasonings.length > 0 && (
           <div className="low-seasoning-alert">
-            <AlertCircle size={15} />
-            <span>残りわずかの調味料:</span>
+            <div className="low-seasoning-head">
+              <AlertCircle size={15} aria-hidden="true" />
+              <span>残りわずかの調味料</span>
+            </div>
             <div className="low-seasoning-chips">
               {lowSeasonings.map((item) => {
                 const alreadyAdded = isInShoppingList(item.id);
@@ -169,7 +175,10 @@ export const StockAndShoppingTab: React.FC<StockAndShoppingTabProps> = ({
                       onAddShoppingItem(item.name, '残りわずか補充', item.id)
                     }
                   >
-                    {item.emoji} {item.name} {alreadyAdded ? '（リスト済）' : '＋買い物リストへ'}
+                    <span>{item.name}</span>
+                    <span className="low-add-chip-action">
+                      {alreadyAdded ? 'リスト済' : '＋追加'}
+                    </span>
                   </button>
                 );
               })}
@@ -180,7 +189,7 @@ export const StockAndShoppingTab: React.FC<StockAndShoppingTabProps> = ({
         {/* 買い物リスト一覧 */}
         {shoppingList.length === 0 ? (
           <div className="empty-box">
-            🛒 買い物リストは空です。下の在庫帳簿の「買う」ボタンまたは上の入力欄から追加できます！
+            買い物リストは空です。下の在庫帳簿の「買う」ボタンまたは上の入力欄から追加できます。
           </div>
         ) : (
           <div className="shopping-items-list">
@@ -193,8 +202,13 @@ export const StockAndShoppingTab: React.FC<StockAndShoppingTabProps> = ({
                   type="button"
                   className="shopping-check-btn"
                   onClick={() => onToggleShoppingItem(s.id)}
+                  aria-pressed={s.checked}
                 >
-                  {s.checked ? <CheckSquare size={20} /> : <Square size={20} />}
+                  {s.checked ? (
+                    <CheckSquare size={20} className="shopping-check-icon is-checked" aria-hidden="true" />
+                  ) : (
+                    <Square size={20} className="shopping-check-icon" aria-hidden="true" />
+                  )}
                   <span className="shopping-item-name">{s.name}</span>
                   {s.memo && <span className="shopping-item-memo">{s.memo}</span>}
                 </button>
@@ -202,9 +216,9 @@ export const StockAndShoppingTab: React.FC<StockAndShoppingTabProps> = ({
                   type="button"
                   className="shopping-del-btn"
                   onClick={() => onDeleteShoppingItem(s.id)}
-                  aria-label="削除"
+                  aria-label={`「${s.name}」を買い物リストから削除`}
                 >
-                  <Trash2 size={15} />
+                  <Trash2 size={17} aria-hidden="true" />
                 </button>
               </div>
             ))}
@@ -216,45 +230,52 @@ export const StockAndShoppingTab: React.FC<StockAndShoppingTabProps> = ({
       <section className="section-card stock-ledger-card">
         <div className="section-header-row">
           <div>
-            <h3 className="section-title">📦 家の冷蔵庫・パントリー在庫帳簿</h3>
+            <h3 className="section-title">
+              <Package size={18} className="inline-icon" aria-hidden="true" />
+              <span>家の冷蔵庫・パントリー在庫</span>
+            </h3>
             <p className="section-subtitle">
-              「＋」「－」で残量を簡単調整。今日使いたい在庫に「＃検索タグ」を付けて外部レシピ検索へ直行できます
+              「＋ / －」で残量を管理。使いたい食材に「検索タグ」を付けてレシピへ直行できます
             </p>
           </div>
           {selectedRecipeIds.length > 0 && (
             <button
               type="button"
-              className="restock-bulk-btn"
+              className="restock-bulk-btn tabular-nums"
               onClick={onJumpToRecipeTab}
             >
-              <span>選択中のタグ({selectedRecipeIds.length}品)でレシピ検索へ</span>
-              <ArrowRight size={14} />
+              <span>選択中 ({selectedRecipeIds.length}品) でレシピ検索</span>
+              <ArrowRight size={15} aria-hidden="true" />
             </button>
           )}
         </div>
 
         {/* カテゴリ切替タブ */}
-        <div className="category-scroll-tabs">
+        <div className="category-scroll-tabs" role="tablist" aria-label="在庫カテゴリ">
           <button
             type="button"
-            className={`cat-tab-btn ${activeCategory === 'IN_STOCK' ? 'active' : ''}`}
+            role="tab"
+            aria-selected={activeCategory === 'IN_STOCK'}
+            className={`cat-tab-btn tabular-nums ${activeCategory === 'IN_STOCK' ? 'active' : ''}`}
             onClick={() => setActiveCategory('IN_STOCK')}
           >
-            ✅ 現在在庫あり ({totalInStockCount})
+            在庫あり ({totalInStockCount})
           </button>
           {(Object.keys(CATEGORY_LABELS) as IngredientCategory[]).map((cat) => (
             <button
               key={cat}
               type="button"
+              role="tab"
+              aria-selected={activeCategory === cat}
               className={`cat-tab-btn ${activeCategory === cat ? 'active' : ''}`}
               onClick={() => setActiveCategory(cat)}
             >
-              {CATEGORY_LABELS[cat].emoji} {CATEGORY_LABELS[cat].label}
+              {CATEGORY_LABELS[cat].label}
             </button>
           ))}
         </div>
 
-        {/* 在庫アイテムリスト */}
+        {/* 在庫アイテムリスト：左に食材名＋鮮度、右に数量ステッパーを主役配置 */}
         <div className="stock-ledger-grid">
           {displayedIngredients.map((item) => {
             const rec = stockMap[item.id] || {
@@ -272,91 +293,90 @@ export const StockAndShoppingTab: React.FC<StockAndShoppingTabProps> = ({
                 key={item.id}
                 className={`stock-item-card ${inStock ? 'has-stock' : 'no-stock'}`}
               >
-                <div className="stock-item-main">
-                  <span className="stock-item-emoji">{item.emoji}</span>
-                  <div className="stock-item-text">
+                {/* 主役行：左（食材名＋必要時のみ鮮度ラベル）／ 右（数量ステッパー or 調味料残量） */}
+                <div className="stock-primary-row">
+                  <div className="stock-item-title-col">
                     <div className="stock-item-name-row">
-                      <strong>{item.name}</strong>
+                      <span className="stock-item-name">{item.name}</span>
                       {item.storage.fridgeDays <= 3 && inStock && (
                         <span className="freshness-warn-pill">
-                          ⏰ 目安{item.storage.fridgeDaysLabel}
+                          <Clock size={12} aria-hidden="true" />
+                          <span>目安{item.storage.fridgeDaysLabel}</span>
                         </span>
                       )}
                     </div>
-                    <span className="stock-storage-hint">
-                      冷蔵: {item.storage.fridgeDaysLabel} / 冷凍: {item.storage.freezerWeeksLabel}
-                    </span>
+                  </div>
+
+                  <div className="stock-stepper-col">
+                    {item.isSeasoning ? (
+                      <div className="seasoning-level-btns" role="group" aria-label={`${item.name}の残量`}>
+                        <button
+                          type="button"
+                          className={`lvl-btn ${rec.statusLevel === 'plenty' && rec.quantity > 0 ? 'active-plenty' : ''}`}
+                          onClick={() => onSetSeasoningStatus(item.id, 'plenty')}
+                          aria-pressed={rec.statusLevel === 'plenty' && rec.quantity > 0}
+                        >
+                          あり
+                        </button>
+                        <button
+                          type="button"
+                          className={`lvl-btn ${rec.statusLevel === 'low' ? 'active-low' : ''}`}
+                          onClick={() => onSetSeasoningStatus(item.id, 'low')}
+                          aria-pressed={rec.statusLevel === 'low'}
+                        >
+                          残少
+                        </button>
+                        <button
+                          type="button"
+                          className={`lvl-btn ${rec.statusLevel === 'out' || rec.quantity === 0 ? 'active-out' : ''}`}
+                          onClick={() => onSetSeasoningStatus(item.id, 'out')}
+                          aria-pressed={rec.statusLevel === 'out' || rec.quantity === 0}
+                        >
+                          なし
+                        </button>
+                      </div>
+                    ) : (
+                      <div className="qty-stepper" aria-label={`${item.name}の在庫数`}>
+                        <button
+                          type="button"
+                          className="qty-btn minus"
+                          onClick={() => onUpdateStockQuantity(item.id, -1)}
+                          disabled={rec.quantity <= 0}
+                          aria-label={`${item.name}を減らす`}
+                        >
+                          <Minus size={16} aria-hidden="true" />
+                        </button>
+                        <span className="qty-display tabular-nums">
+                          <strong>{rec.quantity}</strong>
+                          <small>{item.defaultUnit}</small>
+                        </span>
+                        <button
+                          type="button"
+                          className="qty-btn plus"
+                          onClick={() => onUpdateStockQuantity(item.id, 1)}
+                          aria-label={`${item.name}を増やす`}
+                        >
+                          <Plus size={16} aria-hidden="true" />
+                        </button>
+                      </div>
+                    )}
                   </div>
                 </div>
 
-                {/* 調味料は3段階ステータスボタン、一般食材は＋/－カウンター */}
-                <div className="stock-controls-row">
-                  {item.isSeasoning ? (
-                    <div className="seasoning-level-btns">
-                      <button
-                        type="button"
-                        className={`lvl-btn ${rec.statusLevel === 'plenty' && rec.quantity > 0 ? 'active-plenty' : ''}`}
-                        onClick={() => onSetSeasoningStatus(item.id, 'plenty')}
-                      >
-                        ◎ あり
-                      </button>
-                      <button
-                        type="button"
-                        className={`lvl-btn ${rec.statusLevel === 'low' ? 'active-low' : ''}`}
-                        onClick={() => onSetSeasoningStatus(item.id, 'low')}
-                      >
-                        △ 残少
-                      </button>
-                      <button
-                        type="button"
-                        className={`lvl-btn ${rec.statusLevel === 'out' || rec.quantity === 0 ? 'active-out' : ''}`}
-                        onClick={() => onSetSeasoningStatus(item.id, 'out')}
-                      >
-                        × なし
-                      </button>
-                    </div>
-                  ) : (
-                    <div className="qty-stepper">
-                      <button
-                        type="button"
-                        className="qty-btn minus"
-                        onClick={() => onUpdateStockQuantity(item.id, -1)}
-                        disabled={rec.quantity <= 0}
-                        aria-label="減らす"
-                      >
-                        <Minus size={15} />
-                      </button>
-                      <span className="qty-display">
-                        <strong>{rec.quantity}</strong> <small>{item.defaultUnit}</small>
-                      </span>
-                      <button
-                        type="button"
-                        className="qty-btn plus"
-                        onClick={() => onUpdateStockQuantity(item.id, 1)}
-                        aria-label="増やす"
-                      >
-                        <Plus size={15} />
-                      </button>
-                    </div>
-                  )}
+                {/* セカンダリ行：保存目安 ＋ 控えめな補助アクション（検索タグ・買う） */}
+                <div className="stock-secondary-row">
+                  <span className="stock-storage-hint">
+                    冷蔵 {item.storage.fridgeDaysLabel} / 冷凍 {item.storage.freezerWeeksLabel}
+                  </span>
 
-                  <div style={{ display: 'flex', gap: '4px' }}>
+                  <div className="stock-sub-actions">
                     <button
                       type="button"
                       className={`to-cart-mini-btn ${isSelectedForRecipe ? 'active-tag' : ''}`}
-                      style={
-                        isSelectedForRecipe
-                          ? {
-                              background: '#16a34a',
-                              color: '#ffffff',
-                              borderColor: '#15803d',
-                            }
-                          : undefined
-                      }
                       onClick={() => onToggleRecipeIngredient(item.id)}
-                      title="レシピ検索タグに追加/解除"
+                      aria-pressed={isSelectedForRecipe}
                     >
-                      <Hash size={12} />
+                      <Hash size={13} aria-hidden="true" />
                       <span>{isSelectedForRecipe ? '選択中' : '検索タグ'}</span>
                     </button>
 
@@ -371,10 +391,9 @@ export const StockAndShoppingTab: React.FC<StockAndShoppingTabProps> = ({
                           item.id
                         )
                       }
-                      title="買い物リストへ転送"
                     >
-                      <ShoppingCart size={13} />
-                      <span>{inCart ? '済' : '買う'}</span>
+                      <ShoppingCart size={13} aria-hidden="true" />
+                      <span>{inCart ? 'リスト済' : '買う'}</span>
                     </button>
                   </div>
                 </div>
@@ -385,8 +404,7 @@ export const StockAndShoppingTab: React.FC<StockAndShoppingTabProps> = ({
 
         {displayedIngredients.length === 0 && (
           <div className="empty-box">
-            <Sparkles size={18} />
-            <span>上のカテゴリタブ（肉・魚、野菜など）から、今お家にある食材の「＋」を押して登録してください！</span>
+            上のカテゴリタブ（肉・魚、野菜など）から、家にある食材の「＋」を押して登録できます。
           </div>
         )}
       </section>
