@@ -94,14 +94,7 @@ export const CravingCounselorTab: React.FC<CravingCounselorTabProps> = ({
                 type="button"
                 className={`craving-choice-btn ${isSelected ? 'active' : ''}`}
                 aria-pressed={isSelected}
-                style={
-                  isSelected
-                    ? {
-                        borderColor: craving.accentColor,
-                        backgroundColor: `${craving.accentColor}12`,
-                      }
-                    : undefined
-                }
+
                 onClick={() => handleSelectCraving(craving.id)}
               >
                 <span className="craving-choice-emoji">{craving.emoji}</span>
@@ -133,7 +126,7 @@ export const CravingCounselorTab: React.FC<CravingCounselorTabProps> = ({
       <section
         ref={diagnosisReportRef}
         className="section-card diagnosis-report-card"
-        style={{ borderTop: `4px solid ${activeDiagnosis.accentColor}` }}
+
       >
         <div className="diagnosis-header">
           <span className="diagnosis-big-emoji">{activeDiagnosis.emoji}</span>

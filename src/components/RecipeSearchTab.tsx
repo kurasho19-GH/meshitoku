@@ -1208,18 +1208,18 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                 onClick={() => handleRunSceneGacha(scene.id)}
                 style={{
                   minHeight: '52px',
-                  background: isActiveScene ? '#fefce8' : '#ffffff',
-                  border: isActiveScene ? '2px solid #16a34a' : '1.5px solid #4ade80',
+                  background: isActiveScene ? '#faf8f3' : '#ffffff',
+                  border: isActiveScene ? '2px solid #165b3d' : '1.5px solid #c5dfd0',
                   borderRadius: '12px',
                   padding: '10px 12px',
                   textAlign: 'left',
                   boxShadow: '0 2px 6px rgba(22, 163, 74, 0.08)',
                 }}
               >
-                <div style={{ fontWeight: 800, fontSize: '0.92rem', color: '#14532d' }}>
+                <div style={{ fontWeight: 800, fontSize: '0.92rem', color: '#0f442d' }}>
                   {scene.label}
                 </div>
-                <div style={{ fontSize: '0.78rem', color: '#15803d', marginTop: '2px' }}>
+                <div style={{ fontSize: '0.78rem', color: '#0f442d', marginTop: '2px' }}>
                   {scene.subLabel}
                 </div>
               </button>
@@ -1230,7 +1230,7 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
             onClick={handleRandomInStockGacha}
             style={{
               minHeight: '52px',
-              background: '#16a34a',
+              background: '#165b3d',
               color: '#ffffff',
               borderRadius: '12px',
               padding: '10px 12px',
@@ -1260,7 +1260,7 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
               style={{
                 marginTop: '10px',
                 background: '#ffffff',
-                border: '2px solid #4ade80',
+                border: '2px solid #c5dfd0',
                 borderRadius: '14px',
                 padding: '11px 13px',
                 boxShadow: '0 6px 16px rgba(22, 163, 74, 0.12)',
@@ -1280,7 +1280,7 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
                   <span
                     style={{
-                      background: '#16a34a',
+                      background: '#165b3d',
                       color: '#fff',
                       fontWeight: 800,
                       fontSize: '0.7rem',
@@ -1295,9 +1295,9 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: '3px',
-                      background: activePinCount > 0 ? '#fef3c7' : '#f1f5f9',
-                      border: activePinCount > 0 ? '1px solid #f59e0b' : '1px solid #cbd5e1',
-                      color: activePinCount > 0 ? '#92400e' : '#334155',
+                      background: activePinCount > 0 ? '#f7f2e7' : '#f4f3ee',
+                      border: activePinCount > 0 ? '1px solid #a15518' : '1px solid #d6d3cb',
+                      color: activePinCount > 0 ? '#7c3f12' : '#44403c',
                       fontWeight: 800,
                       fontSize: '0.7rem',
                       padding: '2px 8px',
@@ -1310,7 +1310,7 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                       {activePinCount > 0 ? '（同ルート固定中）' : ''}
                     </span>
                   </span>
-                  <span style={{ fontWeight: 800, color: '#15803d', fontSize: '0.72rem' }}>
+                  <span style={{ fontWeight: 800, color: '#0f442d', fontSize: '0.72rem' }}>
                     📦 家在庫: {selectedIngredients.filter((i) => hasStock(i.id)).length} / {selectedIngredients.length}品
                   </span>
                 </div>
@@ -1322,9 +1322,9 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                       onClick={() => setPinnedGachaIds([])}
                       style={{
                         minHeight: '44px',
-                        background: '#fffbeb',
-                        border: '1px solid #fcd34d',
-                        color: '#92400e',
+                        background: '#faf8f3',
+                        border: '1px solid #e7d8be',
+                        color: '#7c3f12',
                         fontWeight: 800,
                         fontSize: '0.88rem',
                         padding: '8px 14px',
@@ -1345,11 +1345,11 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                       gap: '5px',
                       minHeight: '44px',
                       background: isAllPinned
-                        ? '#f1f5f9'
+                        ? '#f4f3ee'
                         : activePinCount > 0
-                        ? '#f59e0b'
-                        : '#16a34a',
-                      color: isAllPinned ? '#94a3b8' : '#ffffff',
+                        ? '#a15518'
+                        : '#165b3d',
+                      color: isAllPinned ? '#a8a29e' : '#ffffff',
                       fontWeight: 800,
                       fontSize: '0.84rem',
                       padding: '8px 14px',
@@ -1373,9 +1373,9 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
               <div
                 style={{
                   padding: '8px 10px',
-                  background: '#f8fafc',
+                  background: '#fafaf8',
                   borderRadius: '10px',
-                  border: '1px dashed #cbd5e1',
+                  border: '1px dashed #d6d3cb',
                   marginBottom: '8px',
                 }}
               >
@@ -1397,7 +1397,7 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                     return (
                       <React.Fragment key={item.id}>
                         {idx > 0 && (
-                          <span style={{ fontWeight: 900, color: '#94a3b8', fontSize: '0.8rem' }}>
+                          <span style={{ fontWeight: 900, color: '#a8a29e', fontSize: '0.8rem' }}>
                             ×
                           </span>
                         )}
@@ -1417,18 +1417,18 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                             padding: '8px 12px',
                             borderRadius: '999px',
                             background: isPinned
-                              ? '#fef3c7'
+                              ? '#f7f2e7'
                               : inStock
-                              ? '#dcfce7'
+                              ? '#eef6f1'
                               : '#ffffff',
                             border: isPinned
-                              ? '2px solid #f59e0b'
+                              ? '2px solid #a15518'
                               : inStock
-                              ? '1.5px solid #4ade80'
-                              : '1px solid #cbd5e1',
+                              ? '1.5px solid #c5dfd0'
+                              : '1px solid #d6d3cb',
                             fontWeight: 800,
                             fontSize: '0.84rem',
-                            color: '#0f172a',
+                            color: '#1c1917',
                             boxShadow: isPinned
                               ? '0 2px 6px rgba(245, 158, 11, 0.25)'
                               : 'none',
@@ -1438,7 +1438,7 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                             <span
                               style={{
                                 fontSize: '0.62rem',
-                                color: isPinned ? '#92400e' : '#64748b',
+                                color: isPinned ? '#7c3f12' : '#78716c',
                                 fontWeight: 700,
                               }}
                             >
@@ -1451,7 +1451,7 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                             <span
                               style={{
                                 fontSize: '0.63rem',
-                                background: '#16a34a',
+                                background: '#165b3d',
                                 color: '#fff',
                                 padding: '0 5px',
                                 borderRadius: '999px',
@@ -1466,7 +1466,7 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                               alignItems: 'center',
                               gap: '2px',
                               fontSize: '0.65rem',
-                              color: isPinned ? '#b45309' : '#94a3b8',
+                              color: isPinned ? '#a15518' : '#a8a29e',
                               marginLeft: '2px',
                             }}
                           >
@@ -1478,7 +1478,7 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                     );
                   })}
                 </div>
-                <div style={{ fontSize: '0.84rem', color: '#475569', marginTop: '8px', lineHeight: 1.5 }}>
+                <div style={{ fontSize: '0.84rem', color: '#57534e', marginTop: '8px', lineHeight: 1.5 }}>
                   📌 ヒント：使いたい食材チップをタップすると<strong>ピン留め固定</strong>でき、同じ味ルート内で相棒の野菜や味付けだけを次々ガチャ変更できます
                 </div>
               </div>
@@ -1501,16 +1501,16 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                     flexWrap: 'wrap',
                     fontSize: '0.9rem',
                     fontWeight: 800,
-                    color: '#334155',
+                    color: '#44403c',
                   }}
                 >
-                  <span style={{ background: '#fff7ed', color: '#c2410c', padding: '4px 9px', borderRadius: '8px' }}>
+                  <span style={{ background: '#faf8f3', color: '#a15518', padding: '4px 9px', borderRadius: '8px' }}>
                     🔥 約{singleSelectionQuickSummary.calories}kcal
                   </span>
-                  <span style={{ background: '#eff6ff', color: '#1d4ed8', padding: '4px 9px', borderRadius: '8px' }}>
+                  <span style={{ background: '#f4f3ee', color: '#165b3d', padding: '4px 9px', borderRadius: '8px' }}>
                     💪 タンパク {singleSelectionQuickSummary.protein}g
                   </span>
-                  <span style={{ background: '#f1f5f9', color: '#475569', padding: '4px 9px', borderRadius: '8px' }}>
+                  <span style={{ background: '#f4f3ee', color: '#57534e', padding: '4px 9px', borderRadius: '8px' }}>
                     🧂 塩分 {singleSelectionQuickSummary.salt}g
                   </span>
                 </div>
@@ -1703,11 +1703,11 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                   minHeight: '44px',
                   padding: '10px 18px',
                   borderRadius: '999px',
-                  background: '#f1f5f9',
-                  border: '1px solid #cbd5e1',
+                  background: '#f4f3ee',
+                  border: '1px solid #d6d3cb',
                   fontWeight: 800,
                   fontSize: '0.88rem',
-                  color: '#0f172a',
+                  color: '#1c1917',
                 }}
               >
                 <ChevronDown size={16} />
@@ -1724,11 +1724,11 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                   minHeight: '44px',
                   padding: '10px 18px',
                   borderRadius: '999px',
-                  background: '#f8fafc',
-                  border: '1px solid #cbd5e1',
+                  background: '#fafaf8',
+                  border: '1px solid #d6d3cb',
                   fontWeight: 700,
                   fontSize: '0.86rem',
-                  color: '#475569',
+                  color: '#57534e',
                 }}
               >
                 <ChevronUp size={15} />
@@ -1856,8 +1856,8 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                   fontWeight: 800,
                   padding: '6px 12px',
                   borderRadius: '999px',
-                  background: targetGender === 'female' ? '#ec4899' : 'transparent',
-                  color: targetGender === 'female' ? '#ffffff' : '#475569',
+                  background: targetGender === 'female' ? '#a15518' : 'transparent',
+                  color: targetGender === 'female' ? '#ffffff' : '#57534e',
                 }}
               >
                 👩 女性標準 (塩6.5g)
@@ -1871,8 +1871,8 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                   fontWeight: 800,
                   padding: '6px 12px',
                   borderRadius: '999px',
-                  background: targetGender === 'male' ? '#2563eb' : 'transparent',
-                  color: targetGender === 'male' ? '#ffffff' : '#475569',
+                  background: targetGender === 'male' ? '#165b3d' : 'transparent',
+                  color: targetGender === 'male' ? '#ffffff' : '#57534e',
                 }}
               >
                 👨 男性標準 (塩7.5g)
@@ -1892,8 +1892,8 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
         {/* 4. 1日3食トータル栄養トラッカー（外食ワンタップ記録＆本日自動リセット対応） */}
         <div
           style={{
-            background: '#f8fafc',
-            border: '1px solid #cbd5e1',
+            background: '#fafaf8',
+            border: '1px solid #d6d3cb',
             borderRadius: '12px',
             padding: '10px 12px',
             marginBottom: '12px',
@@ -1910,8 +1910,8 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-              <CalendarCheck size={16} color="#0284c7" />
-              <strong style={{ fontSize: '0.82rem', color: '#0f172a' }}>
+              <CalendarCheck size={16} color="#165b3d" />
+              <strong style={{ fontSize: '0.82rem', color: '#1c1917' }}>
                 📅 1日3食トラッカー（本日 {dailyLog.dateKey}・日付変更で自動リセット）
               </strong>
             </div>
@@ -1926,8 +1926,8 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                   fontWeight: 800,
                   padding: '6px 12px',
                   borderRadius: '999px',
-                  background: nutritionViewMode === 'single' ? '#16a34a' : '#e2e8f0',
-                  color: nutritionViewMode === 'single' ? '#ffffff' : '#475569',
+                  background: nutritionViewMode === 'single' ? '#165b3d' : '#e7e5df',
+                  color: nutritionViewMode === 'single' ? '#ffffff' : '#57534e',
                 }}
               >
                 🍽️ 今の1食グラフ
@@ -1941,8 +1941,8 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                   fontWeight: 800,
                   padding: '6px 12px',
                   borderRadius: '999px',
-                  background: nutritionViewMode === 'daily' ? '#0284c7' : '#e2e8f0',
-                  color: nutritionViewMode === 'daily' ? '#ffffff' : '#475569',
+                  background: nutritionViewMode === 'daily' ? '#165b3d' : '#e7e5df',
+                  color: nutritionViewMode === 'daily' ? '#ffffff' : '#57534e',
                 }}
               >
                 📅 今日1日トータル診断
@@ -1963,7 +1963,7 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                 key={slot}
                 style={{
                   background: '#ffffff',
-                  border: '1px solid #e2e8f0',
+                  border: '1px solid #e7e5df',
                   borderRadius: '10px',
                   padding: '8px 10px',
                   fontSize: '0.75rem',
@@ -1986,8 +1986,8 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                       onClick={() => handleRecordToMealSlot(slot)}
                       style={{
                         minHeight: '44px',
-                        background: '#e0f2fe',
-                        color: '#0369a1',
+                        background: '#f4f3ee',
+                        color: '#0f442d',
                         fontWeight: 800,
                         fontSize: '0.82rem',
                         padding: '8px 12px',
@@ -2007,7 +2007,7 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                           display: 'inline-flex',
                           alignItems: 'center',
                           justifyContent: 'center',
-                          color: '#64748b',
+                          color: '#78716c',
                         }}
                       >
                         <Trash2 size={16} />
@@ -2031,9 +2031,9 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                           fontWeight: 700,
                           padding: '8px 10px',
                           borderRadius: '8px',
-                          background: isActiveExt ? '#f59e0b' : '#f8fafc',
-                          color: isActiveExt ? '#ffffff' : '#475569',
-                          border: isActiveExt ? '1px solid #d97706' : '1px solid #cbd5e1',
+                          background: isActiveExt ? '#a15518' : '#fafaf8',
+                          color: isActiveExt ? '#ffffff' : '#57534e',
+                          border: isActiveExt ? '1px solid #a15518' : '1px solid #d6d3cb',
                         }}
                       >
                         {ext.shortBtnLabel}
@@ -2044,13 +2044,13 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
 
                 <div
                   style={{
-                    color: data.length > 0 ? '#334155' : '#94a3b8',
+                    color: data.length > 0 ? '#44403c' : '#a8a29e',
                     fontSize: '0.72rem',
                   }}
                 >
                   {renderSlotSummary(data)}
                   {slot === 'dinner' && data.length === 0 && nutritionViewMode === 'daily' && (
-                    <span style={{ color: '#0284c7', fontWeight: 700 }}>
+                    <span style={{ color: '#165b3d', fontWeight: 700 }}>
                       （現在選択中のタグを夕食として合算シミュレーション中）
                     </span>
                   )}
@@ -2065,7 +2065,7 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
               style={{
                 marginTop: '8px',
                 paddingTop: '8px',
-                borderTop: '1px dashed #cbd5e1',
+                borderTop: '1px dashed #d6d3cb',
               }}
             >
               <div
@@ -2077,7 +2077,7 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                   fontSize: '0.72rem',
                 }}
               >
-                <span style={{ fontWeight: 800, color: '#475569' }}>
+                <span style={{ fontWeight: 800, color: '#57534e' }}>
                   📐 計算目安量（タップで量調整）:
                 </span>
                 {Array.from(
@@ -2100,20 +2100,20 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                         fontSize: '0.82rem',
                         fontWeight: 700,
                         background: isEditing
-                          ? '#0284c7'
+                          ? '#165b3d'
                           : mult !== 1
-                          ? '#fef3c7'
+                          ? '#f7f2e7'
                           : '#ffffff',
                         color: isEditing
                           ? '#ffffff'
                           : mult !== 1
-                          ? '#92400e'
-                          : '#334155',
+                          ? '#7c3f12'
+                          : '#44403c',
                         border: isEditing
-                          ? '1px solid #0284c7'
+                          ? '1px solid #165b3d'
                           : mult !== 1
-                          ? '1px solid #f59e0b'
-                          : '1px solid #cbd5e1',
+                          ? '1px solid #a15518'
+                          : '1px solid #d6d3cb',
                       }}
                     >
                       <span>
@@ -2122,7 +2122,7 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                       {mult !== 1 && (
                         <strong
                           style={{
-                            color: isEditing ? '#fff' : '#d97706',
+                            color: isEditing ? '#fff' : '#a15518',
                             fontSize: '0.7rem',
                           }}
                         >
@@ -2143,8 +2143,8 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                     <div
                       style={{
                         marginTop: '6px',
-                        background: '#e0f2fe',
-                        border: '1px solid #7dd3fc',
+                        background: '#f4f3ee',
+                        border: '1px solid #c5dfd0',
                         borderRadius: '8px',
                         padding: '6px 10px',
                         display: 'flex',
@@ -2155,7 +2155,7 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                         fontSize: '0.74rem',
                       }}
                     >
-                      <span style={{ fontWeight: 800, color: '#0369a1' }}>
+                      <span style={{ fontWeight: 800, color: '#0f442d' }}>
                         {targetItem.emoji} {targetItem.name}（基準: {targetItem.nutrition.unitLabel}）の量：
                       </span>
                       <div style={{ display: 'flex', gap: '5px' }}>
@@ -2174,9 +2174,9 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                               borderRadius: '999px',
                               fontWeight: 800,
                               fontSize: '0.82rem',
-                              background: currentMult === opt.mult ? '#0284c7' : '#ffffff',
-                              color: currentMult === opt.mult ? '#ffffff' : '#0369a1',
-                              border: '1px solid #38bdf8',
+                              background: currentMult === opt.mult ? '#165b3d' : '#ffffff',
+                              color: currentMult === opt.mult ? '#ffffff' : '#0f442d',
+                              border: '1px solid #c5dfd0',
                             }}
                           >
                             {opt.label}
@@ -2195,16 +2195,16 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
           style={{
             background:
               saltRatioPct >= 100
-                ? '#fef2f2'
+                ? '#fdf4f4'
                 : saltRatioPct >= 75
-                ? '#fffbeb'
-                : '#f8fafc',
+                ? '#faf8f3'
+                : '#fafaf8',
             border:
               saltRatioPct >= 100
-                ? '1.5px solid #ef4444'
+                ? '1.5px solid #b91c1c'
                 : saltRatioPct >= 75
-                ? '1.5px solid #f59e0b'
-                : '1px solid #cbd5e1',
+                ? '1.5px solid #a15518'
+                : '1px solid #d6d3cb',
             borderRadius: '12px',
             padding: '10px 14px',
             marginBottom: '12px',
@@ -2220,9 +2220,9 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
               marginBottom: '6px',
             }}
           >
-            <span style={{ fontSize: '0.84rem', fontWeight: 800, color: '#0f172a' }}>
+            <span style={{ fontSize: '0.84rem', fontWeight: 800, color: '#1c1917' }}>
               🧂 塩分（食塩相当量）上限メーター
-              <small style={{ fontWeight: 600, color: '#64748b', marginLeft: '6px' }}>
+              <small style={{ fontWeight: 600, color: '#78716c', marginLeft: '6px' }}>
                 （{targetGender === 'female' ? '女性1日目標 6.5g未満' : '男性1日目標 7.5g未満'}）
               </small>
             </span>
@@ -2231,10 +2231,10 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                 fontSize: '0.9rem',
                 color:
                   saltRatioPct >= 100
-                    ? '#dc2626'
+                    ? '#b91c1c'
                     : saltRatioPct >= 75
-                    ? '#d97706'
-                    : '#0f172a',
+                    ? '#a15518'
+                    : '#1c1917',
               }}
             >
               {totalNutrition.salt.toFixed(2)}g{' '}
@@ -2248,7 +2248,7 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
           <div
             style={{
               height: '11px',
-              background: '#e2e8f0',
+              background: '#e7e5df',
               borderRadius: '999px',
               overflow: 'hidden',
             }}
@@ -2261,10 +2261,10 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                 transition: 'width 0.25s ease',
                 background:
                   saltRatioPct >= 100
-                    ? 'linear-gradient(90deg, #f97316, #dc2626)'
+                    ? 'linear-gradient(90deg, #a15518, #b91c1c)'
                     : saltRatioPct >= 75
-                    ? '#f59e0b'
-                    : '#0ea5e9',
+                    ? '#a15518'
+                    : '#165b3d',
               }}
             />
           </div>
@@ -2278,8 +2278,8 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                 saltRatioPct >= 100
                   ? '#b91c1c'
                   : saltRatioPct >= 75
-                  ? '#92400e'
-                  : '#475569',
+                  ? '#7c3f12'
+                  : '#57534e',
             }}
           >
             {saltRatioPct >= 100
@@ -2304,22 +2304,22 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                   lineHeight: 1.45,
                   background:
                     al.level === 'danger'
-                      ? '#fef2f2'
+                      ? '#fdf4f4'
                       : al.level === 'warn'
-                      ? '#fffbeb'
-                      : '#eff6ff',
+                      ? '#faf8f3'
+                      : '#f4f3ee',
                   border:
                     al.level === 'danger'
-                      ? '1.5px solid #f87171'
+                      ? '1.5px solid #e5a3a3'
                       : al.level === 'warn'
-                      ? '1.5px solid #fbbf24'
-                      : '1.5px solid #93c5fd',
+                      ? '1.5px solid #e5cfa8'
+                      : '1.5px solid #d6d3cb',
                   color:
                     al.level === 'danger'
                       ? '#991b1b'
                       : al.level === 'warn'
-                      ? '#92400e'
-                      : '#1e3a8a',
+                      ? '#7c3f12'
+                      : '#1c1917',
                 }}
               >
                 {al.text}
@@ -2369,7 +2369,7 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                   key={level}
                   points={getRadarPolygonPoints(new Array(radarAxes.length).fill(level))}
                   fill="none"
-                  stroke="#cbd5e1"
+                  stroke="#d6d3cb"
                   strokeWidth="1"
                   strokeDasharray={level === 100 ? 'none' : '3 3'}
                 />
@@ -2382,7 +2382,7 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                 const labelY = 95 + 83 * Math.sin(angle);
                 return (
                   <g key={axis.label}>
-                    <line x1="95" y1="95" x2={x2} y2={y2} stroke="#e2e8f0" strokeWidth="1" />
+                    <line x1="95" y1="95" x2={x2} y2={y2} stroke="#e7e5df" strokeWidth="1" />
                     <text
                       x={labelX}
                       y={labelY}
@@ -2402,7 +2402,7 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                     ? 'rgba(2, 132, 199, 0.28)'
                     : 'rgba(22, 163, 74, 0.28)'
                 }
-                stroke={nutritionViewMode === 'daily' ? '#0284c7' : '#16a34a'}
+                stroke={nutritionViewMode === 'daily' ? '#165b3d' : '#165b3d'}
                 strokeWidth="2.5"
               />
             </svg>
@@ -2467,37 +2467,37 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                   label: '② ビタミン総合',
                   valText: `${Math.round(totalNutrition.vitaminScore)}点 / ${activeTargets.vitaminScore}点`,
                   pct: nutrientPercentages.vitamin,
-                  color: '#f59e0b',
+                  color: '#a15518',
                 },
                 {
                   label: '③ 鉄分 (貧血予防)',
                   valText: `${totalNutrition.iron.toFixed(1)}mg / ${activeTargets.iron.toFixed(1)}mg`,
                   pct: nutrientPercentages.iron,
-                  color: '#ef4444',
+                  color: '#b91c1c',
                 },
                 {
                   label: '④ カルシウム',
                   valText: `${Math.round(totalNutrition.calcium)}mg / ${activeTargets.calcium}mg`,
                   pct: nutrientPercentages.calcium,
-                  color: '#3b82f6',
+                  color: '#165b3d',
                 },
                 {
                   label: '⑤ マグネシウム',
                   valText: `${Math.round(totalNutrition.magnesium)}mg / ${activeTargets.magnesium}mg`,
                   pct: nutrientPercentages.magnesium,
-                  color: '#8b5cf6',
+                  color: '#44403c',
                 },
                 {
                   label: '⑥ 食物繊維 (腸活・血糖)',
                   valText: `${totalNutrition.fiber.toFixed(1)}g / ${activeTargets.fiber.toFixed(1)}g`,
                   pct: nutrientPercentages.fiber,
-                  color: '#10b981',
+                  color: '#165b3d',
                 },
                 {
                   label: '⑦ カリウム (むくみ・塩分排出)',
                   valText: `${Math.round(totalNutrition.potassium)}mg / ${activeTargets.potassium}mg`,
                   pct: nutrientPercentages.potassium,
-                  color: '#0d9488',
+                  color: '#165b3d',
                 },
               ].map((bar) => (
                 <div key={bar.label} className="micro-bar-row">
@@ -2546,7 +2546,7 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
             <div
               style={{
                 background: '#ffffff',
-                border: '2px solid #16a34a',
+                border: '2px solid #165b3d',
                 borderRadius: '14px',
                 padding: '10px 12px',
                 marginBottom: '6px',
@@ -2563,7 +2563,7 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                   gap: '8px',
                 }}
               >
-                <strong style={{ color: '#0f172a' }}>
+                <strong style={{ color: '#1c1917' }}>
                   🔍 「{searchQueryString}」を開くサイトを選択：
                 </strong>
                 <button
@@ -2576,7 +2576,7 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                     display: 'inline-flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    color: '#475569',
+                    color: '#57534e',
                   }}
                 >
                   <X size={20} />
@@ -2636,7 +2636,7 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
             <div
               style={{
                 background: '#ffffff',
-                border: '2px solid #f59e0b',
+                border: '2px solid #a15518',
                 borderRadius: '14px',
                 padding: '10px 12px',
                 marginBottom: '6px',
@@ -2653,7 +2653,7 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                   gap: '8px',
                 }}
               >
-                <strong style={{ color: '#0f172a' }}>
+                <strong style={{ color: '#1c1917' }}>
                   🍽️ 選んだ{selectedIds.length}品を「食事記録 ＆ 在庫 -1」一括実行：
                 </strong>
                 <button
@@ -2666,13 +2666,13 @@ export const RecipeSearchTab: React.FC<RecipeSearchTabProps> = ({
                     display: 'inline-flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    color: '#475569',
+                    color: '#57534e',
                   }}
                 >
                   <X size={20} />
                 </button>
               </div>
-              <p style={{ fontSize: '0.84rem', color: '#475569', margin: '0 0 8px 0' }}>
+              <p style={{ fontSize: '0.84rem', color: '#57534e', margin: '0 0 8px 0' }}>
                 ※生鮮・消費食材のみ在庫を -1 し、醤油・塩・油などの常備調味料は自動で維持します
               </p>
 

@@ -484,50 +484,71 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
           </div>
         )}
 
-        {/* 判定結果サマリーバナー（最上部に固定して視線移動を最小化） */}
+        {/* 専用計器ディスプレイ：左右の100g単価を巨大等幅数字で瞬間比較＋差額リードアウト */}
         <div
-          className={`calc-judge-banner ${winner ? `winner-${winner.toLowerCase()}` : ''}`}
+          className={`calc-instrument-display ${winner ? `winner-${winner.toLowerCase()}` : ''}`}
           aria-live="polite"
         >
-          {winner === null && (
-            <div className="judge-placeholder">
-              商品A・Bの価格と内容量(g/ml/個)を入力すると即比較します
+          <div className="instrument-readout-grid">
+            <div className={`instrument-cell ${winner === 'A' ? 'is-winner' : ''}`}>
+              <div className="instrument-cell-head">
+                <span className="instrument-micro-label">商品 A / 100g単価</span>
+                {winner === 'A' && <span className="instrument-win-tag">お得</span>}
+              </div>
+              <div className="instrument-big-num tabular-nums">
+                {unitA !== null ? unitA.toFixed(1) : '---'}
+                {unitA !== null && <span className="instrument-unit">円</span>}
+              </div>
             </div>
-          )}
-          {winner === 'TIE' && (
-            <div className="judge-result">
-              <strong className="judge-headline tabular-nums">
+
+            <div className={`instrument-cell ${winner === 'B' ? 'is-winner' : ''}`}>
+              <div className="instrument-cell-head">
+                <span className="instrument-micro-label">商品 B / 100g単価</span>
+                {winner === 'B' && <span className="instrument-win-tag">お得</span>}
+              </div>
+              <div className="instrument-big-num tabular-nums">
+                {unitB !== null ? unitB.toFixed(1) : '---'}
+                {unitB !== null && <span className="instrument-unit">円</span>}
+              </div>
+            </div>
+          </div>
+
+          <div className="instrument-verdict-bar">
+            {winner === null && (
+              <span className="instrument-verdict-muted">
+                価格と内容量(g / ml / 個)を入力すると単価差を即計算します
+              </span>
+            )}
+            {winner === 'TIE' && (
+              <span className="instrument-verdict-main tabular-nums">
                 どちらも同じ単価（100gあたり {unitA?.toFixed(1)}円）
-              </strong>
-              <span className="judge-subline">使いやすい容量を選んでOK</span>
-            </div>
-          )}
-          {(winner === 'A' || winner === 'B') && (
-            <div className="judge-result">
-              <div className="judge-headline tabular-nums">
-                <Award size={20} aria-hidden="true" className="judge-award-icon" />
-                <span>
+              </span>
+            )}
+            {(winner === 'A' || winner === 'B') && (
+              <div className="instrument-verdict-detail tabular-nums">
+                <span className="instrument-verdict-main">
+                  <Award size={15} aria-hidden="true" />
                   <strong>商品{winner}</strong> が 100gあたり{' '}
-                  <strong className="judge-highlight">
+                  <strong className="instrument-diff-em">
                     {diffPer100g.toFixed(1)}円（{percentCheaper}%）お得
                   </strong>
                 </span>
+                <span className="instrument-verdict-sub">
+                  {compareWeight}g換算で <strong>約{Math.round(totalSavingsForMaxWeight)}円</strong> 節約
+                  {currentBestCalculated !== null && (
+                    <>
+                      {' '}／ {activeBpItem.name}基準比{' '}
+                      <strong className={currentBestCalculated <= targetBenchmark ? 'is-deal' : ''}>
+                        {currentBestCalculated <= targetBenchmark
+                          ? `-${(targetBenchmark - currentBestCalculated).toFixed(1)}円（買い時）`
+                          : `+${(currentBestCalculated - targetBenchmark).toFixed(1)}円`}
+                      </strong>
+                    </>
+                  )}
+                </span>
               </div>
-              <div className="judge-subline tabular-nums">
-                {compareWeight}g換算で <strong>約{Math.round(totalSavingsForMaxWeight)}円</strong> 節約
-                {currentBestCalculated !== null && (
-                  <span className="judge-bp-inline">
-                    {' '}／ {activeBpItem.name}基準比{' '}
-                    <strong className={currentBestCalculated <= targetBenchmark ? 'is-deal' : 'is-normal'}>
-                      {currentBestCalculated <= targetBenchmark
-                        ? `-${(targetBenchmark - currentBestCalculated).toFixed(1)}円（買い時）`
-                        : `+${(currentBestCalculated - targetBenchmark).toFixed(1)}円`}
-                    </strong>
-                  </span>
-                )}
-              </div>
-            </div>
-          )}
+            )}
+          </div>
         </div>
 
         {/* 商品A vs 商品B 並列比較グリッド（375px幅でも横並び2カラム維持） */}
@@ -601,14 +622,6 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
                 ))}
               </select>
             </div>
-
-            <div className="unit-price-result">
-              <span className="unit-price-label">100g単価</span>
-              <strong className="unit-price-value tabular-nums">
-                {unitA !== null ? `${unitA.toFixed(1)}` : '---'}
-                {unitA !== null && <small>円</small>}
-              </strong>
-            </div>
           </div>
 
           {/* 商品B */}
@@ -679,14 +692,6 @@ export const PriceCalculatorModal: React.FC<PriceCalculatorModalProps> = ({
                   </option>
                 ))}
               </select>
-            </div>
-
-            <div className="unit-price-result">
-              <span className="unit-price-label">100g単価</span>
-              <strong className="unit-price-value tabular-nums">
-                {unitB !== null ? `${unitB.toFixed(1)}` : '---'}
-                {unitB !== null && <small>円</small>}
-              </strong>
             </div>
           </div>
         </div>

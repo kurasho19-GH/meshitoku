@@ -138,8 +138,8 @@ export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({
               borderRadius: '12px',
               fontWeight: 800,
               fontSize: '0.9rem',
-              background: subMode === 'ingredients' ? '#16a34a' : '#f1f5f9',
-              color: subMode === 'ingredients' ? '#ffffff' : '#475569',
+              background: subMode === 'ingredients' ? '#165b3d' : '#f4f3ee',
+              color: subMode === 'ingredients' ? '#ffffff' : '#57534e',
             }}
           >
             <BookOpen size={16} />
@@ -159,8 +159,8 @@ export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({
               borderRadius: '12px',
               fontWeight: 800,
               fontSize: '0.9rem',
-              background: subMode === 'hacks' ? '#d97706' : '#f1f5f9',
-              color: subMode === 'hacks' ? '#ffffff' : '#475569',
+              background: subMode === 'hacks' ? '#a15518' : '#f4f3ee',
+              color: subMode === 'hacks' ? '#ffffff' : '#57534e',
             }}
           >
             <Sparkles size={16} />
@@ -304,8 +304,8 @@ export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({
                   {relatedHacks.length > 0 && (
                     <div
                       style={{
-                        background: '#fffbeb',
-                        border: '1px solid #fde68a',
+                        background: '#faf8f3',
+                        border: '1px solid #e7d8be',
                         borderRadius: '8px',
                         padding: '6px 8px',
                         marginTop: '2px',
@@ -315,7 +315,7 @@ export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({
                         style={{
                           fontSize: '0.68rem',
                           fontWeight: 800,
-                          color: '#b45309',
+                          color: '#a15518',
                           display: 'block',
                         }}
                       >
@@ -326,7 +326,7 @@ export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({
                           key={rh.id}
                           style={{
                             fontSize: '0.72rem',
-                            color: '#78350f',
+                            color: '#7c3f12',
                             marginTop: '2px',
                           }}
                         >
@@ -442,12 +442,12 @@ export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({
                             padding: '2px 7px',
                             borderRadius: '999px',
                             background: selectedRecipeIds.includes(ing.id)
-                              ? '#16a34a'
+                              ? '#165b3d'
                               : '#ffffff',
                             color: selectedRecipeIds.includes(ing.id)
                               ? '#ffffff'
-                              : '#334155',
-                            border: '1px solid #cbd5e1',
+                              : '#44403c',
+                            border: '1px solid #d6d3cb',
                           }}
                         >
                           {ing.emoji} {ing.hashtag}

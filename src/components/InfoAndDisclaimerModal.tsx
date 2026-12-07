@@ -176,14 +176,14 @@ export const InfoAndDisclaimerModal: React.FC<InfoAndDisclaimerModalProps> = ({
             gap: '12px',
             fontSize: '0.875rem',
             lineHeight: 1.65,
-            color: '#334155',
+            color: '#44403c',
           }}
         >
           {/* 1. 免責事項 */}
           <section
             style={{
-              background: '#fffbeb',
-              border: '1px solid #fcd34d',
+              background: '#faf8f3',
+              border: '1px solid #e7d8be',
               borderRadius: '12px',
               padding: '11px 13px',
             }}
@@ -195,26 +195,26 @@ export const InfoAndDisclaimerModal: React.FC<InfoAndDisclaimerModalProps> = ({
                 gap: '6px',
                 fontSize: '0.84rem',
                 fontWeight: 800,
-                color: '#92400e',
+                color: '#7c3f12',
                 margin: '0 0 6px 0',
               }}
             >
-              <ShieldAlert size={16} color="#d97706" />
+              <ShieldAlert size={16} color="#a15518" />
               1. 免責事項・ご利用上の注意
             </h3>
             <p
               style={{
                 margin: '0 0 8px 0',
                 fontWeight: 800,
-                color: '#78350f',
-                background: '#fef3c7',
+                color: '#7c3f12',
+                background: '#f7f2e7',
                 padding: '6px 9px',
                 borderRadius: '8px',
               }}
             >
               ※ 表示される栄養価・価格比較・調理情報は一般的な目安であり、医療・栄養指導や特定の効果を保証するものではありません。
             </p>
-            <ul style={{ margin: 0, paddingLeft: '18px', color: '#78350f' }}>
+            <ul style={{ margin: 0, paddingLeft: '18px', color: '#7c3f12' }}>
               <li>
                 栄養素・食塩相当量・目標基準値・保存日数等は、文部科学省『日本食品標準成分表（八訂）増補2023年』および厚生労働省『日本人の食事摂取基準（2025年版）』等を参考にした概算値です。実際の商品の成分・アレルゲン・消費期限はお手元のパッケージ表示をご確認ください。
               </li>
@@ -227,8 +227,8 @@ export const InfoAndDisclaimerModal: React.FC<InfoAndDisclaimerModalProps> = ({
           {/* 2. お問い合わせフォーム */}
           <section
             style={{
-              background: '#eff6ff',
-              border: '1px solid #93c5fd',
+              background: '#f4f3ee',
+              border: '1px solid #d6d3cb',
               borderRadius: '12px',
               padding: '11px 13px',
             }}
@@ -240,14 +240,14 @@ export const InfoAndDisclaimerModal: React.FC<InfoAndDisclaimerModalProps> = ({
                 gap: '6px',
                 fontSize: '0.84rem',
                 fontWeight: 800,
-                color: '#1e3a8a',
+                color: '#1c1917',
                 margin: '0 0 6px 0',
               }}
             >
-              <MessageSquare size={16} color="#2563eb" />
+              <MessageSquare size={16} color="#165b3d" />
               2. お問い合わせ・ご要望窓口
             </h3>
-            <p style={{ margin: '0 0 8px 0', color: '#1e40af' }}>
+            <p style={{ margin: '0 0 8px 0', color: '#1c1917' }}>
               不具合のご報告・ご要望はこちらのお問い合わせフォーム（対象アプリで「メシトク」を選択）よりお送りください。
             </p>
             <a
@@ -258,7 +258,7 @@ export const InfoAndDisclaimerModal: React.FC<InfoAndDisclaimerModalProps> = ({
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '6px',
-                background: '#2563eb',
+                background: '#165b3d',
                 color: '#ffffff',
                 fontWeight: 800,
                 fontSize: '0.76rem',
@@ -275,8 +275,8 @@ export const InfoAndDisclaimerModal: React.FC<InfoAndDisclaimerModalProps> = ({
           {/* 3. プライバシー・端末内保存仕様 */}
           <section
             style={{
-              background: '#f0fdf4',
-              border: '1px solid #86efac',
+              background: '#eef6f1',
+              border: '1px solid #c5dfd0',
               borderRadius: '12px',
               padding: '11px 13px',
             }}
@@ -288,14 +288,14 @@ export const InfoAndDisclaimerModal: React.FC<InfoAndDisclaimerModalProps> = ({
                 gap: '6px',
                 fontSize: '0.84rem',
                 fontWeight: 800,
-                color: '#14532d',
+                color: '#0f442d',
                 margin: '0 0 6px 0',
               }}
             >
-              <Lock size={16} color="#16a34a" />
+              <Lock size={16} color="#165b3d" />
               3. プライバシー保護 ＆ データの保存場所について
             </h3>
-            <p style={{ margin: 0, color: '#166534' }}>
+            <p style={{ margin: 0, color: '#165b3d' }}>
               会員登録は不要です。登録された<strong>「家の在庫台帳」「買い物リスト」「マイ底値帳」「3食トラッカー記録」などのデータは外部サーバーへ一切送信されず、お使いの端末ブラウザ内（localStorage）のみに安全に保存</strong>されます。
               <br />
               ※ブラウザの「閲覧履歴・サイトデータの消去」を実行した場合やシークレットモード利用時はデータがリセットされますので、機種変更時などは下のバックアップ機能をご活用ください。
@@ -305,8 +305,8 @@ export const InfoAndDisclaimerModal: React.FC<InfoAndDisclaimerModalProps> = ({
           {/* 4. 外部レシピ連携・広告掲載ポリシー */}
           <section
             style={{
-              background: '#f8fafc',
-              border: '1px solid #e2e8f0',
+              background: '#fafaf8',
+              border: '1px solid #e7e5df',
               borderRadius: '12px',
               padding: '11px 13px',
             }}
@@ -318,11 +318,11 @@ export const InfoAndDisclaimerModal: React.FC<InfoAndDisclaimerModalProps> = ({
                 gap: '6px',
                 fontSize: '0.84rem',
                 fontWeight: 800,
-                color: '#0f172a',
+                color: '#1c1917',
                 margin: '0 0 6px 0',
               }}
             >
-              <ExternalLink size={16} color="#475569" />
+              <ExternalLink size={16} color="#57534e" />
               4. 外部レシピ検索連携 ＆ 広告掲載ポリシー
             </h3>
             <p style={{ margin: 0 }}>
@@ -339,8 +339,8 @@ export const InfoAndDisclaimerModal: React.FC<InfoAndDisclaimerModalProps> = ({
           {/* 5. データ引き継ぎ（バックアップ／復元）＆ 初期化 */}
           <section
             style={{
-              background: '#f8fafc',
-              border: '1px solid #cbd5e1',
+              background: '#fafaf8',
+              border: '1px solid #d6d3cb',
               borderRadius: '12px',
               padding: '11px 13px',
             }}
@@ -352,11 +352,11 @@ export const InfoAndDisclaimerModal: React.FC<InfoAndDisclaimerModalProps> = ({
                 gap: '6px',
                 fontSize: '0.84rem',
                 fontWeight: 800,
-                color: '#0f172a',
+                color: '#1c1917',
                 margin: '0 0 8px 0',
               }}
             >
-              <Database size={16} color="#2563eb" />
+              <Database size={16} color="#165b3d" />
               5. データのバックアップ引き継ぎ ＆ 初期化
             </h3>
 
@@ -368,7 +368,7 @@ export const InfoAndDisclaimerModal: React.FC<InfoAndDisclaimerModalProps> = ({
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '5px',
-                  background: '#16a34a',
+                  background: '#165b3d',
                   color: '#ffffff',
                   fontWeight: 800,
                   fontSize: '0.84rem',
@@ -389,8 +389,8 @@ export const InfoAndDisclaimerModal: React.FC<InfoAndDisclaimerModalProps> = ({
                   alignItems: 'center',
                   gap: '5px',
                   background: '#ffffff',
-                  border: '1px solid #94a3b8',
-                  color: '#0f172a',
+                  border: '1px solid #a8a29e',
+                  color: '#1c1917',
                   fontWeight: 700,
                   fontSize: '0.84rem',
                   minHeight: '44px',
@@ -410,9 +410,9 @@ export const InfoAndDisclaimerModal: React.FC<InfoAndDisclaimerModalProps> = ({
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '5px',
-                    background: '#fff1f2',
-                    border: '1px solid #fda4af',
-                    color: '#be123c',
+                    background: '#fdf4f4',
+                    border: '1px solid #e7b8b8',
+                    color: '#991b1b',
                     fontWeight: 700,
                     fontSize: '0.84rem',
                     minHeight: '44px',
@@ -429,7 +429,7 @@ export const InfoAndDisclaimerModal: React.FC<InfoAndDisclaimerModalProps> = ({
                     type="button"
                     onClick={handleFullReset}
                     style={{
-                      background: '#dc2626',
+                      background: '#b91c1c',
                       color: '#fff',
                       fontWeight: 800,
                       fontSize: '0.84rem',
@@ -444,8 +444,8 @@ export const InfoAndDisclaimerModal: React.FC<InfoAndDisclaimerModalProps> = ({
                     type="button"
                     onClick={() => setConfirmReset(false)}
                     style={{
-                      background: '#e2e8f0',
-                      color: '#334155',
+                      background: '#e7e5df',
+                      color: '#44403c',
                       fontWeight: 700,
                       fontSize: '0.84rem',
                       minHeight: '44px',
@@ -470,7 +470,7 @@ export const InfoAndDisclaimerModal: React.FC<InfoAndDisclaimerModalProps> = ({
                     width: '100%',
                     padding: '10px',
                     borderRadius: '8px',
-                    border: '1px solid #94a3b8',
+                    border: '1px solid #a8a29e',
                     fontSize: '1rem',
                     fontFamily: 'monospace',
                     marginBottom: '8px',
@@ -483,7 +483,7 @@ export const InfoAndDisclaimerModal: React.FC<InfoAndDisclaimerModalProps> = ({
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '5px',
-                    background: '#16a34a',
+                    background: '#165b3d',
                     color: '#ffffff',
                     fontWeight: 800,
                     fontSize: '0.85rem',

@@ -3,17 +3,17 @@
    ========================================== */
 
 :root {
-  --bg-page: #f4f7f4;
+  --bg-page: #fafaf8;
   --bg-card: #ffffff;
-  --text-main: #1e293b;
-  --text-sub: #64748b;
-  --primary: #16a34a;
-  --primary-dark: #15803d;
-  --primary-light: #dcfce7;
-  --amber: #f59e0b;
-  --amber-light: #fef3c7;
-  --danger: #ef4444;
-  --border: #e2e8f0;
+  --text-main: #1c1917;
+  --text-sub: #78716c;
+  --primary: #165b3d;
+  --primary-dark: #0f442d;
+  --primary-light: #eef6f1;
+  --amber: #a15518;
+  --amber-light: #f7f2e7;
+  --danger: #b91c1c;
+  --border: #e7e5df;
   --radius-lg: 16px;
   --radius-md: 12px;
   --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
@@ -63,7 +63,7 @@ textarea {
   min-height: 48px !important;
   font-size: 1.45rem !important;
   font-weight: 800;
-  color: #0f172a;
+  color: #1c1917;
   border: none;
   outline: none;
   background: transparent;
@@ -71,8 +71,8 @@ textarea {
 }
 
 .bp-compare-box {
-  background: #fffbeb;
-  border: 1.5px solid #fcd34d;
+  background: #faf8f3;
+  border: 1.5px solid #e7d8be;
   border-radius: 12px;
   padding: 12px;
   margin-bottom: 12px;
@@ -100,7 +100,7 @@ textarea {
   min-height: 48px;
   padding: 8px 10px;
   border-radius: 8px;
-  border: 1.5px solid #f59e0b;
+  border: 1.5px solid #a15518;
   font-weight: 800;
   font-size: 16px !important;
   background: #ffffff;
@@ -114,7 +114,7 @@ textarea {
   justify-content: center;
   gap: 6px;
   min-height: 44px;
-  background: #d97706;
+  background: #a15518;
   color: #ffffff;
   font-weight: 800;
   font-size: 0.92rem;
@@ -128,7 +128,7 @@ textarea {
   align-items: center;
   flex-wrap: wrap;
   gap: 6px;
-  color: #92400e;
+  color: #7c3f12;
   font-size: 0.9rem;
 }
 
@@ -145,8 +145,8 @@ button {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  background: #334155;
-  color: #f8fafc;
+  background: #44403c;
+  color: #fafaf8;
   font-size: 0.85rem;
   font-weight: 700;
   padding: 7px 12px;
@@ -196,7 +196,7 @@ button {
 .brand-title {
   font-size: 1.12rem;
   font-weight: 800;
-  color: #0f172a;
+  color: #1c1917;
   letter-spacing: -0.02em;
 }
 
@@ -210,7 +210,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: linear-gradient(135deg, #f59e0b, #ea580c);
+  background: linear-gradient(135deg, #a15518, #a15518);
   color: #ffffff;
   font-weight: 800;
   font-size: 0.84rem;
@@ -237,7 +237,7 @@ button {
   left: 50%;
   transform: translateX(-50%);
   z-index: 90;
-  background: #0f172a;
+  background: #1c1917;
   color: #ffffff;
   font-size: 0.88rem;
   font-weight: 700;
@@ -295,7 +295,7 @@ button {
 .section-title {
   font-size: 1.02rem;
   font-weight: 800;
-  color: #0f172a;
+  color: #1c1917;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -339,14 +339,14 @@ button {
   gap: 3px;
   padding: 6px 4px;
   border-radius: 12px;
-  color: #64748b;
+  color: #78716c;
   font-weight: 700;
   transition: all 0.15s ease;
 }
 
 .bottom-tab-btn.active {
   color: var(--primary-dark);
-  background: #f0fdf4;
+  background: #eef6f1;
 }
 
 .tab-icon-wrap {
@@ -377,7 +377,7 @@ button {
 }
 
 .tab-badge.amber {
-  background: #ea580c;
+  background: #a15518;
 }
 
 .tab-label {
@@ -392,13 +392,13 @@ button {
   border-radius: var(--radius-lg);
   padding: 14px 16px;
   border: 2px solid #fbbf24;
-  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  background: linear-gradient(135deg, #faf8f3 0%, #f7f2e7 100%);
   box-shadow: var(--shadow-sm);
 }
 
 .zubora-mode-card.is-off {
   border-color: var(--border);
-  background: #f8fafc;
+  background: #fafaf8;
 }
 
 .zubora-mode-top {
@@ -418,7 +418,7 @@ button {
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: #f59e0b;
+  background: #a15518;
   color: #fff;
   display: flex;
   align-items: center;
@@ -429,7 +429,7 @@ button {
 .zubora-mode-title {
   font-weight: 800;
   font-size: 0.96rem;
-  color: #78350f;
+  color: #7c3f12;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -444,18 +444,18 @@ button {
 }
 
 .mode-status-pill.on {
-  background: #d97706;
+  background: #a15518;
   color: #fff;
 }
 
 .mode-status-pill.off {
-  background: #cbd5e1;
-  color: #475569;
+  background: #d6d3cb;
+  color: #57534e;
 }
 
 .zubora-mode-desc {
   font-size: 0.74rem;
-  color: #92400e;
+  color: #7c3f12;
   margin-top: 2px;
 }
 
@@ -463,7 +463,7 @@ button {
   width: 52px;
   height: 30px;
   border-radius: 999px;
-  background: #cbd5e1;
+  background: #d6d3cb;
   padding: 3px;
   position: relative;
   transition: background 0.2s ease;
@@ -471,7 +471,7 @@ button {
 }
 
 .zubora-switch-btn.checked {
-  background: #16a34a;
+  background: #165b3d;
 }
 
 .switch-thumb {
@@ -494,7 +494,7 @@ button {
   gap: 6px;
   margin-top: 10px;
   padding-top: 10px;
-  border-top: 1px dashed #fcd34d;
+  border-top: 1px dashed #e7d8be;
 }
 
 .zubora-kw-chip {
@@ -503,14 +503,14 @@ button {
   padding: 5px 11px;
   border-radius: 999px;
   background: #ffffff;
-  color: #92400e;
-  border: 1px solid #fcd34d;
+  color: #7c3f12;
+  border: 1px solid #e7d8be;
 }
 
 .zubora-kw-chip.active {
-  background: #d97706;
+  background: #a15518;
   color: #ffffff;
-  border-color: #b45309;
+  border-color: #a15518;
 }
 
 /* カテゴリ横スクロールタブ */
@@ -528,14 +528,14 @@ button {
   font-weight: 700;
   padding: 6px 12px;
   border-radius: 999px;
-  background: #f1f5f9;
-  color: #475569;
+  background: #f4f3ee;
+  color: #57534e;
   white-space: nowrap;
   border: 1px solid transparent;
 }
 
 .cat-tab-btn.active {
-  background: #16a34a;
+  background: #165b3d;
   color: #ffffff;
 }
 
@@ -554,15 +554,15 @@ button {
   font-weight: 700;
   padding: 5px 10px;
   border-radius: 999px;
-  background: #f0fdf4;
-  color: #15803d;
+  background: #eef6f1;
+  color: #0f442d;
   border: 1px solid #bbf7d0;
 }
 
 .stock-filter-btn.active {
-  background: #16a34a;
+  background: #165b3d;
   color: #ffffff;
-  border-color: #15803d;
+  border-color: #0f442d;
 }
 
 .clear-tags-btn {
@@ -573,8 +573,8 @@ button {
   font-weight: 700;
   padding: 5px 10px;
   border-radius: 999px;
-  background: #f1f5f9;
-  color: #475569;
+  background: #f4f3ee;
+  color: #57534e;
 }
 
 /* ハッシュタググリッド */
@@ -590,23 +590,23 @@ button {
   gap: 5px;
   padding: 7px 11px;
   border-radius: 999px;
-  background: #f8fafc;
-  border: 1.5px solid #e2e8f0;
+  background: #fafaf8;
+  border: 1.5px solid #e7e5df;
   font-size: 0.83rem;
   font-weight: 700;
-  color: #334155;
+  color: #44403c;
   transition: all 0.14s ease;
 }
 
 .hashtag-chip.in-stock {
-  border-color: #86efac;
-  background: #f0fdf4;
+  border-color: #c5dfd0;
+  background: #eef6f1;
 }
 
 .hashtag-chip.selected {
-  background: #16a34a;
+  background: #165b3d;
   color: #ffffff;
-  border-color: #15803d;
+  border-color: #0f442d;
   box-shadow: 0 3px 8px rgba(22, 163, 74, 0.25);
 }
 
@@ -614,8 +614,8 @@ button {
   font-size: 0.65rem;
   padding: 1px 6px;
   border-radius: 999px;
-  background: #dcfce7;
-  color: #166534;
+  background: #eef6f1;
+  color: #165b3d;
   font-weight: 800;
 }
 
@@ -647,7 +647,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: #f1f5f9;
+  background: #f4f3ee;
   padding: 3px 8px;
   border-radius: 999px;
   font-size: 0.76rem;
@@ -659,7 +659,7 @@ button {
   align-items: center;
   gap: 2px;
   font-size: 0.68rem;
-  color: #0284c7;
+  color: #165b3d;
   background: #e0f2fe;
   padding: 2px 6px;
   border-radius: 999px;
@@ -668,7 +668,7 @@ button {
 
 /* 外部レシピ検索ボタン群 */
 .search-launch-card {
-  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #fafaf8 100%);
 }
 
 .query-preview-box {
@@ -686,11 +686,11 @@ button {
 }
 
 .query-preview-code {
-  background: #f1f5f9;
+  background: #f4f3ee;
   padding: 4px 10px;
   border-radius: 8px;
   font-weight: 800;
-  color: #0f172a;
+  color: #1c1917;
 }
 
 .external-sites-grid {
@@ -722,13 +722,13 @@ button {
 }
 .site-kurashiru {
   background: #eab308;
-  color: #1e293b;
+  color: #1c1917;
 }
 .site-rakuten {
   background: #bf0000;
 }
 .site-youtube {
-  background: #dc2626;
+  background: #b91c1c;
 }
 
 /* ==========================================
@@ -748,8 +748,8 @@ button {
 }
 
 .choitashi-advice-box {
-  background: #f0fdf4;
-  border: 1.5px solid #86efac;
+  background: #eef6f1;
+  border: 1.5px solid #c5dfd0;
   border-radius: 14px;
   padding: 12px 14px;
   margin-bottom: 14px;
@@ -758,12 +758,12 @@ button {
 .choitashi-headline {
   font-weight: 800;
   font-size: 0.9rem;
-  color: #14532d;
+  color: #0f442d;
 }
 
 .choitashi-desc {
   font-size: 0.77rem;
-  color: #166534;
+  color: #165b3d;
   margin-top: 3px;
 }
 
@@ -801,15 +801,15 @@ button {
 .choitashi-stock-tag {
   font-size: 0.68rem;
   font-weight: 800;
-  background: #dcfce7;
-  color: #15803d;
+  background: #eef6f1;
+  color: #0f442d;
   padding: 2px 6px;
   border-radius: 999px;
 }
 
 .choitashi-reason {
   font-size: 0.74rem;
-  color: #475569;
+  color: #57534e;
   margin-top: 3px;
 }
 
@@ -817,7 +817,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  background: #16a34a;
+  background: #165b3d;
   color: #ffffff;
   font-size: 0.76rem;
   font-weight: 800;
@@ -836,8 +836,8 @@ button {
 
 .combo-try-btn {
   background: #ffffff;
-  border: 1px solid #86efac;
-  color: #15803d;
+  border: 1px solid #c5dfd0;
+  color: #0f442d;
   font-size: 0.76rem;
   font-weight: 700;
   padding: 6px 10px;
@@ -871,7 +871,7 @@ button {
 .radar-axis-text {
   font-size: 9.5px;
   font-weight: 700;
-  fill: #334155;
+  fill: #44403c;
 }
 
 .radar-caption {
@@ -882,7 +882,7 @@ button {
 
 /* 動物性・植物性タンパク質スタックバー */
 .protein-breakdown-card {
-  background: #f8fafc;
+  background: #fafaf8;
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 10px 12px;
@@ -899,12 +899,12 @@ button {
 }
 
 .protein-total-val {
-  color: #0f172a;
+  color: #1c1917;
 }
 
 .protein-stacked-bar {
   height: 14px;
-  background: #e2e8f0;
+  background: #e7e5df;
   border-radius: 999px;
   overflow: hidden;
   display: flex;
@@ -917,7 +917,7 @@ button {
 }
 
 .protein-bar-plant {
-  background: #22c55e;
+  background: #165b3d;
   height: 100%;
   transition: width 0.25s ease;
 }
@@ -936,7 +936,7 @@ button {
 }
 
 .legend-item.plant {
-  color: #15803d;
+  color: #0f442d;
 }
 
 .micro-bars-list {
@@ -964,7 +964,7 @@ button {
 
 .micro-bar-track {
   height: 8px;
-  background: #f1f5f9;
+  background: #f4f3ee;
   border-radius: 999px;
   overflow: hidden;
 }
@@ -993,15 +993,15 @@ button {
 }
 
 .hack-card {
-  background: #f8fafc;
+  background: #fafaf8;
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 12px;
 }
 
 .hack-card.matched {
-  background: #fffbeb;
-  border-color: #fcd34d;
+  background: #faf8f3;
+  border-color: #e7d8be;
 }
 
 .hack-card-top {
@@ -1024,8 +1024,8 @@ button {
 .hack-saved-pill {
   font-size: 0.68rem;
   font-weight: 700;
-  background: #f1f5f9;
-  color: #475569;
+  background: #f4f3ee;
+  color: #57534e;
   padding: 2px 7px;
   border-radius: 999px;
 }
@@ -1036,7 +1036,7 @@ button {
   gap: 3px;
   font-size: 0.68rem;
   font-weight: 800;
-  background: #f59e0b;
+  background: #a15518;
   color: #fff;
   padding: 2px 7px;
   border-radius: 999px;
@@ -1050,7 +1050,7 @@ button {
 
 .hack-desc {
   font-size: 0.76rem;
-  color: #475569;
+  color: #57534e;
 }
 
 /* ==========================================
@@ -1060,7 +1060,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: #16a34a;
+  background: #165b3d;
   color: #ffffff;
   font-size: 0.8rem;
   font-weight: 800;
@@ -1098,7 +1098,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  background: #0f172a;
+  background: #1c1917;
   color: #ffffff;
   font-weight: 800;
   font-size: 0.82rem;
@@ -1111,13 +1111,13 @@ button {
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-  background: #fffbeb;
-  border: 1px solid #fde68a;
+  background: #faf8f3;
+  border: 1px solid #e7d8be;
   padding: 8px 12px;
   border-radius: 10px;
   margin-bottom: 10px;
   font-size: 0.76rem;
-  color: #92400e;
+  color: #7c3f12;
   font-weight: 700;
 }
 
@@ -1129,8 +1129,8 @@ button {
 
 .low-add-chip {
   background: #ffffff;
-  border: 1px solid #f59e0b;
-  color: #b45309;
+  border: 1px solid #a15518;
+  color: #a15518;
   font-size: 0.72rem;
   font-weight: 800;
   padding: 3px 8px;
@@ -1139,8 +1139,8 @@ button {
 
 .low-add-chip.added {
   opacity: 0.55;
-  border-color: #cbd5e1;
-  color: #64748b;
+  border-color: #d6d3cb;
+  color: #78716c;
 }
 
 .shopping-items-list {
@@ -1154,13 +1154,13 @@ button {
   align-items: center;
   justify-content: space-between;
   padding: 8px 12px;
-  background: #f8fafc;
+  background: #fafaf8;
   border: 1px solid var(--border);
   border-radius: 10px;
 }
 
 .shopping-row.is-checked {
-  background: #f0fdf4;
+  background: #eef6f1;
   border-color: #bbf7d0;
 }
 
@@ -1170,12 +1170,12 @@ button {
   gap: 8px;
   flex: 1;
   text-align: left;
-  color: #1e293b;
+  color: #1c1917;
 }
 
 .shopping-row.is-checked .shopping-item-name {
   text-decoration: line-through;
-  color: #64748b;
+  color: #78716c;
 }
 
 .shopping-item-name {
@@ -1186,13 +1186,13 @@ button {
 .shopping-item-memo {
   font-size: 0.73rem;
   color: var(--text-sub);
-  background: #e2e8f0;
+  background: #e7e5df;
   padding: 2px 7px;
   border-radius: 999px;
 }
 
 .shopping-del-btn {
-  color: #94a3b8;
+  color: #a8a29e;
   padding: 4px;
 }
 
@@ -1207,7 +1207,7 @@ button {
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 10px;
-  background: #f8fafc;
+  background: #fafaf8;
 }
 
 .judge-col-header {
@@ -1219,13 +1219,13 @@ button {
 }
 
 .judge-col-header.green {
-  background: #dcfce7;
-  color: #14532d;
+  background: #eef6f1;
+  color: #0f442d;
 }
 
 .judge-col-header.amber {
-  background: #fef3c7;
-  color: #78350f;
+  background: #f7f2e7;
+  color: #7c3f12;
 }
 
 .judge-recipe-list {
@@ -1289,7 +1289,7 @@ button {
 
 .jr-tip {
   font-size: 0.74rem;
-  color: #475569;
+  color: #57534e;
   margin: 6px 0 8px;
 }
 
@@ -1306,18 +1306,18 @@ button {
 }
 
 .jr-action-btn.primary {
-  background: #16a34a;
+  background: #165b3d;
   color: #ffffff;
 }
 
 .jr-action-btn.cart {
-  background: #f59e0b;
+  background: #a15518;
   color: #ffffff;
 }
 
 .jr-action-btn.cart.added {
-  background: #e2e8f0;
-  color: #64748b;
+  background: #e7e5df;
+  color: #78716c;
 }
 
 /* 在庫帳簿グリッド */
@@ -1331,15 +1331,15 @@ button {
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 10px 12px;
-  background: #f8fafc;
+  background: #fafaf8;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
 .stock-item-card.has-stock {
-  background: #f0fdf4;
-  border-color: #86efac;
+  background: #eef6f1;
+  border-color: #c5dfd0;
 }
 
 .stock-item-main {
@@ -1363,8 +1363,8 @@ button {
 .freshness-warn-pill {
   font-size: 0.65rem;
   font-weight: 800;
-  background: #fef3c7;
-  color: #b45309;
+  background: #f7f2e7;
+  color: #a15518;
   padding: 1px 6px;
   border-radius: 999px;
 }
@@ -1398,12 +1398,12 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #f1f5f9;
-  color: #0f172a;
+  background: #f4f3ee;
+  color: #1c1917;
 }
 
 .qty-btn.plus {
-  background: #16a34a;
+  background: #165b3d;
   color: #ffffff;
 }
 
@@ -1425,23 +1425,23 @@ button {
   border-radius: 6px;
   background: #ffffff;
   border: 1px solid var(--border);
-  color: #64748b;
+  color: #78716c;
 }
 
 .lvl-btn.active-plenty {
-  background: #16a34a;
+  background: #165b3d;
   color: #ffffff;
-  border-color: #15803d;
+  border-color: #0f442d;
 }
 
 .lvl-btn.active-low {
-  background: #f59e0b;
+  background: #a15518;
   color: #ffffff;
-  border-color: #d97706;
+  border-color: #a15518;
 }
 
 .lvl-btn.active-out {
-  background: #64748b;
+  background: #78716c;
   color: #ffffff;
 }
 
@@ -1455,12 +1455,12 @@ button {
   border-radius: 999px;
   background: #ffffff;
   border: 1px solid var(--border);
-  color: #334155;
+  color: #44403c;
 }
 
 .to-cart-mini-btn.in-cart {
-  color: #94a3b8;
-  background: #f1f5f9;
+  color: #a8a29e;
+  background: #f4f3ee;
 }
 
 /* ==========================================
@@ -1484,7 +1484,7 @@ button {
 .enc-search-icon {
   position: absolute;
   left: 11px;
-  color: #94a3b8;
+  color: #a8a29e;
 }
 
 .enc-search-input {
@@ -1501,14 +1501,14 @@ button {
   gap: 5px;
   padding: 8px 12px;
   border-radius: 10px;
-  background: #f1f5f9;
-  color: #334155;
+  background: #f4f3ee;
+  color: #44403c;
   font-size: 0.78rem;
   font-weight: 700;
 }
 
 .scissors-filter-btn.active {
-  background: #0284c7;
+  background: #165b3d;
   color: #ffffff;
 }
 
@@ -1530,8 +1530,8 @@ button {
 }
 
 .enc-card.focused-highlight {
-  border: 2.5px solid #16a34a;
-  background: #f0fdf4;
+  border: 2.5px solid #165b3d;
+  background: #eef6f1;
 }
 
 .enc-card-header {
@@ -1565,7 +1565,7 @@ button {
 .focused-pill {
   font-size: 0.68rem;
   font-weight: 800;
-  background: #16a34a;
+  background: #165b3d;
   color: #ffffff;
   padding: 1px 7px;
   border-radius: 999px;
@@ -1598,15 +1598,15 @@ button {
 }
 
 .cap-badge.microwave {
-  background: #fef3c7;
-  color: #b45309;
+  background: #f7f2e7;
+  color: #a15518;
 }
 
 .shelf-life-bar {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 6px;
-  background: #f8fafc;
+  background: #fafaf8;
   padding: 8px 10px;
   border-radius: 10px;
   font-size: 0.75rem;
@@ -1661,8 +1661,8 @@ button {
 }
 
 .hack-tag {
-  background: #fef3c7;
-  color: #92400e;
+  background: #f7f2e7;
+  color: #7c3f12;
 }
 
 .enc-nutrient-tags {
@@ -1674,8 +1674,8 @@ button {
 .enc-nut-pill {
   font-size: 0.69rem;
   font-weight: 700;
-  background: #f0fdf4;
-  color: #15803d;
+  background: #eef6f1;
+  color: #0f442d;
   border: 1px solid #bbf7d0;
   padding: 2px 8px;
   border-radius: 999px;
@@ -1699,19 +1699,19 @@ button {
   font-weight: 800;
   padding: 7px 8px;
   border-radius: 8px;
-  background: #f1f5f9;
-  color: #334155;
+  background: #f4f3ee;
+  color: #44403c;
 }
 
 .enc-action-btn.selected {
-  background: #16a34a;
+  background: #165b3d;
   color: #ffffff;
 }
 
 .enc-action-btn.stock {
-  background: #fffbeb;
-  color: #b45309;
-  border: 1px solid #fde68a;
+  background: #faf8f3;
+  color: #a15518;
+  border: 1px solid #e7d8be;
 }
 
 /* ==========================================
@@ -1730,7 +1730,7 @@ button {
   padding: 10px 12px;
   border-radius: 12px;
   border: 1.5px solid var(--border);
-  background: #f8fafc;
+  background: #fafaf8;
   text-align: left;
   transition: all 0.14s ease;
 }
@@ -1751,7 +1751,7 @@ button {
 
 .craving-choice-text strong {
   font-size: 0.84rem;
-  color: #0f172a;
+  color: #1c1917;
 }
 
 .craving-choice-text small {
@@ -1771,7 +1771,7 @@ button {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: linear-gradient(135deg, #16a34a, #15803d);
+  background: linear-gradient(135deg, #165b3d, #0f442d);
   color: #ffffff;
   font-size: 1rem;
   font-weight: 800;
@@ -1798,14 +1798,14 @@ button {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: linear-gradient(135deg, #16a34a, #15803d);
+  background: linear-gradient(135deg, #165b3d, #0f442d);
   color: #ffffff;
   font-size: 1.05rem;
   font-weight: 800;
   padding: 12px 18px;
   border-radius: 14px;
   box-shadow: 0 10px 26px rgba(15, 23, 42, 0.28);
-  border: 2px solid #86efac;
+  border: 2px solid #c5dfd0;
 }
 
 @keyframes fadeSlideUp {
@@ -1877,7 +1877,7 @@ button {
 }
 
 .mechanism-explanation-box {
-  background: #f8fafc;
+  background: #fafaf8;
   border: 1px solid var(--border);
   padding: 12px;
   border-radius: 12px;
@@ -1892,18 +1892,18 @@ button {
 
 .mechanism-explanation-box p {
   font-size: 0.8rem;
-  color: #334155;
+  color: #44403c;
 }
 
 .quick-action-callout {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  background: #fffbeb;
-  border: 1px solid #fde68a;
+  background: #faf8f3;
+  border: 1px solid #e7d8be;
   padding: 11px 13px;
   border-radius: 12px;
-  color: #92400e;
+  color: #7c3f12;
   font-size: 0.8rem;
   margin-bottom: 14px;
 }
@@ -1925,7 +1925,7 @@ button {
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  background: #f0fdf4;
+  background: #eef6f1;
   border: 1px solid #bbf7d0;
   padding: 10px;
   border-radius: 10px;
@@ -1937,17 +1937,17 @@ button {
 
 .alt-food-name {
   font-size: 0.82rem;
-  color: #14532d;
+  color: #0f442d;
 }
 
 .alt-food-reason {
   font-size: 0.73rem;
-  color: #166534;
+  color: #165b3d;
   margin-top: 2px;
 }
 
 .counselor-stock-link-box {
-  background: #f8fafc;
+  background: #fafaf8;
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 12px;
@@ -1967,7 +1967,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  background: #16a34a;
+  background: #165b3d;
   color: #ffffff;
   font-size: 0.76rem;
   font-weight: 800;
@@ -1993,8 +1993,8 @@ button {
 }
 
 .csl-ing-chip.in-stock {
-  border-color: #86efac;
-  background: #f0fdf4;
+  border-color: #c5dfd0;
+  background: #eef6f1;
 }
 
 .csl-stock-ok {
@@ -2003,7 +2003,7 @@ button {
   gap: 3px;
   font-size: 0.7rem;
   font-weight: 800;
-  color: #15803d;
+  color: #0f442d;
 }
 
 .csl-add-cart-btn {
@@ -2012,8 +2012,8 @@ button {
   gap: 3px;
   font-size: 0.7rem;
   font-weight: 700;
-  background: #fef3c7;
-  color: #b45309;
+  background: #f7f2e7;
+  color: #a15518;
   padding: 2px 8px;
   border-radius: 999px;
 }
@@ -2022,8 +2022,8 @@ button {
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  background: #f1f5f9;
-  color: #64748b;
+  background: #f4f3ee;
+  color: #78716c;
   padding: 9px 12px;
   border-radius: 10px;
   font-size: 0.72rem;
@@ -2033,7 +2033,7 @@ button {
    機能⑦：文脈連動型おすすめ・アフィリエイト枠
    ========================================== */
 .contextual-offer-card {
-  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  background: linear-gradient(135deg, #fafaf8 0%, #f4f3ee 100%);
   border: 1px solid #bfdbfe;
   border-radius: var(--radius-lg);
   padding: 12px 14px;
@@ -2050,7 +2050,7 @@ button {
 .offer-pr-tag {
   font-size: 0.65rem;
   font-weight: 800;
-  background: #dbeafe;
+  background: #eef6f1;
   color: #1e40af;
   padding: 2px 7px;
   border-radius: 4px;
@@ -2094,7 +2094,7 @@ button {
   gap: 3px;
   font-size: 0.68rem;
   font-weight: 800;
-  background: #2563eb;
+  background: #165b3d;
   color: #ffffff;
   padding: 2px 7px;
   border-radius: 999px;
@@ -2103,12 +2103,12 @@ button {
 .offer-title {
   font-size: 0.88rem;
   font-weight: 800;
-  color: #0f172a;
+  color: #1c1917;
 }
 
 .offer-subtitle {
   font-size: 0.75rem;
-  color: #475569;
+  color: #57534e;
   margin: 4px 0 8px;
 }
 
@@ -2184,7 +2184,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  background: #0f172a;
+  background: #1c1917;
   color: #ffffff;
   font-size: 0.8rem;
   font-weight: 800;
@@ -2193,7 +2193,7 @@ button {
 }
 
 .calc-judge-banner {
-  background: #f1f5f9;
+  background: #f4f3ee;
   border-radius: 12px;
   padding: 10px 12px;
   margin-bottom: 10px;
@@ -2201,14 +2201,14 @@ button {
 }
 
 .calc-judge-banner.winner-a {
-  background: #dcfce7;
-  border: 2px solid #22c55e;
-  color: #14532d;
+  background: #eef6f1;
+  border: 2px solid #165b3d;
+  color: #0f442d;
 }
 
 .calc-judge-banner.winner-b {
-  background: #dbeafe;
-  border: 2px solid #3b82f6;
+  background: #eef6f1;
+  border: 2px solid #165b3d;
   color: #1e3a8a;
 }
 
@@ -2249,12 +2249,12 @@ button {
   font-weight: 700;
   padding: 5px 10px;
   border-radius: 999px;
-  background: #f1f5f9;
-  color: #475569;
+  background: #f4f3ee;
+  color: #57534e;
 }
 
 .tax-toggle-btn.active {
-  background: #0284c7;
+  background: #165b3d;
   color: #ffffff;
 }
 
@@ -2264,7 +2264,7 @@ button {
   gap: 4px;
   font-size: 0.75rem;
   font-weight: 700;
-  color: #64748b;
+  color: #78716c;
   padding: 4px 8px;
 }
 
@@ -2279,17 +2279,17 @@ button {
   border: 2px solid var(--border);
   border-radius: 14px;
   padding: 10px;
-  background: #f8fafc;
+  background: #fafaf8;
 }
 
 .calc-product-card.card-a.is-winner {
-  border-color: #16a34a;
-  background: #f0fdf4;
+  border-color: #165b3d;
+  background: #eef6f1;
 }
 
 .calc-product-card.card-b.is-winner {
-  border-color: #2563eb;
-  background: #eff6ff;
+  border-color: #165b3d;
+  background: #f4f3ee;
 }
 
 .product-card-header {
@@ -2308,17 +2308,17 @@ button {
 }
 
 .badge-a {
-  background: #16a34a;
+  background: #165b3d;
 }
 
 .badge-b {
-  background: #2563eb;
+  background: #165b3d;
 }
 
 .winner-crown {
   font-size: 0.74rem;
   font-weight: 800;
-  color: #d97706;
+  color: #a15518;
 }
 
 .calc-input-group {
@@ -2339,20 +2339,20 @@ button {
   justify-content: space-between;
   align-items: baseline;
   background: #ffffff;
-  border: 2px solid #cbd5e1;
+  border: 2px solid #d6d3cb;
   border-radius: 10px;
   padding: 6px 10px;
 }
 
 .calc-field-box.focused {
-  border-color: #f59e0b;
+  border-color: #a15518;
   box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
 }
 
 .field-val {
   font-size: 1.2rem;
   font-weight: 800;
-  color: #0f172a;
+  color: #1c1917;
 }
 
 .field-unit {
@@ -2363,7 +2363,7 @@ button {
 
 .discounted-note {
   font-size: 0.7rem;
-  color: #dc2626;
+  color: #b91c1c;
   margin-top: 2px;
 }
 
@@ -2380,12 +2380,12 @@ button {
   padding: 3px 6px;
   border-radius: 6px;
   background: #ffffff;
-  border: 1px solid #cbd5e1;
-  color: #475569;
+  border: 1px solid #d6d3cb;
+  color: #57534e;
 }
 
 .discount-chip.active {
-  background: #dc2626;
+  background: #b91c1c;
   color: #ffffff;
   border-color: #b91c1c;
 }
@@ -2395,17 +2395,17 @@ button {
   justify-content: space-between;
   align-items: baseline;
   padding-top: 6px;
-  border-top: 1px dashed #cbd5e1;
+  border-top: 1px dashed #d6d3cb;
   font-size: 0.75rem;
 }
 
 .unit-price-result strong {
   font-size: 0.96rem;
-  color: #0f172a;
+  color: #1c1917;
 }
 
 .weight-preset-bar {
-  background: #f8fafc;
+  background: #fafaf8;
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 7px 10px;
@@ -2434,8 +2434,8 @@ button {
   padding: 4px 8px;
   border-radius: 6px;
   background: #ffffff;
-  border: 1px solid #cbd5e1;
-  color: #0f172a;
+  border: 1px solid #d6d3cb;
+  color: #1c1917;
 }
 
 .calc-keypad {
@@ -2445,8 +2445,8 @@ button {
 }
 
 .keypad-btn {
-  background: #f1f5f9;
-  color: #0f172a;
+  background: #f4f3ee;
+  color: #1c1917;
   font-size: 1.15rem;
   font-weight: 800;
   padding: 11px 6px;
@@ -2458,12 +2458,12 @@ button {
 }
 
 .keypad-btn:active {
-  background: #cbd5e1;
+  background: #d6d3cb;
 }
 
 .keypad-btn.key-action {
   font-size: 0.76rem;
-  background: #e2e8f0;
+  background: #e7e5df;
 }
 
 .keypad-btn.key-clear {
@@ -2474,7 +2474,7 @@ button {
 
 .keypad-btn.key-next {
   font-size: 0.82rem;
-  background: #f59e0b;
+  background: #a15518;
   color: #ffffff;
   grid-row: span 2;
 }
@@ -2489,8 +2489,8 @@ button {
   justify-content: center;
   gap: 8px;
   padding: 18px;
-  background: #f8fafc;
-  border: 1px dashed #cbd5e1;
+  background: #fafaf8;
+  border: 1px dashed #d6d3cb;
   border-radius: 12px;
   font-size: 0.88rem;
   color: var(--text-sub);
@@ -2527,10 +2527,10 @@ button {
 
 .gender-toggle-group {
   display: inline-flex;
-  background: #f1f5f9;
+  background: #f4f3ee;
   padding: 3px;
   border-radius: 999px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #d6d3cb;
 }
 
 .tracker-mode-group {
@@ -2601,11 +2601,11 @@ button {
 }
 
 .floating-bar-btn.search {
-  background: linear-gradient(135deg, #16a34a, #15803d);
+  background: linear-gradient(135deg, #165b3d, #0f442d);
 }
 
 .floating-bar-btn.consume {
-  background: #f59e0b;
+  background: #a15518;
 }
 
 .query-preview-code {
@@ -3172,39 +3172,39 @@ button {
 /* === IMPECCABLE_UI_REFRESH_START === */
 /* ==========================================
    Step 1 & Step 2: デザイントークン・全体シェル・100gお得電卓 UI刷新
-   ・緑アクセント1色（#16a34a）＋無彩色ベースの清潔感ある実用UI
+   ・緑アクセント1色（#165b3d）＋無彩色ベースの清潔感ある実用UI
    ・カード入れ子の解体・余白と文字のメリハリ・全数値 tabular-nums
    ・375px幅での商品A/B並列比較・親指ゾーン最適化・A11y対応
    ========================================== */
 
 :root {
   /* 無彩色ベース面 */
-  --surface-page: #f6f8f7;
+  --surface-page: #fafaf8;
   --surface-card: #ffffff;
-  --surface-subtle: #f1f5f4;
-  --surface-muted: #e8eeec;
+  --surface-subtle: #f4f3ee;
+  --surface-muted: #ebe9e1;
 
   /* テキスト階層（WCAG AAコントラスト確保） */
-  --ink-primary: #0f172a;
-  --ink-secondary: #334155;
-  --ink-muted: #475569;
+  --ink-primary: #1c1917;
+  --ink-secondary: #44403c;
+  --ink-muted: #57534e;
 
   /* 枠線 */
-  --line-subtle: #e2e8f0;
-  --line-strong: #cbd5e1;
+  --line-subtle: #e7e5df;
+  --line-strong: #d6d3cb;
 
   /* 単一メインアクセント（フレッシュグリーン） */
-  --accent: #16a34a;
-  --accent-strong: #15803d;
-  --accent-soft: #f0fdf4;
-  --accent-tint: #dcfce7;
-  --accent-border: #86efac;
+  --accent: #165b3d;
+  --accent-strong: #0f442d;
+  --accent-soft: #eef6f1;
+  --accent-tint: #eef6f1;
+  --accent-border: #c5dfd0;
 
   /* セマンティック色（最小限） */
-  --semantic-warn: #b45309;
-  --semantic-warn-soft: #fffbeb;
-  --semantic-warn-border: #fde68a;
-  --semantic-danger: #dc2626;
+  --semantic-warn: #a15518;
+  --semantic-warn-soft: #faf8f3;
+  --semantic-warn-border: #e7d8be;
+  --semantic-danger: #b91c1c;
   --semantic-danger-soft: #fef2f2;
   --semantic-danger-border: #fecaca;
 
@@ -5226,3 +5226,743 @@ body {
   }
 }
 /* === FINAL_AUDIT_FIXES_END === */
+
+/* === VISUAL_OVERHAUL_V2_START === */
+/* ==========================================
+   VISUAL OVERHAUL V2 — 上質なキッチン道具ミニマル × 専用計器デザイン
+   ・生成りベース (#fafaf8) ＋ 純白サーフェス (#ffffff)
+   ・深みのあるフォレストグリーン (#165b3d) ＋ 墨色 (#1c1917)
+   ・1件ごとの箱カード廃止 → 1枚の白い面＋1px水平区切り線リスト
+   ・専用計器ディスプレイ（大サイズInter等幅数字＋極小ラベル）
+   ・原色4色ボタン解体 → 統一モノトーン＋極小ブランドドット
+   ========================================== */
+
+:root {
+  --surface-page: #fafaf8;
+  --surface-card: #ffffff;
+  --surface-subtle: #f4f3ee;
+  --surface-muted: #ebe9e1;
+
+  --ink-primary: #1c1917;
+  --ink-secondary: #44403c;
+  --ink-muted: #78716c;
+
+  --line-subtle: #e7e5df;
+  --line-strong: #d6d3cb;
+
+  --accent: #165b3d;
+  --accent-strong: #0f442d;
+  --accent-soft: #eef6f1;
+  --accent-tint: #dceee4;
+  --accent-border: #b8d8c6;
+
+  --semantic-warn: #a15518;
+  --semantic-warn-soft: #faf5ee;
+  --semantic-warn-border: #ead7be;
+  --semantic-danger: #b91c1c;
+  --semantic-danger-soft: #fdf4f4;
+  --semantic-danger-border: #f0caca;
+
+  --bg-page: var(--surface-page);
+  --bg-card: var(--surface-card);
+  --text-main: var(--ink-primary);
+  --text-sub: var(--ink-muted);
+  --primary: var(--accent);
+  --primary-dark: var(--accent-strong);
+  --primary-light: var(--accent-tint);
+  --border: var(--line-subtle);
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --shadow-sm: none;
+  --shadow-md: 0 4px 18px rgba(28, 25, 23, 0.06);
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'BIZ UDPGothic', 'Yu Gothic UI', sans-serif;
+  background-color: var(--surface-page);
+  color: var(--ink-primary);
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: 0.01em;
+}
+
+.tabular-nums {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================
+   ヘッダー・ボトムナビ（生成り×純白×フォレストグリーン）
+   ========================================== */
+.app-header {
+  background: rgba(250, 250, 248, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line-subtle);
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.brand-title {
+  font-size: 1.06rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+  letter-spacing: 0.02em;
+}
+
+.brand-tagline {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.02em;
+}
+
+.header-calc-btn {
+  background: var(--ink-primary);
+  color: #ffffff;
+  border: 1px solid var(--ink-primary);
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 8px 14px;
+  letter-spacing: 0.02em;
+}
+
+.header-calc-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.bottom-tab-nav {
+  background: rgba(255, 255, 255, 0.96);
+  border-top: 1px solid var(--line-subtle);
+  box-shadow: none;
+}
+
+.bottom-tab-btn {
+  color: var(--ink-muted);
+  border-radius: 8px;
+}
+
+.bottom-tab-btn.active {
+  color: var(--accent);
+  background: transparent;
+}
+
+.bottom-tab-btn.active::before {
+  height: 2px;
+  left: 28%;
+  right: 28%;
+  background: var(--accent);
+}
+
+.tab-calc-pill {
+  width: 40px;
+  height: 28px;
+  background: var(--accent);
+  color: #ffffff;
+}
+
+/* ==========================================
+   セクション構造（余白と1pxラインの清潔なリズム）
+   ========================================== */
+.app-main {
+  padding: 16px 14px 28px;
+}
+
+.tab-panel {
+  gap: 18px;
+}
+
+.section-card {
+  background: var(--surface-card);
+  border: 1px solid var(--line-subtle);
+  border-radius: 14px;
+  padding: 20px 16px;
+  box-shadow: none;
+}
+
+.section-header-row {
+  margin-bottom: 14px;
+}
+
+.section-title {
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+  letter-spacing: 0.01em;
+}
+
+.section-subtitle {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  line-height: 1.55;
+  margin-top: 4px;
+}
+
+/* ==========================================
+   本丸②：1件ごとの箱カード廃止 → 1枚の白い面＋1px水平区切り線リスト
+   ========================================== */
+
+/* 1. 買い物リスト：1枚の面＋1px水平区切り線 */
+.shopping-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: var(--surface-card);
+  border: 1px solid var(--line-subtle);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.shopping-row {
+  border: none;
+  border-bottom: 1px solid var(--line-subtle);
+  border-radius: 0;
+  padding: 6px 8px 6px 12px;
+  background: var(--surface-card);
+}
+
+.shopping-row:last-child {
+  border-bottom: none;
+}
+
+.shopping-row.is-checked {
+  background: var(--surface-page);
+}
+
+.shopping-row.is-checked .shopping-item-name {
+  text-decoration: line-through;
+  color: var(--ink-muted);
+}
+
+/* 2. 在庫帳簿：1件ごとの箱カードをやめ、1枚の清潔な面＋1px区切り線リストへ */
+.stock-ledger-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: var(--surface-card);
+  border: 1px solid var(--line-subtle);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.stock-item-card {
+  border: none;
+  border-bottom: 1px solid var(--line-subtle);
+  border-radius: 0;
+  padding: 14px 14px;
+  background: var(--surface-card);
+  gap: 8px;
+}
+
+.stock-item-card:last-child {
+  border-bottom: none;
+}
+
+.stock-item-card.has-stock {
+  border-color: var(--line-subtle);
+  background: var(--surface-card);
+}
+
+.stock-item-card.no-stock {
+  background: var(--surface-page);
+}
+
+.stock-item-card.no-stock .stock-item-name {
+  color: var(--ink-muted);
+}
+
+.stock-secondary-row {
+  border-top: none;
+  padding-top: 2px;
+}
+
+.qty-stepper {
+  background: var(--surface-subtle);
+  border: 1px solid var(--line-subtle);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 4px;
+}
+
+.qty-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--line-subtle);
+  background: var(--surface-card);
+  color: var(--ink-primary);
+}
+
+.qty-btn.plus {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.qty-display {
+  min-width: 58px;
+}
+
+.qty-display strong {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+.to-cart-mini-btn {
+  border-radius: 999px;
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  color: var(--ink-secondary);
+  font-size: 0.78rem;
+  padding: 5px 11px;
+}
+
+.to-cart-mini-btn.active-tag {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+/* 3. 底値一覧：1枚の面＋1px水平区切り線リスト */
+.bp-cards-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-height: 320px;
+  overflow-y: auto;
+  padding-right: 0;
+  background: var(--surface-card);
+  border: 1px solid var(--line-subtle);
+  border-radius: 12px;
+}
+
+.bp-list-item {
+  border: none;
+  border-bottom: 1px solid var(--line-subtle);
+  border-radius: 0;
+  padding: 12px 14px;
+  background: var(--surface-card);
+}
+
+.bp-list-item:last-child {
+  border-bottom: none;
+}
+
+.bp-list-item.is-selected {
+  background: var(--accent-soft);
+}
+
+/* ==========================================
+   本丸③：外部レシピサイト原色ボタン解体・レシピ＆栄養タブの計器統一
+   ========================================== */
+.subview-segment-bar {
+  background: var(--surface-subtle);
+  border: 1px solid var(--line-subtle);
+  border-radius: 12px;
+  padding: 4px;
+}
+
+.subview-segment-btn {
+  border-radius: 9px;
+  color: var(--ink-muted);
+  font-weight: 700;
+}
+
+.subview-segment-btn.active {
+  background: var(--surface-card);
+  color: var(--ink-primary);
+  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.08);
+}
+
+.subview-segment-btn.active .subview-count-pill {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.gacha-hero-card {
+  background: var(--surface-card);
+  border: 1px solid var(--line-subtle);
+}
+
+/* 外部レシピサイトボタン：派手な原色4色をやめ、統一モノトーン＋極小ブランドドットへ */
+.ext-site-btn,
+.ext-site-btn.site-cookpad,
+.ext-site-btn.site-kurashiru,
+.ext-site-btn.site-delish,
+.ext-site-btn.site-rakuten,
+.ext-site-btn.site-youtube {
+  background: var(--surface-card) !important;
+  color: var(--ink-primary) !important;
+  border: 1px solid var(--line-strong) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  font-weight: 700 !important;
+  position: relative;
+  padding-left: 28px !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.ext-site-btn:hover {
+  background: var(--surface-subtle) !important;
+  border-color: var(--accent) !important;
+}
+
+.ext-site-btn::before {
+  content: '';
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.ext-site-btn.site-cookpad::before { background: #d97706; }
+.ext-site-btn.site-kurashiru::before { background: #ca8a04; }
+.ext-site-btn.site-delish::before { background: #e11d48; }
+.ext-site-btn.site-rakuten::before { background: #b91c1c; }
+.ext-site-btn.site-youtube::before { background: #dc2626; }
+
+/* ずぼらモードカード・タグチップ・フローティングバーのトーン統一 */
+.zubora-mode-card {
+  background: var(--surface-subtle) !important;
+  border: 1px solid var(--line-subtle) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+
+.zubora-mode-card.is-on {
+  background: var(--accent-soft) !important;
+  border-color: var(--accent-border) !important;
+}
+
+.ingredient-tag-chip {
+  background: var(--surface-card);
+  border: 1px solid var(--line-strong);
+  color: var(--ink-primary);
+  border-radius: 999px;
+}
+
+.ingredient-tag-chip.selected {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.floating-action-bar {
+  background: rgba(28, 25, 23, 0.94) !important;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 8px 24px rgba(28, 25, 23, 0.2) !important;
+}
+
+.floating-bar-btn.search {
+  background: var(--accent) !important;
+  color: #ffffff !important;
+  border-radius: 10px !important;
+}
+
+.floating-bar-btn.consume {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 10px !important;
+}
+
+/* 食材図鑑・腹ペコ相談のカード統一 */
+.enc-card,
+.hack-card,
+.craving-choice-btn,
+.alt-food-card {
+  background: var(--surface-card);
+  border: 1px solid var(--line-subtle);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.craving-choice-btn.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.diagnosis-report-card {
+  border-top: 3px solid var(--accent) !important;
+}
+
+/* ==========================================
+   本丸④：100gお得電卓 — 専用計器ディスプレイ＆分割計器盤
+   ========================================== */
+.calc-overlay {
+  background: rgba(28, 25, 23, 0.52);
+  backdrop-filter: blur(4px);
+}
+
+.calc-container {
+  background: var(--surface-page);
+  border: 1px solid var(--line-subtle);
+  border-radius: 18px;
+  padding: 16px;
+}
+
+/* 専用計器ディスプレイ */
+.calc-instrument-display {
+  background: var(--surface-card);
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.instrument-readout-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.instrument-cell {
+  padding: 12px 12px 10px;
+  background: var(--surface-card);
+  transition: background-color 0.15s ease;
+}
+
+.instrument-cell:first-child {
+  border-right: 1px solid var(--line-subtle);
+}
+
+.instrument-cell.is-winner {
+  background: var(--accent-soft);
+}
+
+.instrument-cell-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.instrument-micro-label {
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
+.instrument-win-tag {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #ffffff;
+  background: var(--accent);
+  padding: 1px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.instrument-big-num {
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--ink-primary);
+}
+
+.instrument-cell.is-winner .instrument-big-num {
+  color: var(--accent);
+}
+
+.instrument-unit {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-left: 2px;
+}
+
+.instrument-verdict-bar {
+  border-top: 1px solid var(--line-subtle);
+  padding: 9px 12px;
+  background: var(--surface-subtle);
+  text-align: center;
+}
+
+.calc-instrument-display.winner-a .instrument-verdict-bar,
+.calc-instrument-display.winner-b .instrument-verdict-bar {
+  background: var(--accent-soft);
+  border-top-color: var(--accent-border);
+}
+
+.instrument-verdict-muted {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.instrument-verdict-detail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.instrument-verdict-main {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-size: 0.92rem;
+  color: var(--ink-primary);
+}
+
+.instrument-verdict-main svg {
+  color: var(--accent);
+}
+
+.instrument-diff-em {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.instrument-verdict-sub {
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+}
+
+.instrument-verdict-sub .is-deal {
+  color: var(--accent);
+}
+
+/* 計器入力盤：2つのバラバラな箱ではなく1枚の白い計器盤を1px縦線で左右分割 */
+.calc-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  background: var(--surface-card);
+  border: 1px solid var(--line-subtle);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.calc-product-card,
+.calc-product-card.card-a.is-winner,
+.calc-product-card.card-b.is-winner {
+  border: none;
+  border-radius: 0;
+  padding: 12px 10px;
+  background: var(--surface-card);
+}
+
+.calc-product-card.card-a {
+  border-right: 1px solid var(--line-subtle);
+}
+
+.product-card-header {
+  margin-bottom: 8px;
+}
+
+.product-badge,
+.badge-a,
+.badge-b {
+  background: transparent;
+  color: var(--ink-muted);
+  padding: 0;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.calc-product-card.is-winner .product-badge {
+  background: transparent;
+  color: var(--accent);
+}
+
+.winner-pill {
+  font-size: 0.68rem;
+  padding: 1px 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.calc-input-group label {
+  font-size: 0.7rem;
+  letter-spacing: 0.03em;
+  color: var(--ink-muted);
+}
+
+.calc-field-box {
+  background: var(--surface-page);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+}
+
+.calc-field-box.focused {
+  background: var(--surface-card);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(22, 91, 61, 0.14);
+}
+
+.calc-field-input {
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* キーパッド：上質なキッチン計器の押し心地 */
+.keypad-btn {
+  background: var(--surface-card);
+  border: 1px solid var(--line-subtle);
+  color: var(--ink-primary);
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  border-radius: 10px;
+}
+
+.keypad-btn:active {
+  background: var(--surface-muted);
+}
+
+.keypad-btn.key-action {
+  background: var(--surface-subtle);
+  color: var(--ink-secondary);
+}
+
+.keypad-btn.key-clear {
+  background: var(--semantic-danger-soft);
+  border-color: var(--semantic-danger-border);
+  color: var(--semantic-danger);
+}
+
+.keypad-btn.key-next {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+/* 375px以下の計器ディスプレイ微調整 */
+@media (max-width: 375px) {
+  .instrument-big-num {
+    font-size: 1.62rem;
+  }
+
+  .instrument-cell {
+    padding: 10px 8px 8px;
+  }
+
+  .calc-product-card,
+  .calc-product-card.card-a.is-winner,
+  .calc-product-card.card-b.is-winner {
+    padding: 10px 8px;
+  }
+}
+/* === VISUAL_OVERHAUL_V2_END === */
